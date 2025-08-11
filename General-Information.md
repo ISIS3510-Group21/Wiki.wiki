@@ -1,15 +1,13 @@
-# General Information
-
 The following section outlines the structure and organization of this wiki.
 
-## Team Members  
+# Team Members  
 - Eric Alarcon Dolynko, e.alarcond, 202220287, Kotlin
 - María José Amorocho, m.amorocho, 202220179, Kotlin
 - ...
 
 ---
 
-## Documentation Structure  
+# Documentation Structure  
 
 This wiki is organized into **four sprints**, each divided into **four micro-sprints (MS1–MS4)**.  
 - Each **micro-sprint** has its own dedicated page within this wiki.  
@@ -22,7 +20,7 @@ This wiki is organized into **four sprints**, each divided into **four micro-spr
 
 ---
 
-## Repository Integration  
+# Repository Integration  
 
 This documentation structure mirrors the organization of the main repository.  
 - All **source files, videos, documents, and other deliverables** will be uploaded to the repository.  
