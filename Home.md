@@ -1,5 +1,7 @@
 # General Information
 
+The following section outlines the structure and organization of this wiki.
+
 ## Team Members  
 - Eric Alarcon Dolynko, e.alarcond, 202220287, Kotlin
 - María José Amorocho, m.amorocho, 202220179, Kotlin
