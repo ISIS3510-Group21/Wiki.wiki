@@ -16,14 +16,21 @@ The area around the university offers a wide variety of places to eat, from coff
 
 
 # Interview Structure
-- **Errands**
-  - [Details here]
-- **Academic**
-  - [Details here]
-- **Apartments**
-  - [Details here]
-- **Gastronomic**
-  - [Details here]
+Now we will proceed to present the planned interview structure for the following problems.  
+Each entry includes: the name of the person who conducted it, the problem reference name, and a link to the corresponding interview structure stored in the code repository.
+
+- **Errands**  
+  - [Name of interviewer] — [Repository link]
+
+- **Academic Tracking**  
+  - [Name of interviewer] — [Repository link]
+
+- **Housing Foreigners**  
+  - [Name of interviewer] — [Repository link]
+
+- **Gastronomic Offer**  
+  - [Name of interviewer] — [Repository link]
+
 
 # Interview Summary
 - **Errands**
