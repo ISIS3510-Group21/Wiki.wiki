@@ -70,14 +70,81 @@ If the interview was conducted in Spanish, an additional repository link will be
   - [Name of interviewer] — [Full interview link] — *(Transcript link if applicable)*
 
 
+# Situations
+In this section, we identify four complete situations for each interview conducted.  
+The process follows the guidelines from O1, using the **"What"**, **"How"**, and **"Why"** methodology to ensure each situation is clearly defined and relevant to the problem studied.  
+
+Each entry includes the name of the person who conducted the interview and the four situations identified, written directly in this page.
+
+- **Errands**  
+  - **Interviewer:** [Name of interviewer]  
+    1. [Situation 1 – What, How, Why]  
+    2. [Situation 2 – What, How, Why]  
+    3. [Situation 3 – What, How, Why]  
+    4. [Situation 4 – What, How, Why]  
+
+- **Academic Tracking**  
+  - **Interviewer:** [Name of interviewer]  
+    1. [Situation 1 – What, How, Why]  
+    2. [Situation 2 – What, How, Why]  
+    3. [Situation 3 – What, How, Why]  
+    4. [Situation 4 – What, How, Why]  
+
+- **Housing Foreigners**  
+  - **Interviewer:** [Name of interviewer]  
+    1. [Situation 1 – What, How, Why]  
+    2. [Situation 2 – What, How, Why]  
+    3. [Situation 3 – What, How, Why]  
+    4. [Situation 4 – What, How, Why]  
+
+- **Gastronomic Offer**  
+  - **Interviewer:** [Name of interviewer]  
+    1. [Situation 1 – What, How, Why]  
+    2. [Situation 2 – What, How, Why]  
+    3. [Situation 3 – What, How, Why]  
+    4. [Situation 4 – What, How, Why]  
+
+
 # Journey Map
-- **Apartments**
-  - [Details here]
-- **Errands**
-  - [Details here]
+For this stage, the selected problems to be represented in a Journey Map are **Housing Foreigners** and **Errands**.  
+Each entry includes an image of the corresponding Journey Map followed by a brief explanation of its key elements and insights.
+
+- **Housing Foreigners**  
+  ![Housing Foreigners Journey Map](path/to/image)  
+  *Brief explanation of the journey map goes here, highlighting important steps, challenges, and observations.*
+
+- **Errands**  
+  ![Errands Journey Map](path/to/image)  
+  *Brief explanation of the journey map goes here, highlighting important steps, challenges, and observations.*
+
 
 # Brainstorming Process
-[Insert content here]
+In this section, we present the different stages that occurred during the brainstorming process.  
+For the purposes of this documentation, we will assume there were **four stages**.  
+Each stage includes a brief description of the activities that took place and the main outcome achieved.
+
+- **Stage 1:** [Stage title]  
+  - **Description:** [Brief description of what happened in this stage]  
+  - **Outcome:** [Result or product generated in this stage]  
+
+- **Stage 2:** [Stage title]  
+  - **Description:** [Brief description of what happened in this stage]  
+  - **Outcome:** [Result or product generated in this stage]  
+
+- **Stage 3:** [Stage title]  
+  - **Description:** [Brief description of what happened in this stage]  
+  - **Outcome:** [Result or product generated in this stage]  
+
+- **Stage 4:** [Stage title]  
+  - **Description:** [Brief description of what happened in this stage]  
+  - **Outcome:** [Result or product generated in this stage]  
+
 
 # Prototype Video
-[Insert content here]
+In this section, we provide the reference for the prototype video.  
+The video showcases the work of the entire team, with each member explaining a different part of the prototype.  
+A reference link to the wireframe is also included for those who wish to explore the design in more detail.
+
+- **Prototype Video:** [Link to video]  
+- **Wireframe Reference:** [Link to wireframe]
+
