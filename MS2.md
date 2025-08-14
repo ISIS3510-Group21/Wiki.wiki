@@ -33,14 +33,23 @@ Each entry includes: the name of the person who conducted it, the problem refere
 
 
 # Interview Summary
-- **Errands**
-  - [Details here]
-- **Academic**
-  - [Details here]
-- **Apartments**
-  - [Details here]
-- **Gastronomic**
-  - [Details here]
+Now we will proceed to present the summaries of the interviews conducted for the following problems.  
+Each entry includes: the name of the person who conducted it, the problem reference name, and a link to the corresponding interview summary stored in the code repository.  
+
+If the interview was conducted in Spanish, an additional repository link will be provided for the full transcript of the interview in its original language.
+
+- **Errands**  
+  - [Name of interviewer] — [Summary link] — *(Transcript link if applicable)*
+
+- **Academic Tracking**  
+  - [Name of interviewer] — [Summary link] — *(Transcript link if applicable)*
+
+- **Housing Foreigners**  
+  - [Name of interviewer] — [Summary link] — *(Transcript link if applicable)*
+
+- **Gastronomic Offer**  
+  - [Name of interviewer] — [Summary link] — *(Transcript link if applicable)*
+
 
 # Full Interview
 [Insert content here]
