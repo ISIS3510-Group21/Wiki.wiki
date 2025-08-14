@@ -52,7 +52,23 @@ If the interview was conducted in Spanish, an additional repository link will be
 
 
 # Full Interview
-[Insert content here]
+This section serves as proof that the interviews for the following problems were actually conducted.  
+Each entry includes: the name of the person who conducted it, the problem reference name, and a link to the complete interview stored in the code repository.  
+
+If the interview was conducted in Spanish, an additional repository link will be provided for the transcript of the interview in its original language.
+
+- **Errands**  
+  - [Name of interviewer] — [Full interview link] — *(Transcript link if applicable)*
+
+- **Academic Tracking**  
+  - [Name of interviewer] — [Full interview link] — *(Transcript link if applicable)*
+
+- **Housing Foreigners**  
+  - [Name of interviewer] — [Full interview link] — *(Transcript link if applicable)*
+
+- **Gastronomic Offer**  
+  - [Name of interviewer] — [Full interview link] — *(Transcript link if applicable)*
+
 
 # Journey Map
 - **Apartments**
