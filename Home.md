@@ -4,7 +4,7 @@ The following section outlines the structure and organization of this wiki.
 - Eric Alarcon Dolynko, e.alarcond, 202220287, Kotlin
 - María José Amorocho, m.amorocho, 202220179, Kotlin
 - Juan Pablo Baldion, j.baldion, 202214765, Kotlin
-- ...
+- Jhoan Sebastian Sánchez Suarez, js.sanchezs12, 202215911, Flutter
 
 ---
 
