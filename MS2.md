@@ -80,11 +80,14 @@ The process follows the guidelines from O1, using the **"What"**, **"How"**, and
 Each entry includes the name of the person who conducted the interview and the four situations identified, written directly in this page.
 
 - **Errands**  
-  - **Interviewer:** [Name of interviewer]  
-    1. [Situation 1 – What, How, Why]  
-    2. [Situation 2 – What, How, Why]  
-    3. [Situation 3 – What, How, Why]  
-    4. [Situation 4 – What, How, Why]  
+  - **Interviewer:** Eric Alarcon Dolynko  
+    | Situation | What? | How? | Why? | Who? |
+|-----------|-------|------|------|------|
+| 1 | The student’s parents were stressed because she couldn’t pay her taxes on time. | They constantly asked her about the payment, showing frustration and anxiety. | The tax payment process was confusing and unclear, causing delays; parents feared penalties or legal issues. | University student; her mom and dad, both concerned about deadlines and consequences. |
+| 2 | She had to pay her uncle, who works in administrative tasks, to help her process the tax payment. | She contacted him, explained the situation, and transferred money for his assistance. | Without knowing the procedure, she relied on a third party, which caused an unexpected economic expense. | University student; her uncle, an experienced person in such errands, acting as a paid helper. |
+| 3 | She tried to understand the payment process through official sources and family guidance. | She browsed the tax webpage and asked her parents for advice, but both sources contradicted each other. | The official webpage was unclear, and her parents had outdated information, leading to confusion and stress. | University student; her parents, who provided outdated advice. |
+| 4 | She went to a physical office to get her RUT document, already having booked an appointment online. | Upon arrival, the security guard ignored her appointment confirmation and made her take a turn and wait for hours. | There was a lack of coordination between the online appointment system and the in-person office process. | University student; a security guard at the physical office. |
+
 
 - **Academic Tracking**  
   - **Interviewer:** [Name of interviewer]  
