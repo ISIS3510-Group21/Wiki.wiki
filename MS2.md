@@ -130,26 +130,55 @@ Each entry includes an image of the corresponding Journey Map followed by a brie
 Ariadna’s journey map outlines her experience attempting to pay her taxes online. The process begins when her mother reminds her of the task and provides initial instructions. She encounters technical issues with the official webpages, including slow loading and forgotten passwords, which force her to search for alternative information online. Conflicting guidance from various sources adds confusion, and repeated attempts with family support still fail to resolve the problem. Ultimately, her family decides to hire a professional to complete the errand, highlighting key challenges such as unclear instructions, unreliable online platforms, and the lack of centralized, accurate resources.
 
 
-# Brainstorming Process
+# Brainstorming Process Stages
+
 In this section, we present the different stages that occurred during the brainstorming process.  
-For the purposes of this documentation, we will assume there were **four stages**.  
+For the purposes of this documentation, we will assume there were four stages.  
 Each stage includes a brief description of the activities that took place and the main outcome achieved.
 
-- **Stage 1:** [Stage title]  
-  - **Description:** [Brief description of what happened in this stage]  
-  - **Outcome:** [Result or product generated in this stage]  
+---
 
-- **Stage 2:** [Stage title]  
-  - **Description:** [Brief description of what happened in this stage]  
-  - **Outcome:** [Result or product generated in this stage]  
+## Stage 1: Idea Generation (Divergence)
 
-- **Stage 3:** [Stage title]  
-  - **Description:** [Brief description of what happened in this stage]  
-  - **Outcome:** [Result or product generated in this stage]  
+**Description:**  
+We generated as many ideas as possible for each of the identified problems. All ideas were written in a shared document, with no discussion or evaluation of whether an idea was good or bad. The focus was purely on divergence—submitting everything that came to mind.
 
-- **Stage 4:** [Stage title]  
-  - **Description:** [Brief description of what happened in this stage]  
-  - **Outcome:** [Result or product generated in this stage]  
+**Outcome:**  
+A comprehensive list of unfiltered ideas covering all four problem areas.
+
+---
+
+## Stage 2: Idea Classification
+
+**Description:**  
+Each submitted idea was classified into one of four categories: *Rational Choice*, *Most Likely to Delight*, *The Darling*, and *The Long Shot*.  
+
+**Outcome:**  
+- **Errands:** Rational Choice  
+- **Academic Tracking:** Long Shot  
+- **Gastronomic Offer:** Most Likely to Delight  
+- **Housing Foreigners:** The Darling
+
+---
+
+## Stage 3: Prototype Brainstorming (Divergence)
+
+**Description:**  
+We restarted the brainstorming process, this time focusing on potential prototypes. Again, no judgment was made regarding the feasibility or quality of ideas.
+
+**Outcome:**  
+A wide range of unfiltered prototype concepts for the selected ideas.
+
+---
+
+## Stage 4: Convergence for User Testing
+
+**Description:**  
+We evaluated the prototype ideas and converged on the most promising concept to test with users in order to validate the idea.
+
+**Outcome:**  
+A well-defined concept ready for user testing and validation.
+
 
 
 # Prototype Video
