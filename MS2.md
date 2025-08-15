@@ -20,8 +20,8 @@ Now we will proceed to present the planned interview structure for the following
 Each entry includes: the name of the person who conducted it, the problem reference name, and a link to the corresponding interview structure stored in the code repository.
 
 - **Errands**  
-  - Eric Alarcon Dolynko — [Interview Template – Errands – Alarcon Dolynko](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Interview%20Templates/Interview%20Template%20-%20Errands%20-%20Alarcon%20Dolynko.pdf)
 
+  - Eric Alarcon Dolynko — [Interview Template Link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Interview%20Templates/Interview%20Template%20-%20Errands%20-%20Alarcon%20Dolynko.pdf)
 
 - **Academic Tracking**  
   - [Name of interviewer] — [Repository link]
@@ -40,7 +40,8 @@ Each entry includes: the name of the person who conducted it, the problem refere
 If the interview was conducted in Spanish, an additional repository link will be provided for the full transcript of the interview in its original language.
 
 - **Errands**  
-  - [Name of interviewer] — [Summary link] — *(Transcript link if applicable)*
+
+  - Eric Alarcon Dolynko — [Summary link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Summary%20Interviews/Summary%20-%20Errands%20-%20Alarcon%20Eric.m4a)
 
 - **Academic Tracking**  
   - [Name of interviewer] — [Summary link] — *(Transcript link if applicable)*
@@ -59,7 +60,8 @@ Each entry includes: the name of the person who conducted it, the problem refere
 If the interview was conducted in Spanish, an additional repository link will be provided for the transcript of the interview in its original language.
 
 - **Errands**  
-  - [Name of interviewer] — [Full interview link] — *(Transcript link if applicable)*
+
+  - Eric Alarcon Dolynko — [Full interview link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Full%20Interviews/Full%20Interview%20-%20Errands%20-%20Alarcon%20Eric.mp4)
 
 - **Academic Tracking**  
   - [Name of interviewer] — [Full interview link] — *(Transcript link if applicable)*
