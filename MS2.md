@@ -30,8 +30,7 @@ Each entry includes: the name of the person who conducted it, the problem refere
   - [Name of interviewer] — [Repository link]
 
 - **Gastronomic Offer**  
-  - [Name of interviewer] — [Repository link]
-
+  - María José Amorocho — [Interview Template Link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Interview%20Templates/Interview%20Template%20-%20Gastronomic%20Offer%20-%20Maria%20Jose%20Amorocho.pdf)
 
 # Interview Summary
 Now we will proceed to present the summaries of the interviews conducted for the following problems.  
@@ -50,7 +49,7 @@ If the interview was conducted in Spanish, an additional repository link will be
   - [Name of interviewer] — [Summary link] — *(Transcript link if applicable)*
 
 - **Gastronomic Offer**  
-  - [Name of interviewer] — [Summary link] — *(Transcript link if applicable)*
+  - María José Amorocho — [Summary link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Summary%20Interviews/Summary%20-%20Gastronomic%20Offer%20-%20Maria%20Jose%20Amorocho.mp3) — [Transcript link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Transcripts/Interview%20Summary%20Transcript%20-%20Gastronomic%20offer%20-%20Maria%20Jose%20Amorocho.pdf)
 
 
 # Full Interview
@@ -70,7 +69,7 @@ If the interview was conducted in Spanish, an additional repository link will be
   - [Name of interviewer] — [Full interview link] — *(Transcript link if applicable)*
 
 - **Gastronomic Offer**  
-  - [Name of interviewer] — [Full interview link] — *(Transcript link if applicable)*
+  - María José Amorocho — [Full interview link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Full%20Interviews/Full%20Interview%20-%20Gastronomic%20Offer%20-%20Maria%20Jose%20Amorocho.mp3) — [Transcript link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Transcripts/Interview%20Transcript%20-%20Gastronomic%20offer%20-%20Maria%20Jose%20Amorocho.pdf)
 
 
 # Situations
@@ -108,12 +107,23 @@ Each entry includes the name of the person who conducted the interview and the f
     4. [Situation 4 – What, How, Why]  
 
 - **Gastronomic Offer**  
-  - **Interviewer:** [Name of interviewer]  
-    1. [Situation 1 – What, How, Why]  
-    2. [Situation 2 – What, How, Why]  
-    3. [Situation 3 – What, How, Why]  
-    4. [Situation 4 – What, How, Why]  
+  - **Interviewer:** María José Amorocho
 
+Situation | What? | How? | Why? | Who?
+-- | -- | -- | -- | --
+1 | The user leaves class and is looking for lunch (in the morning hours) | The user is a bit indecisive. There are some options, but they're also in a hurry, so their first ideas about where to go are places they already know and are sure are open at that time | The user's lunch schedule limits their options. They prefer to go to places they frequent instead of exploring new places due to lack of time. The user would probably be annoyed to waste time wandering around the university looking for something to eat | The user fits the profile of a concerned student who prioritizes practicality. They are sometimes indecisive due to lack of information
+2 | The user has already had lunch but wants a snack because they're hungry | The user goes to the nearest place where food is sold (like a vending machine) and chooses something they like from there | The user probably acts quickly and impulsively because they're hungry. Going to the nearest known place satisfies that need. However, it's also possible they're going to that specific place because they're unaware of other alternatives | The person fits the profile of someone who accepts solutions that may not maximize their satisfaction (because it might not be the food they most desire) but solve their need. Also, they fit people who act on instinct
+3 | The user has decided to go to their comfort spot for lunch after class | The user goes to lunch at their comfort spot (a place that sells the food they like to eat for lunch, that they know is open at that time, and that probably isn't far from their location) | The user knows this place offers things they like, that it's open at this time, and that they serve lunches starting from that schedule. Going to this place probably avoids wasting time checking other options | The user fits the profile of a person who has a series of options in mind that, although limited, adapts to what they're looking for. They are a person guided by routine, with limited time and interest
+4 | The user goes to a place for lunch but finds it closed | The person heads enthusiastically to a place that probably meets all the requirements they're looking for. However, upon seeing it's closed, they're surprised and disappointed, as they're forced to look for another place to satisfy their hunger | The user goes to a specific place because they know it's a place where they sell food they like, at a good price, with a good variety of products, and that is possibly nearby (that's why they go excited) | The person fits the profile of someone who has a clear idea of what to consume and where, but finds that the place or product is not available. The range of temperaments could go from a calm person who can adapt to the situation to a person with low tolerance for uncertainty
+5 | The user wants to try eating something different because they want to discover new places | The person feels motivated to look for a new place that they perhaps learned about through the restaurAndes page or because they had previously passed by. The person is intrigued by what they've already seen the place offering and wants to try it | The user possibly has enough time and is close to the establishment. They probably want to eat something new because they've grown tired of monotony or because they were enticed by what they saw | The user has the profile of a person who is curious and likes to venture into different situations; a person who, although not certain about various things, is willing to explore alternatives to see if they find something new that they end up liking
+
+The insights found are based on:
+
+- Restaurant opening and closing hours are relevant in choosing where to eat, especially for those who have lunch early or outside peak hours.
+- Proximity and available time influence as much as variety, because in moments of rush, students prioritize nearby places that they're sure are open, even if that means giving up discovering more attractive options.
+- There are some platforms that facilitate the visibility of establishments that certain community members know about and use, although it seems they don't have much impact on decision-making (at least for this specific case).
+
+  - **Interviewer:**
 
 # Journey Map
 For this stage, the selected problems to be represented in a Journey Map are **Housing Foreigners** and **Errands**.  
@@ -187,5 +197,5 @@ The video showcases the work of the entire team, with each member explaining a d
 A reference link to the wireframe is also included for those who wish to explore the design in more detail.
 
 - **Prototype Video:** [Link to video]  
-- **Wireframe Reference:** [Link to wireframe]
+- **Wireframe Reference:** [Link to wireframe](https://www.figma.com/proto/huICFPOeVq5CGs5Q3CvdB7/Prototype?node-id=2008-992&p=f&t=d9KvOnyuJcwS71ZE-1&scaling=scale-down&content-scaling=fixed&page-id=61%3A119&starting-point-node-id=2008%3A992)
 
