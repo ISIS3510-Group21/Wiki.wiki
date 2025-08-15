@@ -121,8 +121,10 @@ Each entry includes an image of the corresponding Journey Map followed by a brie
   *Brief explanation of the journey map goes here, highlighting important steps, challenges, and observations.*
 
 - **Errands**  
-  ![Errands Journey Map](path/to/image)  
-  *Brief explanation of the journey map goes here, highlighting important steps, challenges, and observations.*
+  ![Errands Journey Map](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Journey%20Maps/Journey%20Map%20Errands.pdf)  
+
+
+Ariadna’s journey map outlines her experience attempting to pay her taxes online. The process begins when her mother reminds her of the task and provides initial instructions. She encounters technical issues with the official webpages, including slow loading and forgotten passwords, which force her to search for alternative information online. Conflicting guidance from various sources adds confusion, and repeated attempts with family support still fail to resolve the problem. Ultimately, her family decides to hire a professional to complete the errand, highlighting key challenges such as unclear instructions, unreliable online platforms, and the lack of centralized, accurate resources.
 
 
 # Brainstorming Process
