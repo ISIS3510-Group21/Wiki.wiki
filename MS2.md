@@ -20,7 +20,7 @@ Now we will proceed to present the planned interview structure for the following
 Each entry includes: the name of the person who conducted it, the problem reference name, and a link to the corresponding interview structure stored in the code repository.
 
 - **Errands**  
-  - [Name of interviewer] — [Repository link]
+  - Eric Alarcon Dolynko — [Interview template](https://github.com/ISIS3510 Group21/Wiki/blob/main/Sprint%201/MS2/Interview%20Templates/Interview%20Template%20-%20Errands%20-%20Alarcon%20Dolynko.pdf)
 
 - **Academic Tracking**  
   - [Name of interviewer] — [Repository link]
