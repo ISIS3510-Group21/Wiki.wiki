@@ -24,7 +24,7 @@ Each entry includes: the name of the person who conducted it, the problem refere
   - Eric Alarcon Dolynko — [Interview Template Link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Interview%20Templates/Interview%20Template%20-%20Errands%20-%20Alarcon%20Dolynko.pdf)
 
 - **Academic Tracking**  
-  - [Name of interviewer] — [Repository link]
+  - Juan Pablo Baldion — [Interview Template Link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Interview%20Templates/InterviewTemplate%20-%20Academic%20Tracking%20-%20Baldion%20Juan%20P.pdf)
 
 - **Housing Foreigners**  
   - [Name of interviewer] — [Repository link]
@@ -44,7 +44,7 @@ If the interview was conducted in Spanish, an additional repository link will be
   - Eric Alarcon Dolynko — [Summary link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Summary%20Interviews/Summary%20-%20Errands%20-%20Alarcon%20Eric.m4a)
 
 - **Academic Tracking**  
-  - [Name of interviewer] — [Summary link] — *(Transcript link if applicable)*
+  - Juan Pablo Baldion — [Summary link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Summary%20Interviews/SummaryInterview%20%20-%20Academic%20Tracking%20-%20Baldion%20Juan%20P.wav) — [Transcript link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Transcripts/InterviewTranscription%20-%20Academic%20Tracking%20-%20Baldion%20Juan%20P.pdf)
 
 - **Housing Foreigners**  
   - [Name of interviewer] — [Summary link] — *(Transcript link if applicable)*
@@ -64,7 +64,7 @@ If the interview was conducted in Spanish, an additional repository link will be
   - Eric Alarcon Dolynko — [Full interview link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Full%20Interviews/Full%20Interview%20-%20Errands%20-%20Alarcon%20Eric.mp4)
 
 - **Academic Tracking**  
-  - [Name of interviewer] — [Full interview link] — *(Transcript link if applicable)*
+  - Juan Pablo Baldion — [Full interview link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Full%20Interviews/Full%20Interview%20-%20Academic%20Tracking%20-%20Baldion%20Juan%20P.m4a) — [Transcript link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Transcripts/SummaryInterview%20-%20Academic%20Tracking%20-%20Baldion%20Juan%20P.pdf)
 
 - **Housing Foreigners**  
   - [Name of interviewer] — [Full interview link] — *(Transcript link if applicable)*
@@ -91,11 +91,14 @@ Each entry includes the name of the person who conducted the interview and the f
 
 
 - **Academic Tracking**  
-  - **Interviewer:** [Name of interviewer]  
-    1. [Situation 1 – What, How, Why]  
-    2. [Situation 2 – What, How, Why]  
-    3. [Situation 3 – What, How, Why]  
-    4. [Situation 4 – What, How, Why]  
+  - **Interviewer:** Juan Pablo Baldion 
+
+| Situation | What? | How? | Why? | Who? |
+|-----------|-------|------|------|------|
+| 1 |The student is in the final week before the course withdrawal deadline. | She is calm about most of her subjects, though some are worrying her, and she is unsure whether to withdraw from them. | After 6 p.m. on Friday of that week, she will not be able to withdraw from any course, and any subject she fails will affect her grade point average.| A 19-year-old student in the last semester of her biomedical engineering degree at the Universidad de los Andes.|
+| 2 |At the beginning of the semester, the student receives an email asking her to generate the CAPP report. | Without questioning it much, she generates the CAPP. She doesn't fully understand it, but she does what she is told. | It is an email that everyone in her department receives, and although she doesn't see much importance in it, she complies.| A 19-year-old student in the last semester of her biomedical engineering degree at the Universidad de los Andes.|
+| 3 |The student is close to graduating; she is in her final semesters. | She begins to worry about checking which requirements or subjects she is missing for graduation and starts looking for ways to track her progress. | She wants to graduate in 8 semesters and doesn't want an error in her visualization of her career progress to cause her to take an extra semester.| A 19-year-old student in the last semester of her biomedical engineering degree at the Universidad de los Andes.|
+| 4 |The student is finishing the semester and is unsure about the grade she needs to pass a subject. | She is somewhat distressed because using the "Final Grade for a Subject" calculator on the university's Orion website shows that she needs a high grade on the final assessment. | She doesn't like to withdraw from subjects and always tries to fight for them until the end, but there is still pressure to fail the subject and fall behind, in addition to it affecting her GPA.| A 19-year-old student in the last semester of her biomedical engineering degree at the Universidad de los Andes.|
 
 - **Housing Foreigners**  
   - **Interviewer:** [Name of interviewer]  
