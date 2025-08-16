@@ -155,15 +155,19 @@ Insights from this interview were the following:
 Insights from this interview were the following:
 
 1. **Lack of clear starting points creates anxiety and dependence on informal networks**
+
 Freshman students from other cities don't know where to begin their housing search, leading them to rely heavily on friends and social connections for guidance, creating anxiety about finding suitable accommodation.
 
 2. **Inefficient communication channels lead to frustration in the housing search process**
+
 Students experience significant frustration when traditional methods (phone calls, messages) fail due to unresponsive landlords or already-occupied properties, indicating a breakdown in communication systems.
 
 3. **Misleading information creates disappointment and trust issues**
+
 There's a significant gap between how housing options are presented and their actual conditions, leading to student disappointment and potentially damaging trust in future housing searches.
 
 4. **Poor living conditions force costly and stressful relocation cycles**
+
 Incompatible roommates and unsuitable living environments create a cycle where students must repeatedly search for new housing, increasing both financial burden and emotional stress throughout their university experience.
 
 - **Gastronomic Offer**  
