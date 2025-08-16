@@ -27,7 +27,7 @@ Each entry includes: the name of the person who conducted it, the problem refere
   - Juan Pablo Baldion — [Interview Template Link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Interview%20Templates/InterviewTemplate%20-%20Academic%20Tracking%20-%20Baldion%20Juan%20P.pdf)
 
 - **Housing Foreigners**  
-  - Jhoan Sebastian Sanchez Suarez — [Repository link]
+  - Jhoan Sebastian Sanchez Suarez — [Interview Template link](https://github.com/ISIS3510-Group21/Wiki/blob/0948b51eeba7a58dbc33b5e3533520e09c7fafa8/Sprint%201/MS2/Interview%20Templates/Interview%20Template%20-%20Foreigners%20Housing%20-%20Sebastian%20Sanchez.pdf)
 
 - **Gastronomic Offer**  
   - María José Amorocho — [Interview Template Link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Interview%20Templates/Interview%20Template%20-%20Gastronomic%20Offer%20-%20Maria%20Jose%20Amorocho.pdf)
