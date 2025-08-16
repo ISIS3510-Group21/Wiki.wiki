@@ -63,6 +63,10 @@ Each entry includes: the name of the person who conducted it, the problem refere
 
 If the interview was conducted in Spanish, an additional repository link will be provided for the transcript of the interview in its original language.
 
+Note: For the reader’s convenience, you can also access the following Google Drive folder with these same audio files, in case you prefer the preview option it provides:
+
+[Access the Google Drive folder](https://drive.google.com/drive/folders/1mzqAoHffHmZofNKC8AwZjTmiRZ6h0dWy?usp=sharing)
+
 - **Errands**  
 
   - Eric Alarcon Dolynko — [Full interview link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Full%20Interviews/Full%20Interview%20-%20Errands%20-%20Alarcon%20Eric.mp4)
