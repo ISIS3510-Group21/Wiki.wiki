@@ -57,15 +57,15 @@ If the interview was conducted in Spanish, an additional repository link will be
 - **Gastronomic Offer**  
   - Juan Esteban Ríos — [Summary link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Summary%20Interviews/Summary%20%E2%80%94%20Gastronomic%20Offer%20%E2%80%94%20Juan%20Rios.mp4) — [Transcript link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Transcripts/Interview%20Transcript%20%E2%80%94%20Gastronomic%20Offer%20%E2%80%94%20Juan%20Rios.pdf)
 
+Note: For the reader’s convenience, you can also access the following Google Drive folder with these same audio files, in case you prefer the preview option it provides:
+
+[Access the Google Drive folder](https://drive.google.com/drive/folders/1mzqAoHffHmZofNKC8AwZjTmiRZ6h0dWy?usp=sharing)
+
 # Full Interview
 This section serves as proof that the interviews for the following problems were actually conducted.  
 Each entry includes: the name of the person who conducted it, the problem reference name, and a link to the complete interview stored in the code repository.  
 
 If the interview was conducted in Spanish, an additional repository link will be provided for the transcript of the interview in its original language.
-
-Note: For the reader’s convenience, you can also access the following Google Drive folder with these same audio files, in case you prefer the preview option it provides:
-
-[Access the Google Drive folder](https://drive.google.com/drive/folders/1mzqAoHffHmZofNKC8AwZjTmiRZ6h0dWy?usp=sharing)
 
 - **Errands**  
 
