@@ -151,8 +151,9 @@ For this stage, the selected problems to be represented in a Journey Map are **H
 Each entry includes an image of the corresponding Journey Map followed by a brief explanation of its key elements and insights.
 
 - **Housing Foreigners**  
-  ![Housing Foreigners Journey Map](path/to/image)  
-  *Brief explanation of the journey map goes here, highlighting important steps, challenges, and observations.*
+  ![Housing Foreigners Journey Map](https://github.com/ISIS3510-Group21/Wiki/blob/0948b51eeba7a58dbc33b5e3533520e09c7fafa8/Sprint%201/MS2/Journey%20Maps/Journey%20Map%20Housing.png)  
+  
+Juan Camilo's journey map describe his experience when he had to move to Bogota after their family decided to move to Chia when he just began University. During the process he had to try a lot of things and be patiente due to the process is pretty repetetive and the options are always changing, at the end he found a place that he thought was the perfect one, but got tired because his roomates and had to look for other place and move again.
 
 - **Errands**  
   ![Errands Journey Map](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Journey%20Maps/Journey%20Map%20Errands.png)  
