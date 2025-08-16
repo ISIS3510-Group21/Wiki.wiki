@@ -131,7 +131,7 @@ Insights from this interview were the following:
 - **Housing Foreigners**  
   - **Interviewer:** Jhoan Sebastian Sánchez Suarez
 
-   | Situation | What? | How? | Why? | Who? |
+| Situation | What? | How? | Why? | Who? |
 |-----------|-------|------|------|------|
 | 1 | The student’s parents were stressed because she couldn’t pay her taxes on time. | They constantly asked her about the payment, showing frustration and anxiety. | The tax payment process was confusing and unclear, causing delays; parents feared penalties or legal issues. | University student; her mom and dad, both concerned about deadlines and consequences. |
 | 2 | She had to pay her uncle, who works in administrative tasks, to help her process the tax payment. | She contacted him, explained the situation, and transferred money for his assistance. | Without knowing the procedure, she relied on a third party, which caused an unexpected economic expense. | University student; her uncle, an experienced person in such errands, acting as a paid helper. |
