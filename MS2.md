@@ -187,8 +187,8 @@ The insights found are based on:
 - Proximity and available time influence as much as variety, because in moments of rush, students prioritize nearby places that they're sure are open, even if that means giving up discovering more attractive options.
 - There are some platforms that facilitate the visibility of establishments that certain community members know about and use, although it seems they don't have much impact on decision-making (at least for this specific case).
 
-  - **Interviewer:**
-Juan Esteban Ríos
+- **Gastronomic Offer**  
+  - **Interviewer:** Juan Esteban Ríos
 
 | Situation | What? | How? | Why? | Who? |
 |-----------|-------|------|------|------|
