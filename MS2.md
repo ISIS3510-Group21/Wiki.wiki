@@ -123,6 +123,30 @@ Insights from this interview were the following:
 4. **Disconnection between online systems and physical offices undermines efficiency**  
    Even with appointments, students face long wait times due to poor coordination, leading to wasted time and frustration.  
 
+- **Errands**
+  - **Interviewer:** Camilo Inoue
+
+| Situation | What? | How? | Why? | Who? |
+|-----------|-------|------|------|------|
+| 1 | Users experience confusion when making payments on different digital platforms. | Each bank and each institution has different and unintuitive processes; you have to go to different pages and search for specific sets or services. | Lack of standardization in payment platforms and differences in each entity's cash flows, which makes the process inefficient. | Sebastián, a user with average tech skills, is used to making digital payments but is frustrated by the fragmentation of processes. |
+| 2 | Users forget to pay utility bills because they receive them by email at inconvenient times. | When you postpone payment, you forget to pay and then receive double charges, fines, or service interruptions. | Digitization sends invoices by mail, but there is no reminder or workflow to ensure timely payment. | Sebastián, musician and university professor, young adult, busy with academic and work activities. |
+| 3 | Users encounter problems with the issuance of certificates by EPS and other entities. | He tries to download them, but the platforms don't work, they change data, they don't recognize his ID card, or the processes are delayed. | Technological and administrative deficiencies in healthcare institutions, coupled with constant changes and failures in the system. | Sebastián, a professional who needs these documents to work and comply with formal requirements. |
+| 4 | Users find automatic payments useful, but they don't use them because they lose control over their spending. | If automatic debit is activated, they are not aware of how much they have paid or any changes in their spending, unless they check their statements. | Lack of transparency or clear alerts in automatic payments, which generates mistrust. | Sebastián, a person interested in keeping conscious control of his monthly budget. |
+
+Insights from this interview were the following:
+
+1. **Fragmented and non-standardized payment platforms create confusion and inefficiency**  
+   Each bank and institution uses different, unintuitive processes, forcing users to navigate multiple sites and workflows, which generates frustration.  
+
+2. **Lack of reminders leads to missed or delayed utility bill payments**  
+   Receiving invoices by email without follow-up reminders causes users to forget payments, resulting in fines, double charges, or service interruptions.  
+
+3. **Technological and administrative deficiencies hinder access to essential certificates**  
+   Healthcare and other institutions frequently present system errors, delays, or inconsistencies in data, preventing users from obtaining required documents.  
+
+4. **Users avoid automatic payments due to lack of transparency and control**  
+   Even though automatic debits are convenient, users distrust them because they provide little visibility over spending and changes, reducing financial awareness. 
+
 
 - **Academic Tracking**  
   - **Interviewer:** Juan Pablo Baldion 
@@ -187,11 +211,13 @@ Situation | What? | How? | Why? | Who?
 4 | The user goes to a place for lunch but finds it closed | The person heads enthusiastically to a place that probably meets all the requirements they're looking for. However, upon seeing it's closed, they're surprised and disappointed, as they're forced to look for another place to satisfy their hunger | The user goes to a specific place because they know it's a place where they sell food they like, at a good price, with a good variety of products, and that is possibly nearby (that's why they go excited) | The person fits the profile of someone who has a clear idea of what to consume and where, but finds that the place or product is not available. The range of temperaments could go from a calm person who can adapt to the situation to a person with low tolerance for uncertainty
 5 | The user wants to try eating something different because they want to discover new places | The person feels motivated to look for a new place that they perhaps learned about through the restaurAndes page or because they had previously passed by. The person is intrigued by what they've already seen the place offering and wants to try it | The user possibly has enough time and is close to the establishment. They probably want to eat something new because they've grown tired of monotony or because they were enticed by what they saw | The user has the profile of a person who is curious and likes to venture into different situations; a person who, although not certain about various things, is willing to explore alternatives to see if they find something new that they end up liking
 
-The insights found are based on:
+Insights from this interview were the following:
 
-- Restaurant opening and closing hours are relevant in choosing where to eat, especially for those who have lunch early or outside peak hours.
-- Proximity and available time influence as much as variety, because in moments of rush, students prioritize nearby places that they're sure are open, even if that means giving up discovering more attractive options.
-- There are some platforms that facilitate the visibility of establishments that certain community members know about and use, although it seems they don't have much impact on decision-making (at least for this specific case).
+1. **Restaurant opening and closing hours are relevant in choosing where to eat**, especially for those who have lunch early or outside peak hours.
+
+2. **Proximity and available time influence as much as variety**, because in moments of rush, students prioritize nearby places that they're sure are open, even if that means giving up discovering more attractive options.
+
+3. **There are some platforms that facilitate the visibility of establishments** that certain community members know about and use, although it seems they don't have much impact on decision-making (at least for this specific case).
 
 - **Gastronomic Offer**  
   - **Interviewer:** Juan Esteban Ríos
@@ -206,13 +232,17 @@ The insights found are based on:
 
 ---
 
-## Insights
+Insights from this interview were the following:
 
-- The lack of information leads many to believe eating on campus is expensive and limited.
-- Friends are the main channel for discovering new places.
-- Affordable options exist (15k–17k lunches).
-- Gabriela represents students who value variety.
-- An app could increase awareness of existing restaurants, menus, and offers.
+1. **The lack of information** leads many to believe eating on campus is expensive and limited.
+
+2. **Friends are the main channel** for discovering new places.
+
+3. **Affordable options** exist (15k–17k lunches).
+
+4. **Gabriela represents students who value variety**.
+
+5. **An app could increase awareness** of existing restaurants, menus, and offers.
 
 # Journey Map
 For this stage, the selected problems to be represented in a Journey Map are **Housing Foreigners** and **Errands**.  
