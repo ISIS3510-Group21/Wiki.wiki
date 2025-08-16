@@ -196,6 +196,6 @@ In this section, we provide the reference for the prototype video.
 The video showcases the work of the entire team, with each member explaining a different part of the prototype.  
 A reference link to the wireframe is also included for those who wish to explore the design in more detail.
 
-- **Prototype Video:** [Link to video]  
+- **Prototype Video:** [Link to video](https://uniandes-my.sharepoint.com/:v:/g/personal/js_sanchezs12_uniandes_edu_co/EbpUXaMKEKhCs9cf-iLxmH0Bd-fsKF8AiufXog6_Brlvkg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=jwK4oG)
 - **Wireframe Reference:** [Link to wireframe](https://www.figma.com/proto/huICFPOeVq5CGs5Q3CvdB7/Prototype?node-id=2008-992&p=f&t=d9KvOnyuJcwS71ZE-1&scaling=scale-down&content-scaling=fixed&page-id=61%3A119&starting-point-node-id=2008%3A992)
 
