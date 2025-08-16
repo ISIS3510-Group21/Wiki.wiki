@@ -6,7 +6,7 @@ The following section outlines the structure and organization of this wiki.
 - Juan Pablo Baldion, j.baldion, 202214765, Kotlin
 - Jhoan Sebastian Sánchez Suarez, js.sanchezs12, 202215911, Flutter
 - Camilo Inoue, 202225593, c.inoue, Flutter
--
+- Juan Esteban Rios, je.riosg1, 202221404, Flutter
 
 ---
 
