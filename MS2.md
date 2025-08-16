@@ -128,6 +128,20 @@ Insights from this interview were the following:
 | 3 |The student is close to graduating; she is in her final semesters. | She begins to worry about checking which requirements or subjects she is missing for graduation and starts looking for ways to track her progress. | She wants to graduate in 8 semesters and doesn't want an error in her visualization of her career progress to cause her to take an extra semester.| A 19-year-old student in the last semester of her biomedical engineering degree at the Universidad de los Andes.|
 | 4 |The student is finishing the semester and is unsure about the grade she needs to pass a subject. | She is somewhat distressed because using the "Final Grade for a Subject" calculator on the university's Orion website shows that she needs a high grade on the final assessment. | She doesn't like to withdraw from subjects and always tries to fight for them until the end, but there is still pressure to fail the subject and fall behind, in addition to it affecting her GPA.| A 19-year-old student in the last semester of her biomedical engineering degree at the Universidad de los Andes.|
 
+Insights from this interview were the following:
+
+1. **Uncertainty around course withdrawal deadlines creates stress and impacts decision-making**  
+   Students feel pressure when approaching the withdrawal deadline, as failing a subject directly affects their GPA and academic progress.  
+
+2. **Students comply with administrative requirements (like CAPP reports) without fully understanding them**  
+   Emails prompt students to generate reports, but the purpose and interpretation of these documents are unclear, leading to mechanical compliance without insight.  
+
+3. **Lack of clarity in graduation progress tracking causes anxiety**  
+   Near graduation, students worry about whether they have met all requirements. Confusion in visualizing progress creates fear of extending their studies unnecessarily.  
+
+4. **Students struggle to predict and manage their final grades effectively**  
+   Even with university tools like the Orion calculator, uncertainty remains about passing thresholds. This creates stress and pressure, especially for students who avoid withdrawing from subjects. 
+
 - **Housing Foreigners**  
   - **Interviewer:** Jhoan Sebastian Sánchez Suarez
 
