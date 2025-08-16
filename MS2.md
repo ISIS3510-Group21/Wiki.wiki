@@ -79,6 +79,10 @@ If the interview was conducted in Spanish, an additional repository link will be
 - **Gastronomic Offer**  
   - Juan Esteban Ríos — [Full interview link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Full%20Interviews/Full%20Interview%20-%20Gastronomic%20Offer%20-%20Juan%20Rios.mp4)
 
+Note: For the reader’s convenience, you can also access the following Google Drive folder with these same audio files, in case you prefer the preview option it provides:
+
+[Access the Google Drive folder](https://drive.google.com/drive/folders/1KBps_sS4LS1UBFyBFyEUkJkiUqyhy9af?usp=sharing)
+
 # Situations
 In this section, we identify four complete situations for each interview conducted.  
 The process follows the guidelines from O1, using the **"What"**, **"How"**, and **"Why"** methodology to ensure each situation is clearly defined and relevant to the problem studied.  
