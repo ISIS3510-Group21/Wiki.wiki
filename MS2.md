@@ -23,6 +23,9 @@ Each entry includes: the name of the person who conducted it, the problem refere
 
   - Eric Alarcon Dolynko — [Interview Template Link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Interview%20Templates/Interview%20Template%20-%20Errands%20-%20Alarcon%20Dolynko.pdf)
 
+- **Errands**
+  - Camilo Inoue — [Interview Template Link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Interview%20Templates/Interview%20Template%20-%20Errands%20-%20Camilo%20Inoue.pdf)
+
 - **Academic Tracking**  
   - Juan Pablo Baldion — [Interview Template Link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Interview%20Templates/InterviewTemplate%20-%20Academic%20Tracking%20-%20Baldion%20Juan%20P.pdf)
 
