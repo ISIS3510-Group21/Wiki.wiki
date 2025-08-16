@@ -163,52 +163,57 @@ Ariadna’s journey map outlines her experience attempting to pay her taxes onli
 
 # Brainstorming Process Stages
 
-In this section, we present the different stages that occurred during the brainstorming process.  
-For the purposes of this documentation, we will assume there were four stages.  
-Each stage includes a brief description of the activities that took place and the main outcome achieved.
+---
+
+Stage 1: Idea Generation (Divergence)
+
+**Description:**  
+We generated as many ideas as possible for each of the identified problems. All ideas were written by one team member in a shared WhatsApp group, with no discussion or evaluation of whether an idea was good or bad. The focus was purely on divergence—submitting everything that came to mind.  
+
+**Outcome:**  
+A comprehensive list of unfiltered ideas covering all four problem areas.  
+An image is presented as follows:  
+
+[Space for Image]
 
 ---
 
-## Stage 1: Idea Generation (Divergence)
+Stage 2: Idea Classification
 
 **Description:**  
-We generated as many ideas as possible for each of the identified problems. All ideas were written in a shared document, with no discussion or evaluation of whether an idea was good or bad. The focus was purely on divergence—submitting everything that came to mind.
+Each submitted idea was classified into one of four categories: *Rational Choice*, *Most Likely to Delight*, *The Darling*, and *The Long Shot*. This classification was agreed upon after a discussion.  
 
 **Outcome:**  
-A comprehensive list of unfiltered ideas covering all four problem areas.
+- **Errands:** *Rational Choice* → Because its implementation is really plausible and solves a common problem.  
+- **Academic Tracking:** *Long Shot* → Due to all the difficulties with implementation, such as finding the APIs of the websites and having access to private data.  
+- **Gastronomic Offer:** *Most Likely to Delight* → We believe students would enjoy an app that shows gastronomic options, including small university-related food ventures (*emprendimientos*) with delivery options.  
+- **Housing Foreigners:** *The Darling* → Its implementation is plausible and has a lot of room for expansion.  
 
 ---
 
-## Stage 2: Idea Classification
+Stage 3: Prototype Brainstorming (Divergence)
 
 **Description:**  
-Each submitted idea was classified into one of four categories: *Rational Choice*, *Most Likely to Delight*, *The Darling*, and *The Long Shot*.  
+We restarted the brainstorming process, this time focusing on potential prototypes. As in Stage 1, one team member documented the discussion in the shared WhatsApp group. The focus was purely on divergence, where we explored different features that we hoped to implement.  
 
 **Outcome:**  
-- **Errands:** Rational Choice  
-- **Academic Tracking:** Long Shot  
-- **Gastronomic Offer:** Most Likely to Delight  
-- **Housing Foreigners:** The Darling
+A wide range of unfiltered prototype concepts covering various features.  
 
 ---
 
-## Stage 3: Prototype Brainstorming (Divergence)
+Stage 4: Convergence for User Testing
 
 **Description:**  
-We restarted the brainstorming process, this time focusing on potential prototypes. Again, no judgment was made regarding the feasibility or quality of ideas.
+We evaluated the prototype ideas and converged on the most promising concept to test with users, focusing on validating the importance of community aspects.  
 
 **Outcome:**  
-A wide range of unfiltered prototype concepts for the selected ideas.
+A well-defined concept ready for testing, with features oriented toward personalization and interaction:  
+- Different filters  
+- A forum  
+- Maps visualization options  
+- Comment sections  
 
----
-
-## Stage 4: Convergence for User Testing
-
-**Description:**  
-We evaluated the prototype ideas and converged on the most promising concept to test with users in order to validate the idea.
-
-**Outcome:**  
-A well-defined concept ready for user testing and validation.
+This stage confirmed that the **community aspect is really important** for the solution.  
 
 
 
