@@ -121,11 +121,28 @@ Insights from this interview were the following:
 | 4 |The student is finishing the semester and is unsure about the grade she needs to pass a subject. | She is somewhat distressed because using the "Final Grade for a Subject" calculator on the university's Orion website shows that she needs a high grade on the final assessment. | She doesn't like to withdraw from subjects and always tries to fight for them until the end, but there is still pressure to fail the subject and fall behind, in addition to it affecting her GPA.| A 19-year-old student in the last semester of her biomedical engineering degree at the Universidad de los Andes.|
 
 - **Housing Foreigners**  
-  - **Interviewer:** [Name of interviewer]  
-    1. [Situation 1 – What, How, Why]  
-    2. [Situation 2 – What, How, Why]  
-    3. [Situation 3 – What, How, Why]  
-    4. [Situation 4 – What, How, Why]  
+  - **Interviewer:** Jhoan Sebastian Sánchez Suarez
+
+   | Situation | What? | How? | Why? | Who? |
+|-----------|-------|------|------|------|
+| 1 | The student’s parents were stressed because she couldn’t pay her taxes on time. | They constantly asked her about the payment, showing frustration and anxiety. | The tax payment process was confusing and unclear, causing delays; parents feared penalties or legal issues. | University student; her mom and dad, both concerned about deadlines and consequences. |
+| 2 | She had to pay her uncle, who works in administrative tasks, to help her process the tax payment. | She contacted him, explained the situation, and transferred money for his assistance. | Without knowing the procedure, she relied on a third party, which caused an unexpected economic expense. | University student; her uncle, an experienced person in such errands, acting as a paid helper. |
+| 3 | She tried to understand the payment process through official sources and family guidance. | She browsed the tax webpage and asked her parents for advice, but both sources contradicted each other. | The official webpage was unclear, and her parents had outdated information, leading to confusion and stress. | University student; her parents, who provided outdated advice. |
+| 4 | She went to a physical office to get her RUT document, already having booked an appointment online. | Upon arrival, the security guard ignored her appointment confirmation and made her take a turn and wait for hours. | There was a lack of coordination between the online appointment system and the in-person office process. | University student; a security guard at the physical office. |
+
+Insights from this interview were the following:
+
+1. **Confusing and unclear tax processes create stress for both students and their families**  
+   Students face difficulty navigating tax payments, which results in pressure from parents who fear penalties and legal consequences.  
+
+2. **Students often rely on third parties (sometimes paid) to complete administrative tasks**  
+   Lack of clarity and knowledge forces students to seek external help, generating unexpected financial burdens.  
+
+3. **Official and informal information sources often contradict each other**  
+   Government websites are unclear, and family members may provide outdated or incorrect advice, which increases confusion.  
+
+4. **Disconnection between online systems and physical offices undermines efficiency**  
+   Even with appointments, students face long wait times due to poor coordination, leading to wasted time and frustration. 
 
 - **Gastronomic Offer**  
   - **Interviewer:** María José Amorocho
