@@ -171,10 +171,85 @@ Stage 1: Idea Generation (Divergence)
 We generated as many ideas as possible for each of the identified problems. All ideas were written by one team member in a shared WhatsApp group, with no discussion or evaluation of whether an idea was good or bad. The focus was purely on divergence—submitting everything that came to mind.  
 
 **Outcome:**  
-A comprehensive list of unfiltered ideas covering all four problem areas.  
-An image is presented as follows:  
+A comprehensive list of unfiltered ideas covering all four problem areas. The WhatsApp notes are shown below:  
 
-[Space for Image]
+---
+
+**Rational Choice (R), Most Likely to Delight (LD), Darling (D), Long Shot (L)**
+
+**Ideate (Errands):**
+- Forum  
+- DIAN advisor (tax advisor)  
+- Chatbot  
+- Timeline  
+- Google Maps of places where you need to go  
+- Interactive examples  
+- Show forms/documents  
+- My pending errands  
+- Reminders  
+- Alerts/notifications if there are changes  
+- Estimated times  
+- Share errand  
+- Direct integration with an entity  
+- Automation of errands  
+- Errand-related contacts  
+- Informative section  
+- Document scanning  
+
+**Ideate (Academic):**
+- Integration with CAPP  
+- Create subject plan  
+- Integration with Neon block  
+- View my academic profile  
+- Chatbot  
+- Performance graphs  
+- Alerts/warnings for subjects  
+- Academic information  
+- Suggestions  
+- Forum  
+- Semester plan (Double, Normal, Exchange, Internships)  
+- Contacts with university staff  
+- Automation of folder review appointments  
+- Integration with CTP  
+- Integration of transferable subjects  
+
+**Ideate (Housing):**
+- Apartment catalog  
+- Forum  
+- FAQ  
+- 3D apartment visualization  
+- Price filters  
+- User verification  
+- Show route from apartment to university  
+- Show roommate profiles  
+- Filters by regulations  
+- Chatbot  
+- Contacts for more information  
+- Schedule meetings  
+- Apartment planning  
+- Legal matters  
+
+**Ideate (Gastronomic Offer):**
+- Home delivery  
+- List of places  
+- Filters by price and type of gastronomy  
+- Interactive map  
+- Forum  
+- Chatbot  
+- Opening hours  
+- Ratings/Reviews  
+- Integration with university food ventures (*emprendimientos*)  
+- Payment portal  
+- Reserve food  
+- Alerts/notifications (discounts, coupons)  
+- News  
+- New places  
+- Menu display  
+- Integration with loyalty programs  
+- Budget-based plans  
+- Recommendations of created plans  
+- Nutritional information  
+- Integration with vending machine 
 
 ---
 
@@ -194,7 +269,7 @@ Each submitted idea was classified into one of four categories: *Rational Choice
 Stage 3: Prototype Brainstorming (Divergence)
 
 **Description:**  
-We restarted the brainstorming process, this time focusing on potential prototypes. As in Stage 1, one team member documented the discussion in the shared WhatsApp group. The focus was purely on divergence, where we explored different features that we hoped to implement.  
+We restarted the brainstorming process, this time focusing on potential prototypes. As in Stage 1, one team member documented the discussion in the shared WhatsApp group. The focus was purely on divergence, where we explored different features that we hoped to implement. The whatsapp is the same as in Stage 1, just because we edit it after each stage, so what you see in stage 1 is also a result of this stage, but the features in which we converged were only discussed.  
 
 **Outcome:**  
 A wide range of unfiltered prototype concepts covering various features.  
