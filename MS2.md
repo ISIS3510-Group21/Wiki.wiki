@@ -147,24 +147,24 @@ Insights from this interview were the following:
 
 | Situation | What? | How? | Why? | Who? |
 |-----------|-------|------|------|------|
-| 1 | The student’s parents were stressed because she couldn’t pay her taxes on time. | They constantly asked her about the payment, showing frustration and anxiety. | The tax payment process was confusing and unclear, causing delays; parents feared penalties or legal issues. | University student; her mom and dad, both concerned about deadlines and consequences. |
-| 2 | She had to pay her uncle, who works in administrative tasks, to help her process the tax payment. | She contacted him, explained the situation, and transferred money for his assistance. | Without knowing the procedure, she relied on a third party, which caused an unexpected economic expense. | University student; her uncle, an experienced person in such errands, acting as a paid helper. |
-| 3 | She tried to understand the payment process through official sources and family guidance. | She browsed the tax webpage and asked her parents for advice, but both sources contradicted each other. | The official webpage was unclear, and her parents had outdated information, leading to confusion and stress. | University student; her parents, who provided outdated advice. |
-| 4 | She went to a physical office to get her RUT document, already having booked an appointment online. | Upon arrival, the security guard ignored her appointment confirmation and made her take a turn and wait for hours. | There was a lack of coordination between the online appointment system and the in-person office process. | University student; a security guard at the physical office. |
+| 1 | Someone is talking with their friends through the phone. | He looks anxious, like he was expecting something good to happen. | He is asking to people he knows about places to live and move in, because he doesn't know where or how to start looking for. | A freshman from other city who got enrolled in a University in Bogotá. |
+| 2 | Someone is looking for an ad of a place to live, walking around the University. | He looks frustrated because it seems that search isn't working. | Some numbers in the ads aren't answering calls or replying to the messages, and other who answers already have been taken. | A freshman from other city who got enrolled in a University in Bogotá. |
+| 3 | Someone is leaving from a house. | He looks disappointed because it wasn't what he expected. | The information had been given to him was great, but the reality of the house is that isn't as great as it was expected. | A freshman from other city who got enrolled in a University in Bogotá. |
+| 4 | Someone is moving out from a house. | He looks angry because moving is stressing. | The roommates or the general environment wasn't great for him so he preferred moving out and look up for another place again. | A freshman from other city who got enrolled in a University in Bogotá. |
 
-Insights from this interview were the following:
+## Key Insights from Housing Interview
 
-1. **Confusing and unclear tax processes create stress for both students and their families**  
-   Students face difficulty navigating tax payments, which results in pressure from parents who fear penalties and legal consequences.  
+### **Lack of clear starting points creates anxiety and dependence on informal networks**
+Freshman students from other cities don't know where to begin their housing search, leading them to rely heavily on friends and social connections for guidance, creating anxiety about finding suitable accommodation.
 
-2. **Students often rely on third parties (sometimes paid) to complete administrative tasks**  
-   Lack of clarity and knowledge forces students to seek external help, generating unexpected financial burdens.  
+### **Inefficient communication channels lead to frustration in the housing search process**
+Students experience significant frustration when traditional methods (phone calls, messages) fail due to unresponsive landlords or already-occupied properties, indicating a breakdown in communication systems.
 
-3. **Official and informal information sources often contradict each other**  
-   Government websites are unclear, and family members may provide outdated or incorrect advice, which increases confusion.  
+### **Misleading information creates disappointment and trust issues**
+There's a significant gap between how housing options are presented and their actual conditions, leading to student disappointment and potentially damaging trust in future housing searches.
 
-4. **Disconnection between online systems and physical offices undermines efficiency**  
-   Even with appointments, students face long wait times due to poor coordination, leading to wasted time and frustration. 
+### **Poor living conditions force costly and stressful relocation cycles**
+Incompatible roommates and unsuitable living environments create a cycle where students must repeatedly search for new housing, increasing both financial burden and emotional stress throughout their university experience.
 
 - **Gastronomic Offer**  
   - **Interviewer:** María José Amorocho
