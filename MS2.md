@@ -152,18 +152,18 @@ Insights from this interview were the following:
 | 3 | Someone is leaving from a house. | He looks disappointed because it wasn't what he expected. | The information had been given to him was great, but the reality of the house is that isn't as great as it was expected. | A freshman from other city who got enrolled in a University in Bogotá. |
 | 4 | Someone is moving out from a house. | He looks angry because moving is stressing. | The roommates or the general environment wasn't great for him so he preferred moving out and look up for another place again. | A freshman from other city who got enrolled in a University in Bogotá. |
 
-## Key Insights from Housing Interview
+Insights from this interview were the following:
 
-### **Lack of clear starting points creates anxiety and dependence on informal networks**
+1. **Lack of clear starting points creates anxiety and dependence on informal networks**
 Freshman students from other cities don't know where to begin their housing search, leading them to rely heavily on friends and social connections for guidance, creating anxiety about finding suitable accommodation.
 
-### **Inefficient communication channels lead to frustration in the housing search process**
+2. **Inefficient communication channels lead to frustration in the housing search process**
 Students experience significant frustration when traditional methods (phone calls, messages) fail due to unresponsive landlords or already-occupied properties, indicating a breakdown in communication systems.
 
-### **Misleading information creates disappointment and trust issues**
+3. **Misleading information creates disappointment and trust issues**
 There's a significant gap between how housing options are presented and their actual conditions, leading to student disappointment and potentially damaging trust in future housing searches.
 
-### **Poor living conditions force costly and stressful relocation cycles**
+4. **Poor living conditions force costly and stressful relocation cycles**
 Incompatible roommates and unsuitable living environments create a cycle where students must repeatedly search for new housing, increasing both financial burden and emotional stress throughout their university experience.
 
 - **Gastronomic Offer**  
