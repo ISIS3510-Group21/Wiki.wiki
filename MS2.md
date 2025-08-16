@@ -371,7 +371,7 @@ Each submitted idea was classified into one of four categories: *Rational Choice
 Stage 3: Prototype Brainstorming (Divergence)
 
 **Description:**  
-We restarted the brainstorming process, this time focusing on potential prototypes. As in Stage 1, one team member documented the discussion in the shared WhatsApp group. The focus was purely on divergence, where we explored different features that we hoped to implement. The whatsapp is the same as in Stage 1, just because we edit it after each stage, so what you see in stage 1 is also a result of this stage, but the features in which we converged were only discussed.  
+From now on we will only refer to the *Housing Foreigners** problem as it won the stage 2 vote for *The Darling* hence is the idea that we will work on. We restarted the brainstorming process, this time focusing on potential prototypes. As in Stage 1, one team member documented the discussion in the shared WhatsApp group. The focus was purely on divergence, where we explored different features that we hoped to implement. The whatsapp is the same as in Stage 1, just because we edit it after each stage, so what you see in stage 1 is also a result of this stage, but the features in which we converged were only discussed.  
 
 **Outcome:**  
 A wide range of unfiltered prototype concepts covering various features.  
