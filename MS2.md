@@ -32,6 +32,9 @@ Each entry includes: the name of the person who conducted it, the problem refere
 - **Gastronomic Offer**  
   - María José Amorocho — [Interview Template Link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Interview%20Templates/Interview%20Template%20-%20Gastronomic%20Offer%20-%20Maria%20Jose%20Amorocho.pdf)
 
+- **Gastronomic Offer**  
+  - Juan Esteban Ríos — [Interview Template Link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Interview%20Templates/Interview%20Structure%20%E2%80%94%20Gastronomic%20Offer%20%E2%80%94%20Juan%20Rios.pdf)
+
 # Interview Summary
 Now we will proceed to present the summaries of the interviews conducted for the following problems.  
 Each entry includes: the name of the person who conducted it, the problem reference name, and a link to the corresponding interview summary stored in the code repository.  
@@ -51,6 +54,8 @@ If the interview was conducted in Spanish, an additional repository link will be
 - **Gastronomic Offer**  
   - María José Amorocho — [Summary link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Summary%20Interviews/Summary%20-%20Gastronomic%20Offer%20-%20Maria%20Jose%20Amorocho.mp3) — [Transcript link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Transcripts/Interview%20Summary%20Transcript%20-%20Gastronomic%20offer%20-%20Maria%20Jose%20Amorocho.pdf)
 
+- **Gastronomic Offer**  
+  - Juan Esteban Ríos — [Summary link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Summary%20Interviews/Summary%20%E2%80%94%20Gastronomic%20Offer%20%E2%80%94%20Juan%20Rios.mp4) — [Transcript link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Transcripts/Interview%20Transcript%20%E2%80%94%20Gastronomic%20Offer%20%E2%80%94%20Juan%20Rios.pdf)
 
 # Full Interview
 This section serves as proof that the interviews for the following problems were actually conducted.  
@@ -71,6 +76,8 @@ If the interview was conducted in Spanish, an additional repository link will be
 - **Gastronomic Offer**  
   - María José Amorocho — [Full interview link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Full%20Interviews/Full%20Interview%20-%20Gastronomic%20Offer%20-%20Maria%20Jose%20Amorocho.mp3) — [Transcript link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Transcripts/Interview%20Transcript%20-%20Gastronomic%20offer%20-%20Maria%20Jose%20Amorocho.pdf)
 
+- **Gastronomic Offer**  
+  - Juan Esteban Ríos — [Full interview link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Full%20Interviews/Full%20Interview%20-%20Gastronomic%20Offer%20-%20Juan%20Rios.mp4)
 
 # Situations
 In this section, we identify four complete situations for each interview conducted.  
