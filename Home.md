@@ -5,6 +5,8 @@ The following section outlines the structure and organization of this wiki.
 - María José Amorocho, m.amorocho, 202220179, Kotlin
 - Juan Pablo Baldion, j.baldion, 202214765, Kotlin
 - Jhoan Sebastian Sánchez Suarez, js.sanchezs12, 202215911, Flutter
+- Camilo Inoue, 202225593, c.inoue, Flutter
+-
 
 ---
 
@@ -15,8 +17,7 @@ This wiki is organized into **four sprints**, each divided into **four micro-spr
 - Each micro-sprint page will **list and describe all related deliverables** for that milestone, including links to source code, documentation, and other assets.  
 
 **Structure Overview:**  
-- **General Information** → Current page with team details and project overview.  
-- **Sprint X** → Group of four micro-sprint pages (MS1–MS4).  
+- **Home** → Current page with team details and project overview.  
 - **Micro-sprint pages** → Detailed descriptions of deliverables, objectives, and relevant resources.  
 
 ---
