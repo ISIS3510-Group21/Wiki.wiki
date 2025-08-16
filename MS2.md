@@ -88,6 +88,20 @@ Each entry includes the name of the person who conducted the interview and the f
 | 3 | She tried to understand the payment process through official sources and family guidance. | She browsed the tax webpage and asked her parents for advice, but both sources contradicted each other. | The official webpage was unclear, and her parents had outdated information, leading to confusion and stress. | University student; her parents, who provided outdated advice. |
 | 4 | She went to a physical office to get her RUT document, already having booked an appointment online. | Upon arrival, the security guard ignored her appointment confirmation and made her take a turn and wait for hours. | There was a lack of coordination between the online appointment system and the in-person office process. | University student; a security guard at the physical office. |
 
+Insights from this interview were the following:
+
+1. **Confusing and unclear tax processes create stress for both students and their families**  
+   Students face difficulty navigating tax payments, which results in pressure from parents who fear penalties and legal consequences.  
+
+2. **Students often rely on third parties (sometimes paid) to complete administrative tasks**  
+   Lack of clarity and knowledge forces students to seek external help, generating unexpected financial burdens.  
+
+3. **Official and informal information sources often contradict each other**  
+   Government websites are unclear, and family members may provide outdated or incorrect advice, which increases confusion.  
+
+4. **Disconnection between online systems and physical offices undermines efficiency**  
+   Even with appointments, students face long wait times due to poor coordination, leading to wasted time and frustration.  
+
 
 - **Academic Tracking**  
   - **Interviewer:** Juan Pablo Baldion 
