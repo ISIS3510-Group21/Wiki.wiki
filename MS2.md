@@ -45,6 +45,9 @@ If the interview was conducted in Spanish, an additional repository link will be
 
   - Eric Alarcon Dolynko — [Summary link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Summary%20Interviews/Summary%20-%20Errands%20-%20Alarcon%20Eric.m4a)
 
+- **Errands**  
+ - Camilo Inoue — [Summary link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Summary%20Interviews/Summary%20Interview%20-%20Errands%20-%20Camilo%20Inoue.mp3)
+
 - **Academic Tracking**  
   - Juan Pablo Baldion — [Summary link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Summary%20Interviews/SummaryInterview%20%20-%20Academic%20Tracking%20-%20Baldion%20Juan%20P.wav) — [Transcript link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Transcripts/InterviewTranscription%20-%20Academic%20Tracking%20-%20Baldion%20Juan%20P.pdf)
 
@@ -70,6 +73,9 @@ If the interview was conducted in Spanish, an additional repository link will be
 - **Errands**  
 
   - Eric Alarcon Dolynko — [Full interview link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Full%20Interviews/Full%20Interview%20-%20Errands%20-%20Alarcon%20Eric.mp4)
+
+- **Errands**  
+ - Camilo Inoue — [Full interview link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Full%20Interviews/Full%20Interview%20-%20Errands%20-%20Camilo%20Inoue.mp3)
 
 - **Academic Tracking**  
   - Juan Pablo Baldion — [Full interview link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Full%20Interviews/Full%20Interview%20-%20Academic%20Tracking%20-%20Baldion%20Juan%20P.m4a) — [Transcript link](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS2/Transcripts/SummaryInterview%20-%20Academic%20Tracking%20-%20Baldion%20Juan%20P.pdf)
