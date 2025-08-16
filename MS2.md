@@ -188,6 +188,25 @@ The insights found are based on:
 - There are some platforms that facilitate the visibility of establishments that certain community members know about and use, although it seems they don't have much impact on decision-making (at least for this specific case).
 
   - **Interviewer:**
+Juan Esteban Ríos
+
+| Situation | What? | How? | Why? | Who? |
+|-----------|-------|------|------|------|
+| 1 | Gabriela has lunch in Uniandes instead of bringing food | She looks for new places to eat with her friends or with her sister | She prefers variety and enjoys trying new options | Gabriela values exploration in her eating habits |
+| 2 | She thinks the gastronomic offer at Uniandes is broad. | She noticed that new students (like her cousin) often  assume eating is expensive because they see a few restaurants | Misinformation makes students believe there are few affordable options | Gabriela is well-informed after 7 semesters at the university |
+| 3 | Gabriela has learned about restaurants through recommendations | She relied on her sister and friends to discover new places | Word of mouth was her main source of information. | She represents students who build their knowledge of the gastronomic offer through social networks and peer influence |
+| 4 | She disagrees that there is little variety in food and prices | She gives examples. | She sees variety both in price and foods. | Gabriela is a student with good knowledge in gastronomic offer. |
+| 5 | Gabriela thinks a technological tool could improve access to information | She suggests an app showing places, menus, and offers | This would help students  make better choices | She identifies a tech solution to cover the gap in awareness |
+
+---
+
+## Insights
+
+- The lack of information leads many to believe eating on campus is expensive and limited.
+- Friends are the main channel for discovering new places.
+- Affordable options exist (15k–17k lunches).
+- Gabriela represents students who value variety.
+- An app could increase awareness of existing restaurants, menus, and offers.
 
 # Journey Map
 For this stage, the selected problems to be represented in a Journey Map are **Housing Foreigners** and **Errands**.  
