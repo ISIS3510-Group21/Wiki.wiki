@@ -32,7 +32,8 @@ After gathering all the ideas, the group voted on the four most appealing and co
 
 
 # Empathy Maps
-
+### Empathy Map 1 - Exchange Student
+![image](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20map%20-%20Juan%20Pablo%20Baldion.png?raw=true)
 # Personas
 With the insights gathered from previous users, three types of people were identified, which are described below.
 ### Exchange Student
