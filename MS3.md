@@ -35,7 +35,7 @@ After gathering all the ideas, the group voted on the four most appealing and co
 
 # Personas
 With the insights gathered from previous users, three types of people were identified, which are described below.
-
+![image](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Personas/Persona%20Exchange%20Student.png?raw=true)
 <img width="1522" height="1136" alt="PersonaDiagram" src="https://github.com/user-attachments/assets/73199ece-2749-4621-b4f1-63058a050580" />
 
 
