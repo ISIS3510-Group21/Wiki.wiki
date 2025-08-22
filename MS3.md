@@ -10,7 +10,7 @@ The stages of the above process are shown below
 For each of the five big issues chosen, various ideas were generated. 
 At this stage, the important thing was to have a large number of ideas that captured a wide range of characteristics that a final solution could contain, regardless of its viability or quality.
 
-<img width="3005" height="900" alt="Brainstorming" src="https://github.com/user-attachments/assets/694d0aa2-e7fb-49ae-84fa-867ed89b119c" />
+<img width="3005" height="800" alt="Brainstorming" src="https://github.com/user-attachments/assets/694d0aa2-e7fb-49ae-84fa-867ed89b119c" />
 
 ## b. Convergence Stage
 
