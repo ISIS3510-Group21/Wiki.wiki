@@ -76,14 +76,23 @@ Taking into account the most voted features and after a group discussion, the pr
 ## Empathy Map 4 - Foreign Student from Colombia (Camilo Inoue)
 ![image](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20map%20-%20Camilo%20Inoue.png)
 
+## Empathy Map 5 - Looking for a roommate (Jhoan Sanchez)
+![image](https://github.com/ISIS3510-Group21/Wiki/blob/8602aeb68967039d4b7611d6f82537bc209a0e30/Sprint%201/MS3/Empathy%20Maps/Empathy%20map%20-%20Jhoan%20Sanchez%20-%20Roomate.png)
+
+## Empathy Map 6 - Lessor (Jhoan Sanchez)
+![image](https://github.com/ISIS3510-Group21/Wiki/blob/a945da1c0e0564d88b4e7fb23c43de37f616e278/Sprint%201/MS3/Empathy%20Maps/Empathy%20map%20-%20Jhoan%20Sanchez%20-%20Lesser%20.png)
+
 # Personas
-With the insights gathered from previous users, three types of people were identified, which are described below.
+With the insights gathered from previous users, four types of persona were identified, which are described below.
 ## Exchange Student
 ![image](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Personas/Persona%20Exchange%20Student.png)
 ## Student living far away
 ![image](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Personas/Persona%20Far%20Away%20Student.png)
 ## Foreign Student from Colombia
 ![image](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Personas/PersonaChart%20-%20Camilo%20Inoue.png)
+## Looking for a roommate
+![image](https://github.com/ISIS3510-Group21/Wiki/blob/a945da1c0e0564d88b4e7fb23c43de37f616e278/Sprint%201/MS3/Personas/PersonaChart%20-%20Jhoan%20Sanchez%20-%20Looking%20for%20roomie.png)
+
 
 
 # Solution Description
