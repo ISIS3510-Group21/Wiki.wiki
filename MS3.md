@@ -70,7 +70,7 @@ Taking into account the most voted features and after a group discussion, the pr
 ## Empathy Map 2 - Student that lives far away (Maria José)
 ![image](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20Map%20-%20Maria%20Jose%20Amorocho.png)
 
-## Empathy Map 3 - Exchange Student that isn´t from Colombia
+## Empathy Map 3 - Exchange Student that isn´t from Colombia (Eric Alarcon)
 ![image](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20map%20-%20Eric%20Alarcon%20Dolynko.png)
 
 # Personas
