@@ -22,7 +22,7 @@ The stages of the above process are shown below
 For each of the five big issues chosen, various ideas were generated. <br>
 At this stage, the important thing was to have a large number of ideas that captured a wide range of characteristics that a final solution could contain, regardless of its viability or quality.
 
-<img width="3005" height="600" alt="Brainstorming" src="https://github.com/user-attachments/assets/694d0aa2-e7fb-49ae-84fa-867ed89b119c" />
+<img width="1776" height="1393" alt="new brainstorming w likes" src="https://github.com/user-attachments/assets/be712cd3-194b-4d2e-94d4-1e3c7d43c600" />
 
 ## Convergence Stage
 Once we had various ideas for features that could be included in the solution to each problem, each member voted for the features that most appealed to them for each of the four situations.
@@ -34,13 +34,18 @@ Taking into account the most voted features and after a group discussion, the pr
 
 
 # Empathy Maps
-### Empathy Map 1 - Exchange Student
+## Empathy Map 1 - Exchange Student
 ![image](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20map%20-%20Juan%20Pablo%20Baldion.png?raw=true)
+
+## Empathy Map 2 - Student that lives far away
+<img width="3587" height="4320" alt="EmpathyMap-majo" src="https://github.com/user-attachments/assets/dca2f818-faa1-4124-af59-5a9251d4e459" />
+
+
 # Personas
 With the insights gathered from previous users, three types of people were identified, which are described below.
-### Exchange Student
+## Exchange Student
 ![image](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Personas/Persona%20Exchange%20Student.png?raw=true)
-### Student living far away
+## Student living far away
 <img width="1522" height="1136" alt="PersonaDiagram" src="https://github.com/user-attachments/assets/73199ece-2749-4621-b4f1-63058a050580" />
 
 
