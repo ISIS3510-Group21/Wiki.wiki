@@ -28,7 +28,9 @@ To choose some smart features, another brainstorming session was done (with the 
 # Empathy Maps
 
 # Personas
-<img width="1522" height="1536" alt="PersonaDiagram" src="https://github.com/user-attachments/assets/73199ece-2749-4621-b4f1-63058a050580" />
+With the insights gathered from previous users, three types of people were identified, which are described below.
+
+<img width="1522" height="1136" alt="PersonaDiagram" src="https://github.com/user-attachments/assets/73199ece-2749-4621-b4f1-63058a050580" />
 
 
 # Solution Description
