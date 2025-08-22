@@ -64,12 +64,14 @@ Taking into account the most voted features and after a group discussion, the pr
 
 
 # Empathy Maps
-## Empathy Map 1 - Exchange Student
+## Empathy Map 1 - Exchange Student (Juan Pablo)
 ![image](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20map%20-%20Juan%20Pablo%20Baldion.png?raw=true)
 
-## Empathy Map 2 - Student that lives far away
+## Empathy Map 2 - Student that lives far away (Maria José)
 ![image](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20Map%20-%20Maria%20Jose%20Amorocho.png)
 
+## Empathy Map 3 - Exchange Student that isn´t from Colombia
+![image](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20map%20-%20Eric%20Alarcon%20Dolynko.png)
 
 # Personas
 With the insights gathered from previous users, three types of people were identified, which are described below.
