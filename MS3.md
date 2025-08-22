@@ -73,12 +73,17 @@ Taking into account the most voted features and after a group discussion, the pr
 ## Empathy Map 3 - Exchange Student that isn´t from Colombia (Eric Alarcon)
 ![image](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20map%20-%20Eric%20Alarcon%20Dolynko.png)
 
+## Empathy Map 4 - Foreign Student from Colombia (Camilo Inoue)
+![image](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20map%20-%20Camilo%20Inoue.png)
+
 # Personas
 With the insights gathered from previous users, three types of people were identified, which are described below.
 ## Exchange Student
 ![image](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Personas/Persona%20Exchange%20Student.png)
 ## Student living far away
 ![image](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Personas/Persona%20Far%20Away%20Student.png)
+## Foreign Student from Colombia
+![image](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Personas/PersonaChart%20-%20Camilo%20Inoue.png)
 
 
 # Solution Description
