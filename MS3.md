@@ -1,16 +1,46 @@
 **Important note**: due to the withdrawal of Juan Esteban Ríos, we are now a group of 5 people.
 
-# Brainstorming Process
+# Brainstorming Report — Smart Features for **Housing Foreigners**
 
-## Smart Features Selection
-To choose some smart features, another brainstorming session was done (with the problem already chosen).
-<img width="1255" height="672" alt="smart features brainstorming" src="https://github.com/user-attachments/assets/8497aaa6-7f1c-48c5-b8b1-aff2e3e453b5" />
+> As specified in class, this brainstorming session focused on generating **smart features** for the idea we selected in the last microsprint: **Housing Barriers for Foreign Students (Housing Foreigners)** in Bogotá.
 
-After gathering all the ideas, the group voted on the four most appealing and convenient features for the project. The smart features chosen were:
-- Recommendations based on homes already searched for or viewed
-- Give the tenant advice about their housing post
-- Notifications of new posts based on preferences
-- Suggestions for housing with roommates with similar habits
+## Context (Problem Recap)
+
+Many students move to Bogotá to attend university and struggle to find suitable housing. Typical channels—shared student apartments, social media groups, and street ads—are slow, noisy, and often lead to co-living conflicts (habits, cleanliness, finances). Our goal is to design **smart, assistive features** that reduce friction and help foreign students discover trustworthy, compatible housing faster.
+
+
+## Method Used: Divergence → Convergence with the “Yes, and …” Mindset
+
+### Divergence (10 minutes)
+- Each group member posted candidate **smart features** on our Mural board.  
+- Before adding a card, the author briefly checked with the group: *“Is this truly a **smart** feature?*  
+- We embraced **“Yes, and …”** to build on ideas without blocking—adding complements, variations, or bolder versions of what others had just posted.  
+- After the initial burst (~10 minutes), we skimmed the wall and **augmented** ideas by complementing existing ones or adding new ones which are inspired in the previous ones.
+
+### Convergence
+- We then **voted** for the features that add the most value to our solution.  
+- Voting mechanic: each member placed a **heart (♥)** on their favorite cards in Mural.   A
+- Evidence: see the attached screenshot of the Mural board with hearts (Figure 1).
+
+> **Figure 1.** Mural board with divergence ideas and ♥ votes.  
+> <img width="1255" height="672" alt="smart features brainstorming" src="https://github.com/user-attachments/assets/8497aaa6-7f1c-48c5-b8b1-aff2e3e453b5" />
+---
+
+## Voting & Selection (Convergence Outcomes)
+
+After gathering and discussing the wall, each member placed **♥ votes** on the ideas that promised the **highest value** for foreign students (impact × feasibility). The **four selected smart features** (most hearts) are:
+
+1. **Recommendations based on homes already searched for or viewed**  
+   - A learning system suggests relevant new listings and re-ranks feeds as the student interacts.
+
+2. **Give the tenant advice about their housing post**  
+   - An AI “coach” reviews the student’s post (or message) and suggests clearer titles, photos to add, price justification, and missing details to build trust.
+
+3. **Notifications of new posts based on preferences**  
+   - Real-time or batched alerts when fresh listings match budget, commute, neighborhood, and amenities.
+
+4. **Suggestions for housing with roommates with similar habits**  
+   - Compatibility scoring proposes flats/roommates aligned with cleanliness, schedules, noise tolerance, and lifestyle.
 
 # Decision Process
 
