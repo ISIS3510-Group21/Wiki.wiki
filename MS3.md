@@ -20,9 +20,15 @@ Taking into account the most voted features and after a group discussion, the pr
 - **Gastronomic Offer**: Most Likely to Delight → We believe students would enjoy an app that shows gastronomic options, including small university-related food ventures (emprendimientos) with delivery options.
 - **Housing Foreigners**: The Darling → Its implementation is plausible and has a lot of room for expansion.
 
-## Smart Features election
+## Smart Features Selection
 To choose some smart features, another brainstorming session was done (with the problem already chosen).
 <img width="1255" height="672" alt="smart features brainstorming" src="https://github.com/user-attachments/assets/8497aaa6-7f1c-48c5-b8b1-aff2e3e453b5" />
+
+After gathering all the ideas, the group voted on the four most appealing and convenient features for the project. The smart features chosen were:
+- Recommendations based on homes already searched for or viewed
+- Give the tenant advice about their housing post
+- Notifications of new posts based on preferences
+- Suggestions for housing with roommates with similar habits
 
 
 # Empathy Maps
