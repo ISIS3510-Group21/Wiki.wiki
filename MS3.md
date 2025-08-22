@@ -13,6 +13,12 @@ At this stage, the important thing was to have a large number of ideas that capt
 <img width="3005" height="600" alt="Brainstorming" src="https://github.com/user-attachments/assets/694d0aa2-e7fb-49ae-84fa-867ed89b119c" />
 
 ## Convergence Stage
+Once we had various ideas for features that could be included in the solution to each problem, each member voted for the features that most appealed to them for each of the four situations.
+Taking into account the most voted features and after a group discussion, the problems were classified as follows:
+- **Errands**: Rational Choice → Because its implementation is really plausible and solves a common problem.
+- **Academic Tracking**: Long Shot → Due to all the difficulties with implementation, such as finding the APIs of the websites and having access to private data.
+- **Gastronomic Offer**: Most Likely to Delight → We believe students would enjoy an app that shows gastronomic options, including small university-related food ventures (emprendimientos) with delivery options.
+- **Housing Foreigners**: The Darling → Its implementation is plausible and has a lot of room for expansion.
 
 
 # Empathy Maps
