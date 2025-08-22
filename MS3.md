@@ -7,7 +7,7 @@ To choose a single problem, we followed the strategy of **divergence and converg
 The stages of the above process are shown below
 
 ## Divergence Stage
-For each of the five big issues chosen, various ideas were generated. 
+For each of the five big issues chosen, various ideas were generated. <br>
 At this stage, the important thing was to have a large number of ideas that captured a wide range of characteristics that a final solution could contain, regardless of its viability or quality.
 
 <img width="3005" height="600" alt="Brainstorming" src="https://github.com/user-attachments/assets/694d0aa2-e7fb-49ae-84fa-867ed89b119c" />
@@ -20,10 +20,16 @@ Taking into account the most voted features and after a group discussion, the pr
 - **Gastronomic Offer**: Most Likely to Delight → We believe students would enjoy an app that shows gastronomic options, including small university-related food ventures (emprendimientos) with delivery options.
 - **Housing Foreigners**: The Darling → Its implementation is plausible and has a lot of room for expansion.
 
+## Smart Features election
+To choose some smart features, another brainstorming session was done (with the problem already chosen).
+<img width="1255" height="872" alt="smart features brainstorming" src="https://github.com/user-attachments/assets/8497aaa6-7f1c-48c5-b8b1-aff2e3e453b5" />
+
 
 # Empathy Maps
 
 # Personas
+<img width="1522" height="1636" alt="PersonaDiagram" src="https://github.com/user-attachments/assets/73199ece-2749-4621-b4f1-63058a050580" />
+
 
 # Solution Description
 
