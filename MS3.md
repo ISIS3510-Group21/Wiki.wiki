@@ -22,13 +22,13 @@ Taking into account the most voted features and after a group discussion, the pr
 
 ## Smart Features election
 To choose some smart features, another brainstorming session was done (with the problem already chosen).
-<img width="1255" height="872" alt="smart features brainstorming" src="https://github.com/user-attachments/assets/8497aaa6-7f1c-48c5-b8b1-aff2e3e453b5" />
+<img width="1255" height="672" alt="smart features brainstorming" src="https://github.com/user-attachments/assets/8497aaa6-7f1c-48c5-b8b1-aff2e3e453b5" />
 
 
 # Empathy Maps
 
 # Personas
-<img width="1522" height="1636" alt="PersonaDiagram" src="https://github.com/user-attachments/assets/73199ece-2749-4621-b4f1-63058a050580" />
+<img width="1522" height="1536" alt="PersonaDiagram" src="https://github.com/user-attachments/assets/73199ece-2749-4621-b4f1-63058a050580" />
 
 
 # Solution Description
