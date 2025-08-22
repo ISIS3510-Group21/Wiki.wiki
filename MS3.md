@@ -1,6 +1,6 @@
 **Important note**: due to the withdrawal of Juan Esteban Ríos, we are now a group of 5 people.
 
-# Brainstorming Report — Smart Features for **Housing Foreigners**
+# Brainstorming 
 
 > As specified in class, this brainstorming session focused on generating **smart features** for the idea we selected in the last microsprint: **Housing Barriers for Foreign Students (Housing Foreigners)** in Bogotá.
 
