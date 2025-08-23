@@ -101,3 +101,25 @@ The proposed solution is a mobile application that centralizes and simplifies th
 
 Beyond being a housing directory, the application functions as a student community hub. It integrates reviews, comments, and forums where students can share experiences and recommendations about landlords, neighborhoods, or services near the university (such as supermarkets, cafés, gyms, or public transport). Students can also schedule visits directly through the platform and check upcoming room availability, which adds planning flexibility. On top of these core features, the platform incorporates smart tools such as personalized recommendations, real-time notifications, and roommate compatibility suggestions, all designed to make the housing search not only faster but also more aligned with each student’s lifestyle and expectations.
 
+To help you visualize our idea we show you a figma we developed that illustrates the core features previously described.
+
+## Listing of different housing options
+
+Imagen 1
+
+## Detailed information about a specific housing
+
+Imagen 2
+
+## Schedule visits 
+
+Imagen 3
+
+## Review and comment section
+
+Imagen 4
+
+## Forum 
+
+Imagen 5
+
