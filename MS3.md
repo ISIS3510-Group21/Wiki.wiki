@@ -104,22 +104,17 @@ Beyond being a housing directory, the application functions as a student communi
 To help you visualize our idea we show you a figma we developed that illustrates the core features previously described.
 
 ## Listing of different housing options
-
-Imagen 1
+<img src="https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Prototype/Prototype-1.png" alt="Sample Image" height="600">
 
 ## Detailed information about a specific housing
-
-Imagen 2
+<img src="https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Prototype/Prototype-2.png" alt="Sample Image" height="600">
 
 ## Schedule visits 
-
-Imagen 3
+<img src="https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Prototype/Prototype-4.png" alt="Sample Image" height="600">
 
 ## Review and comment section
-
-Imagen 4
+<img src="https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Prototype/Prototype-3.png" alt="Sample Image" height="600">
 
 ## Forum 
-
-Imagen 5
+<img src="https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Prototype/Prototype-5.png" alt="Sample Image" height="600">
 
