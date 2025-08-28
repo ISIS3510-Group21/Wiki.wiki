@@ -78,14 +78,11 @@ The platform can include a structured feedback and rating system where students 
 
 <hr/>
 
-Problem:
-Many female students feel more comfortable and secure living with other women. However, most current housing search methods do not provide clear filters or guarantees to ensure that roommates will be exclusively female. This creates uncertainty and limits their options.
+**Problem:** Many female students feel more comfortable and secure living with other women. However, most current housing search methods do not provide clear filters or guarantees to ensure that roommates will be exclusively female. This creates uncertainty and limits their options.
 
-Alternatives:
-Some students rely on word-of-mouth recommendations, private groups, or scattered social media posts to find all-female housing. These approaches are unreliable, slow, and often lack verified information.
+**Alternatives:** Some students rely on word-of-mouth recommendations, private groups, or scattered social media posts to find all-female housing. These approaches are unreliable, slow, and often lack verified information.
 
-Solution:
-The platform can offer dedicated filters and compatibility settings that allow female students to search specifically for housing where all roommates are women. Verified listings and transparent roommate profiles would increase trust and make the search faster, safer, and more aligned with their preferences.
+**Solution:** The platform can offer dedicated filters and compatibility settings that allow female students to search specifically for housing where all roommates are women. Verified listings and transparent roommate profiles would increase trust and make the search faster, safer, and more aligned with their preferences.
 
 # Context Canvas
 # Business Questions
