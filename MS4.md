@@ -67,14 +67,11 @@
 
 <hr/>
 
-Problem:
-Property owners who rent to students often lack reliable ways to evaluate the quality of the housing experience they provide. Without structured feedback, they cannot clearly identify what aspects of their property or management are working well and what areas need improvement.
+**Problem:** Property owners who rent to students often lack reliable ways to evaluate the quality of the housing experience they provide. Without structured feedback, they cannot clearly identify what aspects of their property or management are working well and what areas need improvement.
 
-Alternatives:
-At present, landlords rely on informal comments, occasional complaints, or word-of-mouth recommendations. This feedback is often scattered, subjective, or received too late to make meaningful improvements.
+**Alternatives:** At present, landlords rely on informal comments, occasional complaints, or word-of-mouth recommendations. This feedback is often scattered, subjective, or received too late to make meaningful improvements.
 
-Solution:
-The platform can include a structured feedback and rating system where students can share their experiences after living in a property. This allows owners to gather actionable insights, improve their offerings, and build a reputation based on transparency and continuous improvement.
+**Solution:** The platform can include a structured feedback and rating system where students can share their experiences after living in a property. This allows owners to gather actionable insights, improve their offerings, and build a reputation based on transparency and continuous improvement.
 
 <hr/>
 
