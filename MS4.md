@@ -51,6 +51,42 @@
 
 <hr/>
 
+**Problem:** Small landlords struggle to reach the student audience effectively, relying on scattered social media ads or word of mouth, which limits visibility.
+
+**Alternatives:** Posting on Facebook groups, Metrocuadrado, or printing flyers, but these channels are saturated, unreliable, and don’t target university students directly.
+
+**Solution:** The platform centralizes housing offers for the student community, increasing visibility through smart recommendations and direct matching with interested tenants.
+
+<hr/>
+
+**Problem:** When students decide to move closer to the university, it is often their first time going through a rental process. This creates doubts and uncertainty about legal procedures, required documents, contracts to be signed, and their rights and responsibilities as tenants.
+
+**Alternatives:** Currently, they try to resolve their concerns by asking friends, family, or searching for information online. However, the information they find is usually incomplete, confusing, or unreliable, which increases stress and insecurity before making a decision.
+
+**Solution:** The platform can provide clear, student-friendly guides for first-time renters, including simple explanations of legal processes, checklists of required documents, and alerts about important contract clauses. This reduces uncertainty and enables a safer, more reliable first rental experience.
+
+<hr/>
+
+Problem:
+Property owners who rent to students often lack reliable ways to evaluate the quality of the housing experience they provide. Without structured feedback, they cannot clearly identify what aspects of their property or management are working well and what areas need improvement.
+
+Alternatives:
+At present, landlords rely on informal comments, occasional complaints, or word-of-mouth recommendations. This feedback is often scattered, subjective, or received too late to make meaningful improvements.
+
+Solution:
+The platform can include a structured feedback and rating system where students can share their experiences after living in a property. This allows owners to gather actionable insights, improve their offerings, and build a reputation based on transparency and continuous improvement.
+
+<hr/>
+
+Problem:
+Many female students feel more comfortable and secure living with other women. However, most current housing search methods do not provide clear filters or guarantees to ensure that roommates will be exclusively female. This creates uncertainty and limits their options.
+
+Alternatives:
+Some students rely on word-of-mouth recommendations, private groups, or scattered social media posts to find all-female housing. These approaches are unreliable, slow, and often lack verified information.
+
+Solution:
+The platform can offer dedicated filters and compatibility settings that allow female students to search specifically for housing where all roommates are women. Verified listings and transparent roommate profiles would increase trust and make the search faster, safer, and more aligned with their preferences.
+
 # Context Canvas
 # Business Questions
 # VD Map
