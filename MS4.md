@@ -90,7 +90,7 @@ For this Micro-Sprint we established named for previous personas and added one m
 
 # Context Canvas
 
-Now we present you ower context canvas:
+Now we present you our context canvas:
 
 ![Context Canvas](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/Context%20Canvas/Context%20Canvas.png)
 
