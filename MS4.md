@@ -2,7 +2,7 @@
 ## Problem Description
 ## Solution Description
 ## Updated Personas
-
+![Owner Persona](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/Updated%20Persona/Persona%20Owner%20-%20Camilo.png)
 
 For this Micro-Sprint we established named for previous personas and added one more persona that is vital for the features that we will present later on. Hence the following are all of the relevant personas we will be citing.
 
