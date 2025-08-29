@@ -89,5 +89,10 @@ For this Micro-Sprint we established named for previous personas and added one m
 **Solution:** The platform can offer dedicated filters and compatibility settings that allow female students to search specifically for housing where all roommates are women. Verified listings and transparent roommate profiles would increase trust and make the search faster, safer, and more aligned with their preferences.
 
 # Context Canvas
+
+Now we present you ower context canvas:
+
+![Context Canvas](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/Context%20Canvas/Context%20Canvas.png)
+
 # Business Questions
 # VD Map
