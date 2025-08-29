@@ -96,4 +96,6 @@ Now we present you our context canvas:
 ![Context Canvas](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/Context%20Canvas/Context%20Canvas.png)
 
 # Business Questions
+![Business Questions](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/Business%20questions/Business%20Questions.png)
+
 # VD Map
