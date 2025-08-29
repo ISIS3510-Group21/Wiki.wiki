@@ -1,10 +1,12 @@
 # Context
 ## Problem Description
 ## Solution Description
-## Updated Personas
+## Updated Persona
+For this Micro-Sprint we established named for previous personas and added one more persona that is vital for the features that we will present later on. Hence the following are all of the relevant personas we will be citing.
+
 ![Owner Persona](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/Updated%20Persona/Persona%20Owner%20-%20Camilo.png)
 
-For this Micro-Sprint we established named for previous personas and added one more persona that is vital for the features that we will present later on. Hence the following are all of the relevant personas we will be citing.
+![Persona Far Away Student Update](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/Updated%20Persona/Persona%20Far%20Away%20Student%20Update.png)
 
 
 
@@ -99,3 +101,4 @@ Now we present you our context canvas:
 ![Business Questions](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/Business%20questions/Business%20Questions.png)
 
 # VD Map
+![VD Map](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/VD%20Map/VD-diagram.png)
