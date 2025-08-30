@@ -1,6 +1,10 @@
 # Context
 ## Problem Description
+Many students, including exchange students, relocate to Bogotá for university but face difficulties finding suitable housing. Common options like shared apartments often cause roommate conflicts, while social media searches are cluttered with irrelevant posts. Friend recommendations help but are limited, and other methods like street ads are slow and ineffective.
+
 ## Solution Description
+The solution is a mobile app that simplifies student housing searches in Bogotá by offering a centralized, reliable platform for national and international students. It features detailed listings with key info on location, price, availability, and roommate lifestyles to reduce conflicts. The app also acts as a community hub with reviews, forums, and local recommendations, plus tools like visit scheduling, personalized suggestions, and compatibility matching to make finding housing faster, easier, and more aligned with students’ needs.
+
 ## Updated Persona
 For this Micro-Sprint we established named for previous personas and added one more persona that is vital for the features that we will present later on. Hence the following are all of the relevant personas we will be citing.
 
