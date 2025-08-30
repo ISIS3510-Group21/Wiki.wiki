@@ -8,13 +8,17 @@ The solution is a mobile app that simplifies student housing searches in Bogotá
 ## Updated Persona
 For this Micro-Sprint we established named for previous personas and added one more persona that is vital for the features that we will present later on. Hence the following are all of the relevant personas we will be citing.
 
+### Owner Persona 
 ![Owner Persona](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/Updated%20Persona/Persona%20Owner%20-%20Camilo.png)
 
+### Far Away Student Persona 
 ![Persona Far Away Student Update](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/Updated%20Persona/Persona%20Far%20Away%20Student%20Update.png)
 
-### Looking for roomate
-
+### Looking for roomate Persona 
 ![Looking for roomate](https://github.com/ISIS3510-Group21/Wiki/blob/d3c7a14f59bbf1680f2b70c59c010acf92e44d6b/Sprint%201/MS4/Updated%20Persona/Persona%20Looking%20for%20Roomaste%20-%20Jhoan%20Sanchez.png)
+
+### Exchange Student Persona 
+![Exchange student](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/Updated%20Persona/Persona%20Exchange%20Student.png)
 
 # Analytics Persona
 ![Analytics Persona](https://github.com/ISIS3510-Group21/Wiki/blob/d3c7a14f59bbf1680f2b70c59c010acf92e44d6b/Sprint%201/MS4/Analytics%20Persona/AnalyticsPersona.png)
