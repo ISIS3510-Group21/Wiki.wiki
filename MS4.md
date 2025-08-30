@@ -20,6 +20,9 @@ For this Micro-Sprint we established named for previous personas and added one m
 ### Exchange Student Persona 
 ![Exchange student](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/Updated%20Persona/Persona%20Exchange%20Student.png)
 
+### Foreign Student From Colombia Persona
+![Foreign Student From Colombia](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/Updated%20Persona/PersonaChart%20-%20Camilo%20Inoue.png)
+
 # Analytics Persona
 ![Analytics Persona](https://github.com/ISIS3510-Group21/Wiki/blob/d3c7a14f59bbf1680f2b70c59c010acf92e44d6b/Sprint%201/MS4/Analytics%20Persona/AnalyticsPersona.png)
 
