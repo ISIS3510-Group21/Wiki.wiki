@@ -86,6 +86,32 @@
 
 # Functional Scenarios
 
+### Foreign Student from Colombia (Esteban)
+- As a new student, I want to create my profile in the app by entering my name, degree program, university, and budget range so that the system can show me housing options that suit my situation.
+- I, Esteban, as a student who has just arrived in Bogotá from another city, want to open the WellHome app on my first day of university to search for housing near the campus, to find options less than a 20-minute walk from the university and in the price range of 600,000 to 800,000 COP.
+- I, Esteban, as a student who has already set up my search filters, want to receive a notification on my cell phone when a new apartment appears in the app that meets my price range and distance, so I don't miss the opportunity to check it out in time.
+
+### Student living far away (Borreguito)
+- I, Borreguito, as a student interested in moving to Chapinero, want to go into detail about a housing ad within the app, to see photos, price, included services, and rules of coexistence, and thus decide if that option suits my needs.
+- I, Borreguito, as a student who is unsure about an option, want to read reviews from other users who have lived in that property to get a clearer idea of the real experience there.
+- I, Borreguito, as a student who is evaluating several alternatives, want to save three property listings in my favorites section so that I can easily compare them in terms of price, location, and rules of coexistence before making a decision.
+
+### Exchange Student (Alexander)
+- I, Alexander, as a foreign exchange student, want to be able to translate the description of a property published in Spanish into English, so that I can better understand the conditions and avoid making mistakes when renting.
+- I, Alexander, want to schedule a visit to a room I found on the app, so that I can see the place on Saturday at 10:00 a.m. and feel more confident before renting.
+- I, Alexander, as a student who scheduled an appointment, want to receive a notification the day before reminding me of the time and place of the visit, so I don't forget and can better organize my schedule.
+
+### Looking for a roommate (Petunia)
+- As a student looking to share accommodation, I want to check how compatible I am with a potential roommate I found on the app, to confirm whether we share similar habits and lifestyles, and thus make a better decision about who to live with.
+- I, Petunia, as a student who has already found an apartment in Bogotá, want to use the WellHome app forum to write a comment about my experience looking for housing and living with roommates, so that other students arriving in the city can read my advice and make better decisions.
+
+### Owner (Pablo)
+- I, Pablo, as the owner of an apartment in Teusaquillo, want to create a profile on the app as a landlord so that I can manage my listings and schedule visits with interested students.
+- I, Pablo, as the owner of an apartment in Teusaquillo, want to post an available room on the app with photos, a price of 1,200,000 COP, and a description so that interested students can see it and contact me easily.
+- I, Pablo, as a landlord with published listings, want to see statistics on the effectiveness of my publications so that I can evaluate and improve the conditions of the housing I offer.
+
+
+
 # Quality Scenarios
 
 
