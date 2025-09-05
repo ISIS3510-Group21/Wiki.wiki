@@ -14,6 +14,7 @@
 # Empathy Maps
 
 # Business Quesitons
+![BQs](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/Adjustments/Business%20Questions.png)
 
 ## **Type 1 Question**
 
@@ -83,6 +84,8 @@
 
 
 # VD Map
+![vd map](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/Adjustments/VD%20Diagram.png)
+
 
 # Functional Scenarios
 
