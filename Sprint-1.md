@@ -329,3 +329,5 @@ Motivation: Many landlords use budget phones with little storage, preventing los
 
 Motivation: Newcomers fear scams, swift, reliable reporting builds trust and keeps the marketplace clean. Our inspiration mainly is from Alexander and Esteban.
 
+# Ethics Video
+It's uploaded in [Onedrive](https://uniandes-my.sharepoint.com/:v:/r/personal/js_sanchezs12_uniandes_edu_co/Documents/Mobile%20App%20Development/Sprint%201%20Ethics.mp4?csf=1&web=1&e=Jt6QNY&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D), due its size it can be uploaded to github.
