@@ -268,16 +268,16 @@ Motivation: Ensure a secure way to handle the information of the users. Inspired
 
 Motivation: Ensure that the user can always see in a reasonable time the information displayed. Inspired by all personas except the owner.
 
-7. Explain roommate match score
+7. Safe and reliable comment section
 
-| **Scenario name** | Explain roommate match score |
+| **Scenario name** | Safe and reliable comment section |
 |---|---|
-| **Quality attributes** | Usability, Privacy |
-| **App status and context** | Petunia taps a “Compatibility 86%” badge. |
-| **Changes in the context** | User requests rationale and control over inputs. |
-| **System reaction** | The application show top contributing factors (quiet hours, cleanliness, pets, smoking) and will support data deletion of questionnaire answers. |
+| **Quality attributes** | Usability, Security, Availability |
+| **App status and context** | A student leaves a comment on a listing to ask about room details while browsing from a café with unstable Wi-Fi. |
+| **Changes in the context** | The network connection drops mid-post, or the comment contains potentially offensive language. |
+| **System reaction** | The application will queue the comment locally and automatically resend it when back online, showing a “Pending” state to the user. It will also run a basic moderation filter (detecting offensive words or spam) before publishing, and notify the user if edits are required. |
 
-Motivation: Reducing future co-living conflicts requires trust in how matches are computed and control over preferences.
+Motivation: Keep the comment section available as it is an important asset of decision making. Our inspiration comes from all personas except the owner. 
 
 8. Resumable multi-photo upload on 3G
 
