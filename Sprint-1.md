@@ -1,10 +1,91 @@
 # Problem Description
+Many students, including exchange students, relocate to Bogotá for university but face difficulties finding suitable housing. Common options like shared apartments often cause roommate conflicts, while social media searches are cluttered with irrelevant posts. Friend recommendations help but are limited, and other methods like street ads are slow and ineffective.
 
 # Solution Description
+The solution is a mobile app that simplifies student housing searches in Bogotá by offering a centralized, reliable platform for national and international students. It features detailed listings with key info on location, price, availability, and roommate lifestyles to reduce conflicts. The app also acts as a community hub with reviews, forums, and local recommendations, plus tools like visit scheduling, personalized suggestions, and compatibility matching to make finding housing faster, easier, and more aligned with students’ needs.
 
 # Description with PAS structure
+**Problem:** The process of finding housing is fragmented across multiple channels (social media, ads, agencies), making it time-consuming and inefficient.
+
+**Alternatives:** Students search across multiple platforms manually, wasting time and often missing opportunities.
+
+**Solution:** The application centralizes listings, filters, and smart recommendations, offering a one-stop solution tailored to student needs.
+
+---
+
+**Problem:** Students who already have housing struggle to find compatible roommates, leading to conflicts in lifestyle differences.
+
+**Alternatives:** They currently post ads on social media (Facebook groups, WhatsApp), or rely on personal networks, which are limited, noisy, and unstructured.
+
+**Solution:** The platform allows the students to obtain information and filter housing listings based on the roommates' lifestyle (smoking, pets, schedules, cleanliness preferences).
+
+---
+
+**Problem:** Students moving from other cities have difficulty finding accommodation before arriving in Bogotá, which causes them uncertainty and stress.
+
+**Alternatives:** They book temporary hotels or have to stay with family members who do not live particularly close to the university. They look for last-minute ads on Facebook Marketplace, often paying too much or accepting unsuitable options.
+
+**Solution:** The platform offers verified listings near universities, with options to schedule visits and the possibility of booking a room in advance.
+
+---
+
+**Problem:** Limited knowledge of neighborhoods leads to insecurity in choosing safe, affordable, and convenient housing.
+
+**Alternatives:** Asking relatives, classmates, or relying on Google Maps, which provide incomplete or biased information.
+
+**Solution:** The system incorporates geolocated recommendations and community feedback, highlighting proximity to universities, services, and safety indicators.
+
+---
+
+**Problem:** Long commute times reduce study efficiency and quality of life. Many students spend 2–3 hours daily traveling.
+
+**Alternatives:** They continue living at home to save money, or try to find closer accommodation through informal networks, often unsuccessfully.
+
+**Solution:** The application prioritizes housing options within specific commuting distances and alerts students when new suitable listings appear.
+
+---
+
+**Problem:** Exchange students have difficulty finding accommodation before traveling, without clear information about roommates or landlords.
+
+**Alternatives:** Temporary stays in Airbnb or hotels near the university, which are expensive.
+
+**Solution:** The platform connects them with verified landlords and provides information on compatibility with roommates, reducing uncertainty before arrival.
+
+---
+
+**Problem:** Small landlords struggle to reach the student audience effectively, relying on scattered social media ads or word of mouth, which limits visibility.
+
+**Alternatives:** Posting on Facebook groups, Metrocuadrado, or printing flyers, but these channels are saturated, unreliable, and don’t target university students directly.
+
+**Solution:** The platform centralizes housing offers for the student community, increasing visibility through smart recommendations and direct matching with interested tenants.
+
+---
+
+**Problem:** When students decide to move closer to the university, it is often their first time going through a rental process. This creates doubts and uncertainty about legal procedures, required documents, contracts to be signed, and their rights and responsibilities as tenants.
+
+**Alternatives:** Currently, they try to resolve their concerns by asking friends, family, or searching for information online. However, the information they find is usually incomplete, confusing, or unreliable, which increases stress and insecurity before making a decision.
+
+**Solution:** The platform can provide clear, student-friendly guides for first-time renters, including simple explanations of legal processes, checklists of required documents, and alerts about important contract clauses. This reduces uncertainty and enables a safer, more reliable first rental experience.
+
+---
+
+**Problem:** Property owners who rent to students often lack reliable ways to evaluate the quality of the housing experience they provide. Without structured feedback, they cannot clearly identify what aspects of their property or management are working well and what areas need improvement.
+
+**Alternatives:** At present, landlords rely on informal comments, occasional complaints, or word-of-mouth recommendations. This feedback is often scattered, subjective, or received too late to make meaningful improvements.
+
+**Solution:** The platform can include a structured feedback and rating system where students can share their experiences after living in a property. This allows owners to gather actionable insights, improve their offerings, and build a reputation based on transparency and continuous improvement.
+
+---
+
+**Problem:** Many female students feel more comfortable and secure living with other women. However, most current housing search methods do not provide clear filters or guarantees to ensure that roommates will be exclusively female. This creates uncertainty and limits their options.
+
+**Alternatives:** Some students rely on word-of-mouth recommendations, private groups, or scattered social media posts to find all-female housing. These approaches are unreliable, slow, and often lack verified information.
+
+**Solution:** The platform can offer dedicated filters and compatibility settings that allow female students to search specifically for housing where all roommates are women. Verified listings and transparent roommate profiles would increase trust and make the search faster, safer, and more aligned with their preferences.
 
 # Context Canvas
+Now we present you our context canvas:
+![context canvas](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/Context%20Canvas/Context%20Canvas.png)
 
 # Description of Personas
 
@@ -70,7 +151,7 @@
 
 - In which neighborhoods have owners rented more properties to users of a certain nationality?
 
-**Justification:** This is a Type 4 question because it relies on data about how users interact with the app and their behavioral patterns. In addition, the insights derived from this question can be valuable to third parties. By identifying the neighborhoods where owners have rented the most properties to users of a specific nationality, institutions such as universities or government agencies can design targeted initiatives and strategies. These may include audience-specific programs, awareness campaigns, or collaborations with other entities based on the insights obtained**.**
+**Justification:** This is a Type 4 question because it relies on data about how users interact with the app and their behavioral patterns. In addition, the insights derived from this question can be valuable to third parties. By identifying the neighborhoods where owners have rented the most properties to users of a specific nationality, institutions such as universities or government agencies can design targeted initiatives and strategies. These may include audience-specific programs, awareness campaigns, or collaborations with other entities based on the insights obtained.
 
 ## **Type * Question**
 
@@ -84,6 +165,7 @@
 
 
 # VD Map
+Now we present you our Visualization Data Map:
 ![vd map](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/Adjustments/VD%20Diagram.png)
 
 
@@ -117,4 +199,18 @@
 
 # Quality Scenarios
 
+**Quality scenario**: rendimiento de la aplicación cuando se están viendo muchas imágenes en el catálogo principal de viviendas
+Scenario name | Performance issues when loading many images in the principal catalogue
+-- | --
+Quality attributes | Performance
+App status and context | Un usuario está explorando rápidamente el catálogo principal de viviendas, donde cada una de ellas se muestra con una portada que contiene una imagen de referencia de alta resolución. El usuario scrolea rápido a través de diferentes secciones del catálogo y además tiene otras 20 aplicaciones abiertas en segundo plano
+Changes in the context | la aplicación consume una gran cantidad de memoria porque debe mostrar todas las imágenes de las portadas de las viviendas que están en alta resolución, lo que puede ocasionar que las fotos no se visualicen o tarden mucho en mostrarse, además de la posibilidad de que los dispositivos con limitaciones fallen
+System reaction | La aplicación carga primero miniaturas de las viviendas de menor resolución. Las imágenes de alta resolución se cargan cuando el usuario da click a una vivienda en específico, de forma que se optimiza el uso de recursos.
 
+**Quality scenario**: Privacidad de la información en la recopilación de datos analíticos
+Scenario name | Garantizar la privacidad de la información al recopilar datos usados para la analítica
+-- | --
+Quality attributes | Security
+App status and context | Un usuario se registra en la aplicación y comienza a interactuar con esta clickeando viviendas, buscando por el mapa, aplicando filtros, escribiendo reseñar, revisando el perfil de los roomies, posteando propiedades y demás. Estas interacciones son recolectadas para realizar análisis y proponer recomendaciones personalizadas
+Changes in the context | Por distintas razones, los datos sensibles y/o privados de los usuarios pueden verse comprometidos (ejemplo: el perfil de los roomies)
+System reaction | En la interfaz de la aplicación, algunos datos mostrados deben ser anonimizados y antes de ser guardados en las bases de datos, son cifrados para mayor protección. Además, antes de usar ciertas funcionalidades, se pide que el usuario lea las políticas de almacenamiento, recolección y tratamiento de sus datos
