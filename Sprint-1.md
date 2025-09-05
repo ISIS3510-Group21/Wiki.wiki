@@ -90,7 +90,25 @@ Now we present you our context canvas:
 # Description of Personas
 
 ## Prospective Persona
+
+### Owner Persona
+![owner](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/Updated%20Persona/Persona%20Owner%20-%20Camilo.png)
+
+### Far Away Student Persona
+![FarAway](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/Updated%20Persona/Persona%20Far%20Away%20Student%20Update.png)
+
+### Looking for roommate Persona
+![roommate](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/Updated%20Persona/Persona%20Looking%20for%20Roomaste%20-%20Jhoan%20Sanchez.png)
+
+### Exchange Student Persona
+![Exchange](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/Updated%20Persona/Persona%20Exchange%20Student.png)
+
+### Foreign Student From Colombia Persona
+![Foreign](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Personas/PersonaChart%20-%20Camilo%20Inoue.png)
+
 ## Analytics Persona
+![analytics](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS4/Analytics%20Persona/AnalyticsPersona.png)
+
 
 # Empathy Maps
 ## Empathy Map 1 - Exchange Student (Juan Pablo)
