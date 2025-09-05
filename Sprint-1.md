@@ -199,32 +199,16 @@ Now we present you our Visualization Data Map:
 
 # Quality Scenarios
 
-**Quality scenario**: rendimiento de la aplicación cuando se están viendo muchas imágenes en el catálogo principal de viviendas
-Scenario name | Performance issues when loading many images in the principal catalogue
--- | --
-Quality attributes | Performance
-App status and context | Un usuario está explorando rápidamente el catálogo principal de viviendas, donde cada una de ellas se muestra con una portada que contiene una imagen de referencia de alta resolución. El usuario scrolea rápido a través de diferentes secciones del catálogo y además tiene otras 20 aplicaciones abiertas en segundo plano
-Changes in the context | la aplicación consume una gran cantidad de memoria porque debe mostrar todas las imágenes de las portadas de las viviendas que están en alta resolución, lo que puede ocasionar que las fotos no se visualicen o tarden mucho en mostrarse, además de la posibilidad de que los dispositivos con limitaciones fallen
-System reaction | La aplicación carga primero miniaturas de las viviendas de menor resolución. Las imágenes de alta resolución se cargan cuando el usuario da click a una vivienda en específico, de forma que se optimiza el uso de recursos.
-
-**Quality scenario**: Privacidad de la información en la recopilación de datos analíticos
-Scenario name | Garantizar la privacidad de la información al recopilar datos usados para la analítica
--- | --
-Quality attributes | Security
-App status and context | Un usuario se registra en la aplicación y comienza a interactuar con esta clickeando viviendas, buscando por el mapa, aplicando filtros, escribiendo reseñar, revisando el perfil de los roomies, posteando propiedades y demás. Estas interacciones son recolectadas para realizar análisis y proponer recomendaciones personalizadas
-Changes in the context | Por distintas razones, los datos sensibles y/o privados de los usuarios pueden verse comprometidos (ejemplo: el perfil de los roomies)
-System reaction | En la interfaz de la aplicación, algunos datos mostrados deben ser anonimizados y antes de ser guardados en las bases de datos, son cifrados para mayor protección. Además, antes de usar ciertas funcionalidades, se pide que el usuario lea las políticas de almacenamiento, recolección y tratamiento de sus datos
-
 Consider the following quality scenarios, for each of them we will provide the motivation and the persona that inspired this scenario. We will adress the persona by their name, you can check it in the persona index in this page.
 
 1. Offline browsing while exploring listings
 
 | **Scenario name** | Offline browsing while exploring listings |
 |---|---|
-| **Quality attributes** | Eventual connectivity, resilience, usability, GUI responsiveness |
+| **Quality attributes** | Usability |
 | **App status and context** | On the home feed, Alexander scrolls through recommended listings with photos. |
 | **Changes in the context** | Café Wi-Fi becomes unstable, then the device goes offline mid-scroll. |
-| **System reaction** | Keep UI responsive; show cached cards first with placeholders for images; queue network calls and retry with exponential backoff; display a lightweight “Offline – showing cached results” banner; auto-refresh when online and surface “New results available.” |
+| **System reaction** | The application will keep UI responsive and show cached cards first with placeholders for images. As weel it will display a lightweight “Offline – showing local results” banner, finally it will auto-refresh when online and state  “New results available. Back Online” |
 
 
 Motivation: Alexander often relies on spotty public Wi-Fi right after arriving in Bogotá; he still needs to compare options even when offline.
@@ -233,23 +217,21 @@ Motivation: Alexander often relies on spotty public Wi-Fi right after arriving i
 
 | **Scenario name** | Time-zone safe visit scheduling |
 |---|---|
-| **Quality attributes** | Usability, correctness, availability, resilience |
+| **Quality attributes** | Usability, Availability|
 | **App status and context** | Alexander books a 15:00 visit from Europe for a Bogotá listing. |
-| **Changes in the context** | Device time zone differs from listing’s time zone; daylight-saving change occurs. |
-| **System reaction** | Client captures local time & TZ; server stores UTC; owner sees slot in America/Bogotá; both parties get localized ICS invites and reminders; conflicts resolved on server; clear time-zone labels in UI. |
-
+| **Changes in the context** | Device time zone differs from listing’s time zone, daylight saving change occurs. |
+| **System reaction** | The application client captures local time & TZ and the server stores UTC. Then both parties get localized ICS invites and reminders. |
 
 Motivation: International students plan from abroad and can easily misread times without robust TZ handling. This is inspired by Alexander.
 
-3. Battery-saving navigation to a viewing
+3. Battery saving navigation to a viewing
 
-| **Scenario name** | Battery-saving navigation to a viewing |
+| **Scenario name** | Battery saving navigation to a viewing |
 |---|---|
-| **Quality attributes** | Performance, resilience, usability |
+| **Quality attributes** | Performance, Usability |
 | **App status and context** | Using in-app map to travel across the city to a viewing. |
-| **Changes in the context** | Phone enters low-power mode at 5% battery. |
-| **System reaction** | Reduce GPS polling and animation rate; switch to simplified map tiles; provide one-tap “Share live ETA by SMS/WhatsApp”; keep essential guidance until shutdown. |
-
+| **Changes in the context** | Phone enters low power mode at 5% battery. |
+| **System reaction** | The application will simplify map tiles and will keep essential guidance until shutdown. |
 
 Motivation: Long commutes drain battery, he still needs reliable directions and a quick way to notify the owner. Our inspiration comes from Borreguito.
 
@@ -257,46 +239,43 @@ Motivation: Long commutes drain battery, he still needs reliable directions and 
 
 | **Scenario name** | Search without location permission |
 |---|---|
-| **Quality attributes** | Privacy/security, usability, availability |
+| **Quality attributes** | Security, Usability, Availability |
 | **App status and context** | User opens “Near campus” search but denies location access. |
-| **Changes in the context** | OS blocks GPS; user remains in search flow. |
-| **System reaction** | Offer manual campus/ neighborhood input and static map; show saved campus presets; provide “Why we ask” explainer and soft prompt to enable later; core search results remain functional. |
-
+| **Changes in the context** | OS blocks GPS and user remains in search flow. |
+| **System reaction** | The application will display a static map and show saved housing presets, finally it will provide “Why we ask” explainer and soft prompt to enable later, but the core search results remain functional. |
 
 Motivation: Privacy-conscious students may avoid GPS sharing but still need usable search. Our inspiration comes from Borreguito
 
-5. Intake-week scalability spike
+5. Information Security when collecting data
 
-| **Scenario name** | Intake-week scalability spike |
+| **Scenario name** | Ensure information privacy when collecting data used for analytics |
 |---|---|
-| **Quality attributes** | Scalability, availability, performance |
-| **App status and context** | Esteban runs multiple filtered searches; many students do the same in the first week. |
-| **Changes in the context** | 20× concurrent queries; images and notifications spike. |
-| **System reaction** | Autoscale stateless APIs; use search indices & caching; serve images via CDN; throttle non-critical jobs; apply circuit breakers and graceful degradation (e.g., cached “Top picks”) keeping p95 latency under target. |
+| **Quality attributes** | Security |
+| **App status and context** | A user registers in the application and starts interacting with it by clicking on properties, searching on the map, applying filters, writing reviews, checking roommates' profiles, posting properties, and so on. These interactions are collected to perform analysis and propose personalized recommendations. |
+| **Changes in the context** | For different reasons, users' sensitive and/or private data may be compromised (example: roommates’ profile). |
+| **System reaction** | In the application interface, some displayed data must be anonymized, and before being stored in databases, it must be encrypted for greater protection. In addition, before using certain features, the user is required to read the policies on storage, collection, and processing of their data. |
 
+Motivation: Ensure a secure way to handle the information of the users. Inspired by all personas.
 
-Motivation: Demand concentrates at academic start dates, the experience must not degrade when it matters most. Our inspiration comes from Esteban.
+6.  Performance Issues when looading many images.
 
-6. Accessible compatibility questionnaire
-
-| **Scenario name** | Accessible compatibility questionnaire |
+| **Scenario name** | Performance issues when loading many images in the main catalogue |
 |---|---|
-| **Quality attributes** | Accessibility (screen reader, keyboard, contrast, motion), usability |
-| **App status and context** | Petunia fills lifestyle and quiet-hours survey. |
-| **Changes in the context** | Screen reader enabled; “reduce motion” preference on. |
-| **System reaction** | Provide labeled controls and correct focus order; ARIA-live polite validation; WCAG 2.1 AA color contrast; support keyboard navigation; replace motion animations with fades. |
+| **Quality attributes** | Performance |
+| **App status and context** | A user is quickly browsing the main housing catalogue, where each listing is displayed with a cover containing a high-resolution reference image. The user scrolls rapidly through different sections of the catalogue while also having 20 other applications open in the background. |
+| **Changes in the context** | The application consumes a large amount of memory because it must display all the cover images of the listings in high resolution, which may cause the photos not to display correctly or take a long time to load. Additionally, devices with limited resources may crash. |
+| **System reaction** | The application first loads lower-resolution thumbnails of the listings. High-resolution images are loaded only when the user clicks on a specific listing, optimizing resource usage. |
 
-Motivation: Ensuring accessible forms improves completion and fairness, directly affecting match quality. Our inspiration comes from Petunia.
+Motivation: Ensure that the user can always see in a reasonable time the information displayed. Inspired by all personas except the owner.
 
 7. Explain roommate match score
 
 | **Scenario name** | Explain roommate match score |
 |---|---|
-| **Quality attributes** | Usability, privacy, fairness/transparency |
+| **Quality attributes** | Usability, Privacy |
 | **App status and context** | Petunia taps a “Compatibility 86%” badge. |
 | **Changes in the context** | User requests rationale and control over inputs. |
-| **System reaction** | Show top contributing factors (quiet hours, cleanliness, pets, smoking); allow weight adjustments and re-calc; provide data-usage notice and opt-out; support data deletion of questionnaire answers. |
-
+| **System reaction** | The application show top contributing factors (quiet hours, cleanliness, pets, smoking) and will support data deletion of questionnaire answers. |
 
 Motivation: Reducing future co-living conflicts requires trust in how matches are computed and control over preferences.
 
@@ -304,11 +283,10 @@ Motivation: Reducing future co-living conflicts requires trust in how matches ar
 
 | **Scenario name** | Resumable multi-photo upload on 3G |
 |---|---|
-| **Quality attributes** | Performance, resilience, usability |
+| **Quality attributes** | Performance, Usability |
 | **App status and context** | Pablo creates a listing with 12 photos on a slow mobile connection. |
-| **Changes in the context** | High latency; app may be backgrounded; possible OS task kill. |
-| **System reaction** | Client-side compression; chunked resumable uploads; per-file progress & retries; draft auto-save; background worker continues safely; never lose text or metadata. |
-
+| **Changes in the context** | High latency and app may be backgrounded; possible OS task kill. |
+| **System reaction** | There will be a client-side compression and draft auto-save of the saved houses options and background worker continues safely,  never lose text or metadata. |
 
 Motivation: Fast, reliable posting is critical for owners to list rooms promptly and not abandon the flow. Our inspiration comes from Pablo.
 
@@ -316,11 +294,10 @@ Motivation: Fast, reliable posting is critical for owners to list rooms promptly
 
 | **Scenario name** | Low-storage camera capture in posting flow |
 |---|---|
-| **Quality attributes** | Usability, resilience |
+| **Quality attributes** | Usability |
 | **App status and context** | Owner launches camera from “Add photos.” |
-| **Changes in the context** | Device reports <200 MB free; capture may fail. |
-| **System reaction** | Warn with estimated remaining shots; allow saving to app sandbox and compress on save; guide to remove failed/duplicate shots; prevent silent failures. |
-
+| **Changes in the context** | Device reports <200 MB free, so capture may fail. |
+| **System reaction** | The application wil warn with estimated remaining shots and allow saving to app sandbox and compress on save and will guide to remove failed/duplicate shots. |
 
 Motivation: Many landlords use budget phones with little storage, preventing lost work reduces frustration. Our inspiration comes from Pablo
 
@@ -328,11 +305,10 @@ Motivation: Many landlords use budget phones with little storage, preventing los
 
 | **Scenario name** | Fraud/abuse reporting with graceful offline handling |
 |---|---|
-| **Quality attributes** | Security, resilience, availability |
-| **App status and context** | User presses “Report listing” for suspected scam. |
-| **Changes in the context** | Network may be slow/offline; user might close the app. |
-| **System reaction** | Queue report locally with evidence (IDs/screenshots); upload when online; immediately soft-hide content for the reporter; send to moderation pipeline; notify reporter on resolution; maintain audit trail. |
-
+| **Quality attributes** | Security, Availability |
+| **App status and context** | User presses “Report Owner” for suspected scam. |
+| **Changes in the context** | Network may be slow/offline and the user might close the app. |
+| **System reaction** | Queue report locally with evidence (IDs/screenshots) and upload when online, as well immediately soft-hide the content|
 
 Motivation: Newcomers fear scams, swift, reliable reporting builds trust and keeps the marketplace clean. Our inspiration mainly is from Alexander and Esteban.
 
