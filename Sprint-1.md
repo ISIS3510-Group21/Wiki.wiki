@@ -93,6 +93,23 @@ Now we present you our context canvas:
 ## Analytics Persona
 
 # Empathy Maps
+## Empathy Map 1 - Exchange Student (Juan Pablo)
+![Exchange](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20map%20-%20Juan%20Pablo%20Baldion.png)
+
+## Empathy Map 2 - Student that lives far away (María José)
+![far](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20Map%20-%20Maria%20Jose%20Amorocho.png)
+
+## Empathy Map 3 - Exchange Student that isn´t from Colombia (Eric Alarcon)
+![Exchange](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20map%20-%20Eric%20Alarcon%20Dolynko.png)
+
+## Empathy Map 4 - Foreign Student from Colombia (Camilo Inoue)
+![Foreign](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20map%20-%20Camilo%20Inoue.png)
+
+## Empathy Map 5 - Looking for a roommate (Jhoan Sanchez)
+![Looking](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20map%20-%20Jhoan%20Sanchez%20-%20Roomate.png)
+
+## Empathy Map 6 - Lessor (Jhoan Sanchez)
+![Lessor](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20map%20-%20Jhoan%20Sanchez%20-%20Lesser%20.png)
 
 # Business Quesitons
 ![BQs](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%201/Adjustments/Business%20Questions.png)
