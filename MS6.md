@@ -39,6 +39,25 @@ Together, this palette balances **trust and clarity with usability and focus**, 
 
 # Fonts
 
+We use **Poppins** as our primary typeface.  
+
+![Typography Sample](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS5/Font.jpg)  
+
+## Rationale  
+
+The choice of Poppins reflects our value proposition of making student housing in Bogotá **personalized, accessible, and reliable**:  
+
+- **Approachable & Friendly**  
+  With its rounded edges, Poppins has a modern and welcoming character. This makes the app feel **personalized and student-friendly**, reducing the sense of formality or intimidation often present in traditional housing platforms.  
+
+- **Clarity & Accessibility**  
+  Poppins is a geometric sans-serif with clean lines that ensure excellent readability across digital screens. This supports **accessibility**, allowing both local and international students to navigate the platform with ease.  
+
+- **Consistency & Reliability**  
+  The font’s balanced proportions and versatile weights give the interface a sense of **structure and stability**. This reinforces the idea of **reliability**, showing students they can trust the information presented.  
+
+Overall, Poppins helps communicate a **clear, approachable, and trustworthy experience**, aligning directly with our promise of housing that is **affordable, stress-free, and tailored to student needs**.  
+
 # Icons
 
 # Images
