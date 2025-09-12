@@ -84,6 +84,18 @@ Overall, using outline icons strengthens the app’s **simplicity, clarity, and 
 
 # Images
 
+We will use only the images uploaded directly by property owners.  
+
+![Listing Example](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS5/Images.jpg)  
+
+## Rationale  
+
+Our decision to rely exclusively on owner-provided images is intentional:  
+
+- Adding extra visuals, graphics, or decorative elements could create **visual noise** and distract users.  
+- Keeping the focus strictly on the property ensures that students can **concentrate on what really matters — the housing itself**.  
+- This approach provides a **cleaner, more transparent experience**, helping users make informed decisions without unnecessary clutter.  
+
 # Figma Prototype
 
 # Navigational Patterns
