@@ -17,6 +17,26 @@ This positions our app as the **student-focused, affordable, and internationally
 
 # Colour Palette
 
+
+This is our color palette:  
+
+![Color Palette](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS5/Colour%20Palette.png)  
+
+## Rationale  
+
+The app’s visual identity reflects its core value proposition: **personalized, accessible, and reliable housing for students in Bogotá**.  
+
+- **Primary Blue – #3b429f**  
+  Used for call-to-action buttons and interactive elements. This deep shade of blue conveys **calm, trust, and confidence**, encouraging students to engage with the platform without hesitation. By projecting reliability, it supports one of our main promises: making housing searches **secure and stress-free**.  
+
+- **Neutral White – #fcfcfc**  
+  Serving as the main background, this light tone represents **clarity and simplicity**. It provides an uncluttered interface that makes information easy to scan, aligning with our goal of offering an **accessible, student-friendly experience**.  
+
+- **Contrast Black – #191716**  
+  Applied to text and key details, this nearly black shade ensures **legibility and focus**. It anchors the design with a sense of **seriousness and transparency**, reinforcing the app’s mission of helping students make **informed, conflict-free housing choices**.  
+
+Together, this palette balances **trust and clarity with usability and focus**, visually embodying the app’s mission to be the **most reliable and student-oriented housing solution in Bogotá**.  
+
 # Fonts
 
 # Icons
