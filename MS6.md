@@ -24,7 +24,7 @@ This is our color palette:
 
 ## Rationale  
 
-The app’s visual identity reflects its core value proposition: **personalized, accessible, and reliable housing for students in Bogotá**.  
+Our app’s visual identity reflects its core value proposition: **personalized, accessible, and reliable housing for students in Bogotá**. Now consider the following analysis of each color.
 
 - **Primary Blue – #3b429f**  
   Used for call-to-action buttons and interactive elements. This deep shade of blue conveys **calm, trust, and confidence**, encouraging students to engage with the platform without hesitation. By projecting reliability, it supports one of our main promises: making housing searches **secure and stress-free**.  
@@ -35,7 +35,7 @@ The app’s visual identity reflects its core value proposition: **personalized,
 - **Contrast Black – #191716**  
   Applied to text and key details, this nearly black shade ensures **legibility and focus**. It anchors the design with a sense of **seriousness and transparency**, reinforcing the app’s mission of helping students make **informed, conflict-free housing choices**.  
 
-Together, this palette balances **trust and clarity with usability and focus**, visually embodying the app’s mission to be the **most reliable and student-oriented housing solution in Bogotá**.  
+Together, this palette balances **trust and clarity with usability and focus**, visually embodying our app’s mission to be the **most reliable and student-oriented housing solution in Bogotá**.  
 
 # Fonts
 
