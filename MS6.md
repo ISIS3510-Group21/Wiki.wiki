@@ -45,7 +45,7 @@ We use **Poppins** as our primary typeface.
 
 ## Rationale  
 
-The choice of Poppins reflects our value proposition of making student housing in Bogotá **personalized, accessible, and reliable**:  
+The choice of Poppins reflects our value proposition of making student housing in Bogotá **personalized, accessible, and reliable** because: 
 
 - **Approachable & Friendly**  
   With its rounded edges, Poppins has a modern and welcoming character. This makes the app feel **personalized and student-friendly**, reducing the sense of formality or intimidation often present in traditional housing platforms.  
