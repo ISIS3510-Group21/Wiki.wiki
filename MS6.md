@@ -60,6 +60,28 @@ Overall, Poppins helps communicate a **clear, approachable, and trustworthy expe
 
 # Icons
 
+We use **outline (hollow) icons** as the foundation of our visual language.  
+
+![App Icons](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS5/Icons.jpg)  
+
+## Rationale  
+
+The decision to use outline is due to the following factors:
+
+- **Simplicity & Clarity**  
+  Outline icons provide a **minimal and clean look** that avoids visual clutter. This ensures students can navigate the app effortlessly, supporting our goal of making housing searches **accessible and stress-free**.  
+
+- **Consistency with Design Language**  
+  Their geometric and balanced appearance resonates with the **modern, approachable feel** of our typography (Poppins) and color palette. Together, these elements create a cohesive interface that feels both **friendly and trustworthy**.  
+
+- **Focus on Functionality**  
+  The contrast between **filled icons (active state)** and **outline icons (inactive state)** makes it immediately clear which section the student is on.
+
+- **Universality**  
+  Outline icons are widely recognized and intuitive across cultures, which is particularly important for **international students** who may not be familiar with local housing apps.  
+
+Overall, using outline icons strengthens the app’s **simplicity, clarity, and inclusivity**.
+
 # Images
 
 # Figma Prototype
