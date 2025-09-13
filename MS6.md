@@ -97,6 +97,9 @@ Our decision to rely exclusively on owner-provided images is intentional:
 - This approach provides a **cleaner, more transparent experience**, helping users make informed decisions without unnecessary clutter.  
 
 # Figma Prototype
+Below is the link to test the prototype of the application from the perspective of a user searching for a property: [Figma prototype](https://www.figma.com/proto/huICFPOeVq5CGs5Q3CvdB7/Prototype?node-id=2215-2919&p=f&t=rKqg6r1RgCtnDDLM-1&scaling=min-zoom&content-scaling=fixed&page-id=2167%3A1208&starting-point-node-id=2215%3A2919)
+
+
 
 # Navigational Patterns
 
