@@ -100,3 +100,19 @@ Our decision to rely exclusively on owner-provided images is intentional:
 
 # Navigational Patterns
 
+The following image shows the main screens that users interact with in the app (Home, Saved, Filters, Map Search, Visits, Forum, Property Details, Reviews, Amenities, Roommate/Host Profile, and Booking) and the principal navigation flows between these views.
+
+![Figma Navigation](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS5/Figma%20Navigation.png)
+
+To structure the flow, we use a bottom navigation bar (tab bar) with five main options. This pattern is appropriate for mobile devices because it concentrates the most frequent actions within easy reach of the thumb and maintains direct access to the critical sections of the app.
+
+In forward navigation, we apply forward components:
+
+- **Cards** that display the apartments (image, title, rating, price/location) and lead to the details.
+- **Buttons** to perform immediate actions (e.g., “View details,” apply filters, open the map).
+
+To return to the flow, we use the Reverse component -chronological navigation- using “back” arrows on the detail screens; this allows the user to return to the exact preview from which they arrived.
+
+Furthermore, although we did not add it in Figma, the intention is to incorporate a reverse component - upward navigation to reduce scrolling when the user wants to return to a higher level within the same section (for example, in Property Details or Amenities). This could be solved with a floating “back to top” button or a breadcrumb anchored to the header.
+
+Finally, to reinforce the clarity of actions, the main call-to-action buttons are displayed in purple; secondary interactive elements appear in a lighter purple or are underlined, so that users can quickly identify them and understand their visual hierarchy. This convention is repeated consistently throughout the flow to improve the experience and findability of features
