@@ -56,7 +56,7 @@ We want to emphasize that the workload was distributed fairly among the team. Ea
 You can access the following link to the release we made or if you wish to the repository you can see it as well:
 
 - Release link to download: 
-- Link to the Kotlin Repository: https://github.com/[ISIS3510-Group21/WelHome_Kotlin-21](https://github.com/ISIS3510-Group21/WelHome_Kotlin-21)
+- Link to the Kotlin Repository: [Kotlin Repository](https://github.com/ISIS3510-Group21/WelHome_Kotlin-21)
 
 ### Justification of Aspects from the Design
 
@@ -138,8 +138,8 @@ Note that the **fonts** and **colors** have been preserved as described in the p
 
 You can access the following link to the release we made or if you wish to the repository you can see it as well:
 
- ![Release](Image.png)
- ![Flutter repository](link_repository)
+- Release link to download: 
+- Link to the Flutter Repository: [Kotlin Repository](https://github.com/ISIS3510-Group21/Welhome_Flutter-21)
 
 
 ### Justification of Aspects from the Design
