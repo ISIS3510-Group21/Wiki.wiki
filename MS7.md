@@ -166,14 +166,68 @@ The screen for uploading a post was designed for a homeowner; for someone lookin
 
 You can access the following link to the release we made or if you wish to the repository you can see it as well:
 
-- Release link to download in (.zip): 
-- Release link to download in (.tar): 
+- Release link to download in (.zip): [Release zip](https://github.com/ISIS3510-Group21/Welhome_Flutter-21/archive/refs/tags/S2-MS7.zip)
+- Release link to download in (.tar): [Release tar](https://github.com/ISIS3510-Group21/Welhome_Flutter-21/archive/refs/tags/S2-MS7.tar.gz)
 - Link to the Flutter Repository: [Kotlin Repository](https://github.com/ISIS3510-Group21/Welhome_Flutter-21)
 
 
 ### Justification of Aspects from the Design
 
-### Home View
-### Filter View
-### Map Search View
-### Detail View
+In order to ensure that our design decisions are consistent throughout the application, we have encoded them directly in our VisualStudio (Android Studio) codebase.
+This section explains how we addressed the following aspects:
+(i) Colour palette and its rationale, (ii) Fonts, (iii) Icons, (iv) Images and illustrations, (v) UI prototype fidelity, and (vi) Navigational patterns.
+
+![Screenshot Flutter Structure](https://github.com/ISIS3510-Group21/Wiki/blob/f9e43c544321c18278184520c1716ff272ff85b2/Sprint%202/MS7/Structure%20Flutter.png)
+
+* Centralized Design Tokens: Colours & Fonts
+
+We created a dedicated package that defines the conventions for both colors and typography.
+This package acts as a single source of truth, ensuring that every component in the app can access the same styles, reducing duplication and guaranteeing consistency.
+
+* Colour Palette:
+The palette defines primary, secondary, neutral, and feedback colors (success, error, warning). These choices were guided by our prototype in Figma and ensure both brand alignment and accessibility (contrast ratios).
+
+* Fonts:
+All text styles (titles, subtitles, body, labels) are defined in one typography file.
+Sizes, weights, and line heights match the Figma text styles, ensuring visual consistency and readability across screens.
+
+By centralizing these resources, any future change in brand identity or accessibility improvements can be made in a single place and propagate throughout the app.
+
+* Reusable Components for Consistency:
+For the rest of the design elements—icons, images, illustrations, and UI patterns—we created reusable components.
+These components replicate the Figma design as closely as possible and are used across views to guarantee consistency and maintainability. Those widgets are saved in core due they can be used in multiple features.
+
+Benefits of this approach: 
+
+* Maintainability:
+Shared components reduce duplicated code. Updating one component updates all its instances across the app.
+* Figma Fidelity:
+Components follow the spacing, corner radii, and typography set in Figma, ensuring the final UI looks as designed.
+* Scalability:
+As new screens are developed, they can be quickly assembled from these predefined components.
+* Team Collaboration:
+Standardized components simplify teamwork since everyone uses the same building blocks.
+
+### Home View - Camilo Inoue
+
+| Figma | Android Studio | Comparison |
+|----------|----------|----------|
+| ![Home View Figma Design](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/HomeViewFigma.png) | ![Home View Flutter](https://github.com/ISIS3510-Group21/Wiki/blob/f9e43c544321c18278184520c1716ff272ff85b2/Sprint%202/MS7/HomePage%20-%20Flutter.jpeg)  | In general, the implemented design closely resembles what was prototyped included fonts, colors and sizes |
+
+### Filter View - Camilo Inoue
+
+| Figma | Android Studio | Comparison |
+|----------|----------|----------|
+| ![Filter View Figma Design](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/Figma%20Filter%20View.png) | ![Filter View Flutter](https://github.com/ISIS3510-Group21/Wiki/blob/f9e43c544321c18278184520c1716ff272ff85b2/Sprint%202/MS7/FilterPage%20-%20Flutter.jpeg)  | In general, the implemented design closely resembles what was prototyped included fonts, colors and sizes. |
+
+### Map Search View - Jhoan Sanchez
+
+| Figma | Android Studio | Comparison |
+|----------|----------|----------|
+| ![Map Search View Figma Design](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/MapSearchViewFigma.png?raw=true) | ![MapSearch Flutter](https://github.com/ISIS3510-Group21/Wiki/blob/f9e43c544321c18278184520c1716ff272ff85b2/Sprint%202/MS7/MapSearchPage%20-%20Flutter.jpeg)  | In general, the implemented design closely resembles what was prototyped included fonts, colors and sizes. |
+
+### Saved View - Jhoan Sanchez
+
+| Figma | Android Studio | Comparison |
+|----------|----------|----------|
+| ![Saved View Figma Design](https://github.com/ISIS3510-Group21/Wiki/blob/98b051ce6406819f84e53815081f1e51febf6214/Sprint%202/MS7/SavedPost%20-%20Figma.png) | ![Saved View Flutter](https://github.com/ISIS3510-Group21/Wiki/blob/98b051ce6406819f84e53815081f1e51febf6214/Sprint%202/MS7/SavedPostPage%20-%20Flutter.jpeg)  | In general, the implemented design closely resembles what was prototyped included fonts, colors and sizes. |
