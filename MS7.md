@@ -106,6 +106,13 @@ Benefits of this Approach
   Standardized components simplify teamwork since everyone uses the same building blocks.
 
 ### Home View (Juan Pablo)
+In Figma, we designed the view as follows:  
+![Home View Figma Design](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/HomeViewFigma.png)
+
+And in Android Studio, our implemented view resulted in the following: 
+
+<img src="https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/HomeViewImplementation.png" alt="Map Search View Implementation" width="350"/>
+
 ### Filter View (Eric Alarcon)
 
 In Figma, we designed the view as follows:  
@@ -117,6 +124,14 @@ And in Android Studio, our implemented view resulted in the following:
 Note that the **fonts** and **colors** have been preserved as described in the previous section.
 
 ### Map Search View (Juan Pablo)
+In Figma, we designed the view as follows:  
+![Map Search View Figma Design](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/MapSearchViewFigma.png?raw=true)
+
+And in Android Studio, our implemented view resulted in the following: 
+
+<img src="https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/mapsearchViewImplementation.png?raw=true" alt="Map Search View Implementation" width="350"/>
+
+
 ### Detail View (Eric Alarcon)
 
 In Figma, we designed the view as follows (there are 2 images just because the user needs to scroll down to see the other information:  
