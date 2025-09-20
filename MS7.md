@@ -142,7 +142,7 @@ And in Android Studio, our implemented view resulted in the following:
 ![Implemented View Part 1](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/Kotlin%20Design%20View%20Part%201.png)
 ![Implemented View Part 1](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/Kotlin%20Design%20View%20Part%202.png)
 
-Note that the **fonts** and **colors** have been preserved as described in the previous section. And the images used in Android Studio are just placeholders because in the next microsprint the information will be consumed from the firebase database and external API for the map component. Nevertheless, the structure is preserved.
+Note that the **fonts** and **colors** have been preserved as described in the previous section.
 
 ### Sign Up View (Maria José Amorocho)
 For creating an account, three views had been prototyped, which were also implemented in Android Studio. Below each of them is shown along with their comparison to the originally planned design.
