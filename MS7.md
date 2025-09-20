@@ -105,8 +105,8 @@ Benefits of this Approach
 - **Team Collaboration:**  
   Standardized components simplify teamwork since everyone uses the same building blocks.
 
-### Home View
-### Filter View
+### Home View (Juan Pablo)
+### Filter View (Eric Alarcon)
 
 In Figma, we designed the view as follows:  
 ![Figma Design](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/Figma%20Filter%20View.png)
@@ -116,8 +116,8 @@ And in Android Studio, our implemented view resulted in the following:
 
 Note that the **fonts** and **colors** have been preserved as described in the previous section.
 
-### Map Search View
-### Detail View
+### Map Search View (Juan Pablo)
+### Detail View (Eric Alarcon)
 
 In Figma, we designed the view as follows (there are 2 images just because the user needs to scroll down to see the other information:  
 ![Figma Design Part 1](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/Figma%20Design%20View%20Part%201.png)
@@ -129,8 +129,8 @@ And in Android Studio, our implemented view resulted in the following:
 
 Note that the **fonts** and **colors** have been preserved as described in the previous section. And the images used in Android Studio are just placeholders because in the next microsprint the information will be consumed from the firebase database and external API for the map component. Nevertheless, the structure is preserved.
 
-### Login View
-### Create Post View
+### Login View (Maria José Amorocho)
+### Create Post View (Maria José Amorocho)
 
 ## Flutter
 
