@@ -55,7 +55,8 @@ We want to emphasize that the workload was distributed fairly among the team. Ea
 
 You can access the following link to the release we made or if you wish to the repository you can see it as well:
 
-- Release link to download: 
+- Release link to download in (.zip): [Release zip](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/WelHome_Kotlin-21-MS7.zip)
+- Release link to download in (.tar): [Release tar](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/WelHome_Kotlin-21-MS7.tar.gz)
 - Link to the Kotlin Repository: [Kotlin Repository](https://github.com/ISIS3510-Group21/WelHome_Kotlin-21)
 
 ### Justification of Aspects from the Design
@@ -165,7 +166,8 @@ The screen for uploading a post was designed for a homeowner; for someone lookin
 
 You can access the following link to the release we made or if you wish to the repository you can see it as well:
 
-- Release link to download: 
+- Release link to download in (.zip): 
+- Release link to download in (.tar): 
 - Link to the Flutter Repository: [Kotlin Repository](https://github.com/ISIS3510-Group21/Welhome_Flutter-21)
 
 
