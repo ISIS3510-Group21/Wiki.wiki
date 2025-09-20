@@ -144,8 +144,20 @@ And in Android Studio, our implemented view resulted in the following:
 
 Note that the **fonts** and **colors** have been preserved as described in the previous section. And the images used in Android Studio are just placeholders because in the next microsprint the information will be consumed from the firebase database and external API for the map component. Nevertheless, the structure is preserved.
 
-### Login View (Maria José Amorocho)
+### Sign Up View (Maria José Amorocho)
+For creating an account, three views had been prototyped, which were also implemented in Android Studio. Below each of them is shown along with their comparison to the originally planned design.
+
+| Figma | Android Studio | Comparison |
+|----------|----------|----------|
+| ![alt](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/Create%20Account%20Section%201%20-%20Figma.png)  | ![alt](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/Create%20Account%20Section%201%20-%20Kotlin.png)  | In general, the implemented design closely resembles what was prototyped. There are a couple of differences regarding the spaces and font size (especially in the progress bar). However, it meets what was planned to a great extent.  |
+| ![alt](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/Create%20Account%20Section%2022%20-%20Figma.png)   | ![alt](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/Create%20Account%20Section%202%20-%20Kotlin.png)   | Although in general the views are similar, there are noticeable differences such as the alignment of the paragraph after the verification code and the underlined text after the verification code. This will be improved for the next delivery.  |
+| ![alt](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/Create%20Account%20Section%203v2%20-%20Figma.png)   |![alt](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/Create%20Account%20Section%203.1%20-%20Kotlin.png) |It can be seen that these screens are highly similar. Although there are some discrepancies regarding the spacing of the objects and color border of switches, they are not that significant, so it can be said that it is a faithful implementation of the prototype. Note: in the image of Android Studio the buttons at the bottom cannot be seen, but they can be seen in [this image](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/Create%20Account%20Section%203.2%20-%20Kotlin.png).  |
+
 ### Create Post View (Maria José Amorocho)
+The screen for uploading a post was designed for a homeowner; for someone looking to publish their property. The following will explore this view by comparing the prototype in Figma and Android Studio Code.
+| Figma | Android Studio | Comparison |
+|----------|----------|------|
+| ![alt](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/Create%20Post%20-%20Figma.png)   | ![alt](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/Create%20Post%20-%20Kotlin.png) ![alt](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/MS7/Create%20Post%202%20-%20Kotlin.png)  | In general, consistency is maintained between the designs. There are differences regarding the colors within some buttons, which need to be corrected. However, it can be said that both designs are similar. An important note is that while the screen for this prototype was being created in Figma, not much thought was really given to the icons, so in this version they are not very coherent. Nevertheless, much more appropriate icons were placed in Android Studio. |
 
 ## Flutter
 
