@@ -10,7 +10,9 @@
 
 # Diagram
 
+## Architectural Style
 ## Architectural Pattern
 ## Design Pattern
+## Architectural Tactic
 
 # List of Implemented Features
