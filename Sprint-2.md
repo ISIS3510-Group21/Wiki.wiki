@@ -141,6 +141,33 @@ This is especially useful in reactive frameworks, where the UI must update autom
 In our flutter app, this is implemented through BlocBuilder and BlocConsumer. The UI “listens” to state changes from the Cubit or Bloc and rebuilds accordingly—making the app dynamic and responsive without manual refresh logic.
 
 ## Architectural Tactic
+### Real-Time Synchronization
+One of the core tactics of the system is real-time synchronization, which allows data in the client application to stay automatically updated whenever changes occur in the database. This is achieved through data streams or listeners that react instantly to updates, eliminating the need for manual refresh or periodic polling.
+
+This tactic was essential to ensure that users always see the most recent housing listings, ratings, and availability. The system continuously listens to updates and reflects them immediately in the interface.
+
+From a design standpoint, this approach improves data consistency and enhances user experience, as information remains accurate and up to date across all devices. The trade-off is that it requires stable connectivity and can slightly increase backend load due to persistent data connections.
+
+### Structured Data Models
+The application relies on structured data models to maintain consistency and clarity in how information is represented. Each entity — such as housing posts, users, or analytics events — follows a well-defined schema that includes both data fields and transformation logic between database objects and internal representations.
+
+This tactic ensures that the data remains strongly typed and predictable, reducing errors caused by mismatched fields or inconsistent structures. It also allows the data model to evolve independently of the presentation or logic layers.
+
+The main benefit is modifiability: changes in the database structure can be handled in one place without affecting other components. Additionally, it enhances reusability and testability, since models provide a standard interface for working with information throughout the system.
+
+### Asynchronous Data Fetching
+Another important design tactic is asynchronous data fetching, which ensures that data operations do not block the main execution flow or the user interface. This allows users to interact with the system while data is being retrieved or updated in the background.
+
+This tactic improves performance and scalability, as multiple data requests can be handled concurrently. It also enhances responsiveness, since feedback can be provided to the user through loading indicators or partial updates.
+
+From an architectural perspective, asynchronous design aligns with the system’s goal of providing a smooth experience even under variable network conditions. The main challenge lies in handling concurrency and error management, but the benefits in performance outweigh the added complexity.
+
+### Repository Abstraction
+The repository abstraction tactic encapsulates all access to the data layer, providing a clean and unified interface for the rest of the system. Instead of allowing direct communication between the logic and the database, repositories manage all data retrieval, caching, and persistence operations.
+
+This separation promotes modularity and maintainability, as changes to the data source (for example, migrating from Firestore to a REST API) can be made without altering the business logic or presentation layers. It also facilitates testing, since repositories can be mocked to simulate different data scenarios.
+
+By isolating data access, this tactic supports separation of concerns, ensuring that the business logic remains focused on the application’s rules and not on the details of data retrieval or synchronization.
 
 # List of Implemented Features
 The implemented features on this Sprint were the following:
