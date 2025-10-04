@@ -38,12 +38,69 @@
 
 **Type * question**
 
-**Rationale**: Different nationalities often come with different expectations and cultural norms. Understanding these patterns allows the app to better guide new users during onboarding, recommend the most suitable options, and ensure the supply meets the diverse demand. As well, this information can be interesting for third parties. 
+**Rationale**: Different nationalities often come with different expectations and cultural norms. Understanding these patterns enables the app to guide new users more effectively during onboarding, recommend the most suitable options, and ensure that the supply meets the diverse demand. As well, this information can be interesting for third parties. 
 
 
 # Analytics Pipeline
-
+Here is a graphical representation of the analytics pipeline
+```mermaid
+---
+config:
+  layout: dagre
+  look: neo
+---
+flowchart LR
+    DS["Device sensors"] --> APP["Mobile App"]
+    UI["User interactions"] --> APP
+    DL["Device logs"] --> APP
+    OA["Other apps"] --> APP
+    UD["User data"] --> APP
+    APP --> CE["Firebase API"]
+    CE --> FA["Firebase Analytics"] & FS["Firebase Storage"] & FDB["Firestore Database"]
+    FA --> FAD["GA4 (Google Analytics 4)"]
+    FS --> BQ["Google BigQuery"]
+    FDB --> BQ
+    BQ --> DP["Processing Platform"]
+    DP --> CD2["Custom Dashboard"]
+    FAD --> CD1["Google Analytics Dahsboards"]
+    FAD@{ shape: rect}
+     DS:::c1
+     APP:::c2
+     UI:::c1
+     DL:::c1
+     OA:::c1
+     UD:::c1
+     CE:::c2
+     FA:::c3
+     FS:::c3
+     FDB:::c3
+     FAD:::c4
+     BQ:::c3
+     DP:::c4
+     CD2:::c5
+     CD1:::c5
+    classDef c1 fill:#F78FB3,stroke:#F78FB3,color:#ffffff   %% pink
+    classDef c2 fill:#E76EC5,stroke:#E76EC5,color:#ffffff   %% magenta
+    classDef c3 fill:#9B6DFF,stroke:#9B6DFF,color:#ffffff   %% purple
+    classDef c4 fill:#5B78FF,stroke:#5B78FF,color:#ffffff   %% indigo
+    classDef c5 fill:#37A1FF,stroke:#37A1FF,color:#ffffff   %% blue
+```
 ## Justification
+
+### Source Layer
+The Source Layer is where all the first-hand information needed for analytics is obtained. It comes primarily from user interactions and their data, but also from things like device logs, device sensors, other apps installed on the user’s phone, and, in general, contextual information. In this scenario there is unstructured data, such as images from housing listings or user comments, but there is also information that is later given a structure, such as user data (which consists of a name, a role, an email, and other attributes).
+
+### Ingestion & Integration Layer
+In the Ingestion & Integration Layer, we could say that the resource responsible for the initial data ingestion is the application itself, since it acts as the bridge between user interactions and the Firebase API (in our case, the technology we use to store data). This is also where events and clicks are tracked for subsequent storage and processing. These events are sent to the Firebase API (client with SDK), which gathers all the data mentioned above, so it can be considered an integration agent.
+
+### Storage Layer
+In the Storage Layer, we have platforms such as Firestore Database, where most data is stored—owner data, student data, housing information, and more—in documents; and Firebase Storage, which serves as an auxiliary store for images. These two can be considered more operational databases, although many analyses can still be performed on them. On the other hand, events are stored in Firebase Analytics, a database used for measurement and analysis. Additionally, there is Google BigQuery (for upcoming sprints), a cloud data warehouse. It stores columnar tables and lets you query them with SQL at scale.
+
+### Processing Layer
+In the Processing Layer, there is GA4 (Google Analytics 4). GA4 processes the logged events such as clicks or other custom actions. GA4 applies rules for names, types, and limits; adds device, campaign, and region information; assembles sessions; and calculates metrics (users, events, funnels, audiences). On the other hand, we can also consider other processing plataforms to build more customizable dashborads. 
+
+### Presentation Layer
+Finally, in the Presentation Layer there are the Google Analytics dashboards, which are visible in the Firebase console, and custom dashboards built from BigQuery ETL. These are where data on crashes, bugs, click events, time on screen, device types, and more will be presented visually to answer the business questions.
 
 # Architectural Design
 
