@@ -117,8 +117,6 @@ The project follows a **Client–Server (Host–Client) architectural style**, w
 
 This separation allows clients to request and consume services from a centralized backend, ensuring modularity and scalability.
 
----
-
 ### Application in the Project
 In this project, the **client** corresponds to the mobile applications developed in **Flutter** and **Kotlin**, which handle user interaction, UI rendering, and state management.  
 The **server** is implemented through **Firebase Firestore**, **Firebase Authentication**, and other managed services, acting as the backend that stores and synchronizes data in real time across all clients.
