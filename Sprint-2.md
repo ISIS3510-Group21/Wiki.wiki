@@ -42,7 +42,8 @@
 
 
 # Analytics Pipeline
-Here is a graphical representation of the analytics pipeline
+Below is a diagram showing the main steps in our analytics pipeline
+
 ```mermaid
 ---
 config:
