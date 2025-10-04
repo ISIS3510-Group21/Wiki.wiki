@@ -119,6 +119,25 @@ MVVM offers clear separation of responsibilities, allowing your UI to be declara
 In Flutter, MVVM was implemented through the Flutter Bloc package. The Bloc/Cubit classes serve as the ViewModels, managing state and business logic, while the Flutter widgets act as the Views that rebuild reactively in response to state changes.
 
 ## Design Pattern
+
+### Repository Pattern
+The Repository pattern acts as a mediator between the data sources and the business logic of the application. It abstracts the details of data access, providing a clean API for the rest of the app to interact with.
+This pattern promotes loose coupling by hiding whether the data comes from a database, a web service, or a cache. It also makes testing easier, as repositories can be mocked or replaced without affecting higher layers.
+
+In our flutter app, repositories such as HousingRepository encapsulate all data operations from Firestore, making it simple for other layers (like Cubits) to request information without worrying about where or how the data is stored.
+
+### State Pattern
+The State pattern allows an object to change its behavior when its internal state changes.
+In UI development, this means representing different phases of an operation (ex. Loading, success, or error) through separate classes that define specific behaviors for each state.
+
+In our flutter app, classes like MapSearchLoadingPosts, MapSearchLoaded, and MapSearchError represent distinct states of the search feature. Each state determines what the user sees on screen, ensuring a clear and maintainable flow of logic and UI updates.
+
+### Observer Pattern
+The Observer pattern defines a one-to-many dependency between objects, so when one object changes its state, all its dependents are automatically notified.
+This is especially useful in reactive frameworks, where the UI must update automatically whenever the underlying data changes.
+
+In our flutter app, this is implemented through BlocBuilder and BlocConsumer. The UI “listens” to state changes from the Cubit or Bloc and rebuilds accordingly—making the app dynamic and responsive without manual refresh logic.
+
 ## Architectural Tactic
 
 # List of Implemented Features
