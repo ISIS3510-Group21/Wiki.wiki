@@ -63,6 +63,7 @@ flowchart LR
     FDB --> BQ
     BQ --> DP["Processing Platform"]
     DP --> CD2["Custom Dashboard"]
+    DP --> CD3["Looker Studio Dashboard"]
     FAD --> CD1["Google Analytics Dahsboards"]
     FAD@{ shape: rect}
      DS:::c1
@@ -78,6 +79,7 @@ flowchart LR
      FAD:::c4
      BQ:::c3
      DP:::c4
+     CD3:::c5
      CD2:::c5
      CD1:::c5
     classDef c1 fill:#F78FB3,stroke:#F78FB3,color:#ffffff   %% pink
