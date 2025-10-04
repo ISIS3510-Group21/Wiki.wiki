@@ -110,6 +110,29 @@ Finally, in the Presentation Layer, there are the Google Analytics dashboards, w
 # Diagram
 
 ## Architectural Style
+### Description
+The project follows a **Client–Server (Host–Client) architectural style**, where the system is divided into two main roles:  
+- **Client:** Responsible for presentation, interaction, and local logic.  
+- **Server (Host):** Provides services and data, handling storage, synchronization, and authentication.  
+
+This separation allows clients to request and consume services from a centralized backend, ensuring modularity and scalability.
+
+---
+
+### Application in the Project
+In this project, the **client** corresponds to the mobile applications developed in **Flutter** and **Kotlin**, which handle user interaction, UI rendering, and state management.  
+The **server** is implemented through **Firebase Firestore**, **Firebase Authentication**, and other managed services, acting as the backend that stores and synchronizes data in real time across all clients.
+
+Additionally, the internal structure of the client app adopts a **Layered Architecture** (UI → ViewModel → Repository → Data) and applies **Reactive/Event-Driven** patterns through state management tools like Cubit or BLoC.
+
+### Rationale
+The **Client–Server architecture** was chosen because it:
+- Promotes a **clear separation of responsibilities** between the user interface and data management.  
+- Enables **real-time synchronization** of data through Firestore’s reactive listeners.  
+- Supports **scalability** by allowing multiple clients to access the same backend.  
+- Simplifies **cross-platform development**, as both Flutter and Kotlin clients can share the same backend.  
+- Enhances **maintainability and flexibility**, allowing updates on either side without breaking the system.  
+
 ## Architectural Pattern
 
 ### MVVM - Kotlin and Flutter
