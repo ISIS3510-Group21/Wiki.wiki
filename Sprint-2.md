@@ -109,6 +109,13 @@ Finally, in the Presentation Layer, there are the Google Analytics dashboards, w
 
 ## Architectural Style
 ## Architectural Pattern
+
+### MVVM - Kotlin
+Our project follows an MVVM architectural pattern, where the model represents the data and business logic of the
+application, the view represents the user interface (UI) and is responsible for displaying the data and finally, the viewModel Acts as an intermediary between the Model and the View. It handles the presentation logic and state of the View, and exposes the Model data in a way that the View can easily consume.
+
+MVVM offers clear separation of responsibilities, allowing your UI to be declarative and reactive without business logic, while ViewModels manage state and survive configuration changes.
+
 ## Design Pattern
 ## Architectural Tactic
 
