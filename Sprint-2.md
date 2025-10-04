@@ -97,10 +97,10 @@ In the Ingestion & Integration Layer, we could say that the resource responsible
 In the Storage Layer, we have platforms such as Firestore Database, where most data is stored—owner data, student data, housing information, and more—in documents; and Firebase Storage, which serves as an auxiliary store for images. These two can be considered more operational databases, although many analyses can still be performed on them. On the other hand, events are stored in Firebase Analytics, a database used for measurement and analysis. Additionally, there is Google BigQuery (for upcoming sprints), a cloud data warehouse. It stores columnar tables and lets you query them with SQL at scale.
 
 ### Processing Layer
-In the Processing Layer, there is GA4 (Google Analytics 4). GA4 processes the logged events such as clicks or other custom actions. GA4 applies rules for names, types, and limits; adds device, campaign, and region information; assembles sessions; and calculates metrics (users, events, funnels, audiences). On the other hand, we can also consider other processing plataforms to build more customizable dashborads. 
+In the Processing Layer, there is GA4 (Google Analytics 4). GA4 processes the logged events, such as clicks or other custom actions. GA4 applies rules for names, types, and limits; adds device, campaign, and region information; assembles sessions; and calculates metrics (users, events, funnels, audiences). On the other hand, we can also consider other processing platforms to build more customizable dashboards. 
 
 ### Presentation Layer
-Finally, in the Presentation Layer there are the Google Analytics dashboards, which are visible in the Firebase console, and custom dashboards built from BigQuery ETL. These are where data on crashes, bugs, click events, time on screen, device types, and more will be presented visually to answer the business questions.
+Finally, in the Presentation Layer, there are the Google Analytics dashboards, which are visible in the Firebase console, and custom dashboards built from other processing platforms. These are where data on crashes, bugs, click events, time on screen, device types, and more will be presented visually to answer the business questions.
 
 # Architectural Design
 
