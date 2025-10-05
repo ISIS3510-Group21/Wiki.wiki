@@ -56,6 +56,11 @@ As we answer Type 2 BQs with notifications or recommendations, here is a mock of
 
 **Rationale**: Different nationalities often come with different expectations and cultural norms. Understanding these patterns enables the app to guide new users more effectively during onboarding, recommend the most suitable options, and ensure that the supply meets the diverse demand. As well, this information can be interesting for third parties. 
 
+Implemented by María José Amorocho
+
+![BQ6](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/DashBoardAnalytics/BQ6%20-%20Maria%20Jose%20Amorocho.png)
+
+Each event records a user's click on a post. This event is saved by recording the user's nationality and the tags associated with the property listing they clicked on. This way, by filtering by nationality and tag, you can obtain a report from Firebase Analytics on the tags preferred by users of different nationalities. For example, in this case, you can see that users from South Korea prefer properties with the tags: apartments, private backyard, and room. Likewise, users from Brazil prefer properties with the tag private backyard.
 
 # Analytics Pipeline
 Below is a diagram showing the main steps in our analytics pipeline
