@@ -107,6 +107,12 @@ Finally, in the Presentation Layer, there are the Google Analytics dashboards, w
 
 # Architectural Design
 
+## Database 
+The following is the schema we designed in order to structure the information of the app. 
+![DB collections diagram](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/Welhome%20DB.svg)
+
+The diagram shows a core HousingPost collection (title, price, address, hostId), which stores photo URLs and embeds the user-selected Amenities; each post also references a HousingTag to indicate the type of housing. Separate catalog collections -Amenities and HousingTag- provide the selectable options used when creating a post. User entities (e.g., Owner/StudentUser) are referenced by their IDs via the post’s host ID, maintaining mostly ID-based and denormalized relations, with images stored as URLs from Firebase Storage.
+
 # Diagram
 
 ## Architectural Style
