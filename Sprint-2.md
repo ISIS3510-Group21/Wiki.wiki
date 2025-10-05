@@ -19,7 +19,7 @@ As we answer Type 2 BQs with notifications or recommendations, here is a mock of
 
 **Notification**
 
-![Notification-BQ2](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/DashBoardAnalytics/BQ2%20-%20EricAlarconDolynko.jpeg)
+![Notification-BQ2](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/DashBoardAnalytics/BQ2%20-%20EricAlarconDolynko.jpeg){ width=50% }
 
 
 ### BQ3: Which feature do users interact with the least?
