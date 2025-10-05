@@ -28,13 +28,6 @@ As we answer Type 2 BQs with notifications or recommendations, here is a mock of
 <img src="https://github.com/ISIS3510-Group21/Wiki/raw/main/Sprint%202/DashBoardAnalytics/BQ2%20-%20EricAlarconDolynko.jpeg" width="350" />
 
 
-### BQ3: Which feature do users interact with the least?
-
-**Type 3 question**
-
-**Rationale**: If certain features are consistently ignored, this may mean they are not aligned with students’ actual needs, are hard to find, or are not clearly understood. Identifying the least-used features allows the team to refine the app, removing distractions and focusing resources on what truly supports students in finding housing faster and with more confidence.
-
-
 ### BQ4: How many users click on the search-by-map section per day?
 
 **Type 3 question**
