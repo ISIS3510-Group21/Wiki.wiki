@@ -198,4 +198,5 @@ The implemented features on this Sprint were the following:
 4. Search by map
 5. Create a housing post
 
-
+# Ethics Video
+It's uploaded in [Onedrive](https://uniandes-my.sharepoint.com/:v:/g/personal/js_sanchezs12_uniandes_edu_co/EV0x8mjy7ZxAkHwkwRwWsGcBbjfse1jUmezYMZc5XNBR-A?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=gF6gaB), due its size it can't be uploaded to github.
