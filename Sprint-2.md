@@ -27,11 +27,14 @@
 **Rationale**: Students may want to live near their university, a bus station, or in safer, well-connected neighborhoods. For exchange students unfamiliar with the city, a map-based search can be the most intuitive entry point. Tracking daily engagement with this feature reveals how important spatial discovery is to users.
 
 
-### BQ5: How long does it take for the owner to rent out their property after posting it?
+### BQ5: How long does it take for the owner to rent out their property after posting it? - Jhoan Sanchez
 
 **Type * question**
 
 **Rationale**: For the app to succeed as a marketplace, it must provide value not only to students but also to property owners. If the platform helps them rent faster than informal methods, they will continue posting and expand the supply of available housing. Measuring the average time-to-rent shows how efficient and reliable the platform is, ensuring that it grows into the trusted hub for student housing in Bogotá.
+
+**Dashboard**
+![DashBoard-BQ5](https://github.com/ISIS3510-Group21/Wiki/blob/42f21e59e2dea96ad72770abc1cbcda8a3575bc5/Sprint2/DashBoardAnalytics/BQ5%20-%20Jhoan%20Sanchez.png)
 
 
 ### BQ6: Which category of housing do users of a specific nationality prefer?
