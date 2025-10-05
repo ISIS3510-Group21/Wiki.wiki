@@ -180,17 +180,44 @@ This pattern promotes loose coupling by hiding whether the data comes from a dat
 
 In our flutter app, repositories such as HousingRepository encapsulate all data operations from Firestore, making it simple for other layers (like Cubits) to request information without worrying about where or how the data is stored.
 
+In our Kotlin implementation, the **Repository pattern** acts as a single entry point for all data operations.  
+UI and domain layers never communicate directly with Firestore or any external service—instead, they go through **repositories** such as `HousingTagRepository` and `HousingPostRepository`.
+
+Each repository abstracts the underlying data source (Firestore, Storage, or network) and ensures **schema tolerance** by normalizing data before returning it.  
+For example, fields like `location` may come as either a `GeoPoint` or a `{lat, lng}` map; repositories handle these conversions transparently.
+
+Use cases (e.g., `GetAllTagsUseCase`, `SearchPreviewsByTagsUseCase`) depend on repositories to execute domain-specific logic, keeping ViewModels focused solely on state and event handling. This design promotes **clean separation**, **testability**, and **resilience to backend changes**.
+
+
 ### State Pattern
 The State pattern allows an object to change its behavior when its internal state changes.
 In UI development, this means representing different phases of an operation (ex. Loading, success, or error) through separate classes that define specific behaviors for each state.
 
 In our flutter app, classes like MapSearchLoadingPosts, MapSearchLoaded, and MapSearchError represent distinct states of the search feature. Each state determines what the user sees on screen, ensuring a clear and maintainable flow of logic and UI updates.
 
+In Kotlin, each screen maintains a single source of truth for its UI through an immutable `UiState` object  
+(e.g., `FilterUiState`, `DetailHousingUiState`).  
+
+- The **View** itself is stateless—it simply renders whatever the current `UiState` represents.  
+- The **ViewModel** owns and updates this state via a `StateFlow`, emitting new instances whenever data or user actions change.  
+- Temporary one-off events such as navigation or toasts are handled through a `SharedFlow` to avoid replay during recomposition.
+
+This pattern ensures that the UI is always a **pure reflection of state**, keeping rendering **predictable**, **reactive**, and **testable**.
+
+
 ### Observer Pattern
 The Observer pattern defines a one-to-many dependency between objects, so when one object changes its state, all its dependents are automatically notified.
 This is especially useful in reactive frameworks, where the UI must update automatically whenever the underlying data changes.
 
 In our flutter app, this is implemented through BlocBuilder and BlocConsumer. The UI “listens” to state changes from the Cubit or Bloc and rebuilds accordingly—making the app dynamic and responsive without manual refresh logic.
+
+In our kotlin app, the Observer pattern is central to our reactive UI approach. Each composable observes the `StateFlow` and `SharedFlow` exposed by its ViewModel, automatically updating when new states or effects are emitted.
+
+- **StateFlow** → triggers recomposition of the UI whenever the state changes.  
+- **SharedFlow** → emits one-shot effects such as navigation or messages.  
+
+Routes (e.g., `FilterRoute`) act as bridges between the ViewModel and the navigation system:  
+they **observe effects** and **trigger navigation** when required, while the ViewModel itself remains UI-agnostic. This guarantees a **responsive**, **declarative**, and **decoupled** UI architecture consistent with modern Android best practices.
 
 ## Architectural Tactic
 ### Real-Time Synchronization
