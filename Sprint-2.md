@@ -6,6 +6,11 @@
 
 **Rationale**: Catalog load time is the first impression. Keeping the average loading time of the main catalog under some time (2 seconds in this case) ensures the majority of users (including mid-range phones on 4G) get a snappy experience, which directly impacts bounce and conversion to detail views. If most devices can load the catalog quickly, the platform will build trust, keep students engaged, and directly reduce the frustration of an already overwhelming process.
 
+**Implemented by Juan Pablo Baldion**
+
+**Dashboard**
+
+![DashBoard-BQ1](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/DashBoardAnalytics/BQ1%20-%20JuanPabloBaldion.png?raw=true)
 
 ### BQ2: Which filters are used most often by users?
 
