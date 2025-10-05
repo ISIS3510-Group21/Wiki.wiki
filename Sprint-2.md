@@ -153,6 +153,25 @@ MVVM offers clear separation of responsibilities, allowing your UI to be declara
 
 In Flutter, MVVM was implemented through the Flutter Bloc package. The Bloc/Cubit classes serve as the ViewModels, managing state and business logic, while the Flutter widgets act as the Views that rebuild reactively in response to state changes.
 
+In Kotlin, the MVVM structure follows a layered and reactive approach, ensuring a clear separation between the **UI**, **presentation logic**, and **data sources**.  
+The communication between these layers is achieved through **StateFlow**, **SharedFlow**, and **suspend functions**, enabling reactive, asynchronous, and lifecycle-aware data handling.
+
+- **UI (View):** Composables such as `FilterView` and `DetailView` observe the state exposed by the ViewModel and render updates reactively.  
+- **ViewModel:** Classes like `FilterViewModel` manage UI state and events, exposing immutable `StateFlow<UiState>` and `SharedFlow` for one-time effects such as navigation or analytics events.  
+- **Use Cases:** Encapsulate specific business operations (e.g., `GetAllTags`, `Search`), providing a clear boundary between domain logic and the ViewModel.  
+- **Repositories:** Handle data retrieval and persistence, communicating with **Firebase Firestore** and performing type coercion to domain models.  
+- **Data Source (Firestore):** Acts as the remote backend, synchronizing and persisting data in real time.
+
+### **Rationale**
+The **MVVM architectural pattern** was chosen for Kotlin because it:
+
+- **Decouples** the **View** from the **business logic**, ensuring a clean separation of concerns.  
+- **Simplifies testing**, as ViewModels can be tested independently of the UI layer.  
+- **Improves maintainability**, allowing independent evolution of UI and core logic.  
+- **Embraces reactivity**, using `StateFlow` and `SharedFlow` to automatically propagate UI state updates.  
+- **Enhances lifecycle management**, preserving state across configuration changes.  
+- **Promotes scalability and modularity**, enabling reuse of components and easier feature expansion.  
+
 ## Design Pattern
 
 ### Repository Pattern
