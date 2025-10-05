@@ -113,6 +113,61 @@ Finally, in the Presentation Layer, there are the Google Analytics dashboards, w
 
 # Architectural Design
 
+## Technology Overview
+
+![Technology Overview](https://github.com/ISIS3510-Group21/Wiki/blob/cd47bb2b041957e1166246c2ed2ae374d25016a4/Sprint%202/TechnologyStackOverview.png)
+
+The mobile application leverages a combination of modern technologies to deliver a high-performance, scalable, and cross-platform experience.  
+Its architecture integrates robust backend services, real-time data synchronization, and third-party tools to ensure reliability and efficiency.
+
+
+### Frontend
+
+#### **Flutter (Cross-Platform)**
+Flutter is used to develop the Android version of the app using its widget-based reactive framework.  
+Built with **Dart**, it enables efficient UI rendering, smooth animations, and the flexibility to expand into multi-platform development in the future.
+
+#### **Kotlin (Native Android)**
+Kotlin powers the native Android version, providing direct access to platform-specific APIs and optimized performance.  
+As a concise and type-safe language officially supported by Google, Kotlin ensures robust and maintainable code while maintaining full interoperability with Java.
+
+### Backend Services
+
+#### **Firebase Platform**
+Firebase serves as the core backend infrastructure, providing key services that support real-time operations and scalability:
+
+- **Firebase Authentication:**  
+  Handles secure user sign-in and registration with email and password support.
+
+- **Firebase Storage:**  
+  Manages user-uploaded images and other media resources, ensuring reliable cloud storage and access control.
+
+- **Firebase Firestore:**  
+  Implements a NoSQL cloud database for managing user data, housing listings, and app interactions.  
+  It supports real-time synchronization, offline persistence, and efficient data organization through collections and documents, enabling fast and consistent updates across devices.
+
+### Analytics & Data Insights
+
+#### **Custom Analytics Pipeline**
+A dedicated analytics pipeline captures key performance indicators such as user engagement, session activity, and crash reports.  
+This system provides data-driven insights that inform product improvements, optimize user experience, and support future design and business decisions.
+
+### Component Diagram
+
+The following UML component structure represents both mobile implementations:
+
+- **Client Components:**  
+  - **Flutter Mobile Application**  
+  - **Kotlin Mobile Application**  
+  Each serves as a client interacting directly with backend services.
+
+- **Backend Components (Firebase):**  
+  - **Firestore Database:** Stores structured application data.  
+  - **Firebase Storage:** Handles image and media assets.  
+  - **Firebase Authentication:** Manages secure user access and identity.
+
+Each component functions as an independent, self-contained module that performs a specific role within the system, ensuring modularity, scalability, and ease of maintenance.
+
 ## Database 
 The following is the schema we designed in order to structure the information of the app. 
 ![DB collections diagram](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/Welhome%20DB.svg)
