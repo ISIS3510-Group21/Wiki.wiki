@@ -152,7 +152,8 @@ Firebase serves as the core backend infrastructure, providing key services that 
 A dedicated analytics pipeline captures key performance indicators such as user engagement, session activity, and crash reports.  
 This system provides data-driven insights that inform product improvements, optimize user experience, and support future design and business decisions.
 
-### Component Diagram
+## Component Diagram
+![UML Components Diagram](https://github.com/ISIS3510-Group21/Wiki/blob/cd47bb2b041957e1166246c2ed2ae374d25016a4/Sprint%202/UMLComponentsDiagram.svg)
 
 The following UML component structure represents both mobile implementations:
 
