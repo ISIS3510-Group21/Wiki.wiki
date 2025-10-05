@@ -119,7 +119,6 @@ The following is the schema we designed in order to structure the information of
 
 The diagram shows a core HousingPost collection (title, price, address, hostId), which stores photo URLs and embeds the user-selected Amenities; each post also references a HousingTag to indicate the type of housing. Separate catalog collections -Amenities and HousingTag- provide the selectable options used when creating a post. User entities (e.g., Owner/StudentUser) are referenced by their IDs via the post’s host ID, maintaining mostly ID-based and denormalized relations, with images stored as URLs from Firebase Storage.
 
-# Diagram
 
 ## Architectural Style
 ### Description
@@ -130,6 +129,9 @@ The project follows a **Client–Server (Host–Client) architectural style**, w
 This separation allows clients to request and consume services from a centralized backend, ensuring modularity and scalability.
 
 ### Application in the Project
+
+![Client-Server](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/Welhome%20Client-Server%20Architecture.svg)
+
 In this project, the **client** corresponds to the mobile applications developed in **Flutter** and **Kotlin**, which handle user interaction, UI rendering, and state management.  
 The **server** is implemented through **Firebase Firestore**, **Firebase Authentication**, and other managed services, acting as the backend that stores and synchronizes data in real time across all clients.
 
@@ -154,6 +156,40 @@ MVVM offers clear separation of responsibilities, allowing your UI to be declara
 In Flutter, MVVM was implemented through the Flutter Bloc package. The Bloc/Cubit classes serve as the ViewModels, managing state and business logic, while the Flutter widgets act as the Views that rebuild reactively in response to state changes.
 
 In Kotlin, the MVVM structure follows a layered and reactive approach, ensuring a clear separation between the **UI**, **presentation logic**, and **data sources**.  
+```mermaid
+---
+config:
+  look: classic
+---
+flowchart LR
+    A["UI (View) <br>FilterView, DetailView..."] -- Observes --> B["ViewModel<br>FilterViewModel<br>- StateFlow&lt;UiState&gt;<br>- MutableSharedFlow<br>- Analytics logEvent"]
+    B -- Uses (send data) --> D["Use Cases<br>GetAllTags"]
+    D -- Calls --> n1["HousingTag Repository<br>- Firestore<br>- Type coercion"] & n2@{ label: "HousingPost Repository<br>- Firestore<br style=\"--tw-scale-x:\">- Type coercion" }
+    n1 -- Uses --> n3["HousingTag (Model)"]
+    n2 -- Uses --> n4["HousingPost (Model)"]
+    B -- Data Stream --> A
+    D -- Receive Data --> B
+    n1 -- Receive Data --> D
+    n2 -- Receive Data --> D
+    A@{ shape: rect}
+    B@{ shape: rect}
+    n2@{ shape: rect}
+     A:::Rose
+     B:::Sky
+     B:::Class_02
+     D:::Class_02
+     n1:::Class_03
+     n2:::Class_03
+     n3:::Class_03
+     n4:::Class_03
+    classDef Rose stroke-width:1px, stroke-dasharray:none, stroke:#FF5978, fill:#FFDFE5, color:#8E2236
+    classDef Sky stroke-width:1px, stroke-dasharray:none, stroke:#374D7C, fill:#E2EBFF, color:#374D7C
+    classDef Class_02 stroke:#AA00FF, fill:#E1BEE7, color:#000000
+    classDef Class_03 stroke:#2962FF, fill:#BBDEFB, color:#000000
+
+```
+(In the previous diagram, pink is "View", purple is "ViewModel", and blue is "Model") 
+
 The communication between these layers is achieved through **StateFlow**, **SharedFlow**, and **suspend functions**, enabling reactive, asynchronous, and lifecycle-aware data handling.
 
 - **UI (View):** Composables such as `FilterView` and `DetailView` observe the state exposed by the ViewModel and render updates reactively.  
