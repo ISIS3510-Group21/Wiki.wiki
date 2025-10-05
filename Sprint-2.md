@@ -210,6 +210,50 @@ application, the view represents the user interface (UI) and is responsible for 
 MVVM offers clear separation of responsibilities, allowing your UI to be declarative and reactive without business logic, while ViewModels manage state and survive configuration changes.
 
 In Flutter, MVVM was implemented through the Flutter Bloc package. The Bloc/Cubit classes serve as the ViewModels, managing state and business logic, while the Flutter widgets act as the Views that rebuild reactively in response to state changes.
+```mermaid
+---
+config:
+  look: classic
+---
+flowchart LR
+    A["UI (View)<br>HousingDetailPage, RecommendedRailHorizontal, HousingPostCard"] 
+      -- Observes (BlocBuilder/Listener) --> 
+      B["ViewModel (Cubit)<br>HousingDetailCubit, HousingListCubit<br>- emits HousingDetailState<br>- manages UI state & logic"]
+
+    B -- Uses (fetch, update) --> 
+      C["Repository Layer<br>HousingRepository<br>- fetchHousingPost()<br>- getRecommendedPosts()"]
+
+    C -- Interacts with --> 
+      D["Data Source<br>Firebase Firestore<br>- housing_posts collection<br>- real-time updates"]
+
+    C -- Uses --> 
+      E["Model Layer<br>HousingPost, User, Amenity"]
+
+    %% Bidirectional data flow
+    D -- Returns Stream (Snapshots) --> C
+    C -- Provides Model Data --> B
+    B -- Emits Updated State --> A
+
+    %% Style definitions
+    A@{ shape: rect}
+    B@{ shape: rect}
+    C@{ shape: rect}
+    D@{ shape: rect}
+    E@{ shape: rect}
+
+    %% Color scheme
+    classDef View stroke-width:1px, stroke:#FF5978, fill:#FFE0E6, color:#8E2236;
+    classDef ViewModel stroke-width:1px, stroke:#AA00FF, fill:#E1BEE7, color:#3E0C4A;
+    classDef Repository stroke-width:1px, stroke:#2962FF, fill:#C5D8FF, color:#000000;
+    classDef Data stroke-width:1px, stroke:#43A047, fill:#C8E6C9, color:#1B5E20;
+
+    %% Apply styles
+    class A View;
+    class B ViewModel;
+    class C Repository;
+    class D Data;
+    class E Data;
+```
 
 In Kotlin, the MVVM structure follows a layered and reactive approach, ensuring a clear separation between the **UI**, **presentation logic**, and **data sources**.  
 ```mermaid
