@@ -249,12 +249,15 @@ This separation promotes modularity and maintainability, as changes to the data 
 By isolating data access, this tactic supports separation of concerns, ensuring that the business logic remains focused on the application’s rules and not on the details of data retrieval or synchronization.
 
 # List of Implemented Features
-The implemented features on this Sprint were the following:
-1. Login and sign up
-2. List housing posts in the main catalogue (with recommendations included)
-3. Filter posts
-4. Search by map
-5. Create a housing post
+
+| # | Feature | View | Description | Characteristics |
+|---|----------|------|--------------|-----------------|
+| 1 | Create Post | Create Post Page | Form to create a new housing post | Uses the camera sensor |
+| 2 | Search Filters | Search View | Window that allows searching posts using tag filters | Solves type-2 questions through notifications of the most used filters |
+| 3 | Map Search | Map Search Page | Map that uses your location and marks nearby housing posts | Context-aware feature that uses user location and available offers, showing only those that are active |
+| 4 | Detail Post | Detail Post Page | Displays detailed information about the post, such as images, roommates, amenities, neighborhood, etc. | Uses an external service since it retrieves data from Firestore |
+| 5 | User Authentication (Login & Register) | Login Page / Register Page | Login and registration forms for user authentication within the app | Enables authentication inside the app |
+| 6 | Recommended For You / Recently Viewed Posts | Home Page | Shows a recommendation section based on user preferences and a section for recently viewed posts | Smart feature that uses tags for recommendations and user requests to track viewed posts |
 
 # Ethics Video
 It's uploaded in [Onedrive](https://uniandes-my.sharepoint.com/:v:/g/personal/js_sanchezs12_uniandes_edu_co/EV0x8mjy7ZxAkHwkwRwWsGcBbjfse1jUmezYMZc5XNBR-A?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=gF6gaB), due its size it can't be uploaded to github.
