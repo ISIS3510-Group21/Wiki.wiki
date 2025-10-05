@@ -13,6 +13,15 @@
 
 **Rationale**: Students differ widely in their needs: some care most about budget, others about proximity to universities, and international students often prioritize roommate lifestyle compatibility or neighborhood safety. Knowing which filters are used most helps align the app’s design with real decision-making criteria. This ensures that the search process feels personalized and relevant, reducing time wasted scrolling and minimizing the risk of poor housing matches. This personalization can be shown to users in the form of notifications or content suggestions. 
 
+**Implemented by Eric Alarcon Dolynko**
+
+As we answer Type 2 BQs with notifications or recommendations, here is a mock of the notification made for filters.
+
+**Notification**
+
+![Notification-BQ2](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%202/DashBoardAnalytics/BQ2%20-%20EricAlarconDolynko.jpeg)
+
+
 ### BQ3: Which feature do users interact with the least?
 
 **Type 3 question**
