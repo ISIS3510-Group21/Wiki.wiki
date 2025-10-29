@@ -42,6 +42,64 @@ Recently visited posts metadata.
 
 Image URLs (with local caching handled by Coil).
 
+<hr/>
+
+Scenario ID: EV-MAP-002
+Title: Eventual Connectivity in MapSearch View
+
+Event Description:
+When the user opens the MapSearch view, the system displays a Google Maps interface showing nearby housing options as location markers. Each marker represents a housing listing retrieved from Firebase. Upon accessing this view, the app checks for connectivity. If an Internet connection is available, the system fetches the user’s location, requests housing data from Firebase, and renders the corresponding markers on the map. Simultaneously, the app stores in the local Room database the 10 nearest housing options, so that this minimal dataset is always available for offline usage.
+
+If no Internet connection is detected, the app loads the previously stored housing locations from the local Room database. Instead of the interactive Google Map, a cached static image snapshot (previously saved when online) may be displayed as a visual reference. The app also shows an offline indicator, informing the user that map interactivity and real-time data are temporarily unavailable.
+
+System Response:
+
+With connectivity:
+
+Retrieve the current location and fetch nearby housing data from Firebase.
+
+Store the 10 nearest results in Room.
+
+Optionally generate a local snapshot of the visible map section for offline reference.
+
+Display interactive Google Maps view with updated markers.
+
+Without connectivity:
+
+Load last known housing locations from Room.
+
+Display a static cached image of the map if available (e.g., a snapshot of the previous session).
+
+Show an offline notification banner to inform the user of limited functionality.
+
+Possible Connectivity Antipatterns:
+
+Lost Content – Blank Map (BM): If no fallback image or cached map is available, the map area may appear blank, leaving the user unaware of whether the app is malfunctioning or simply offline.
+
+Lost Content – Lost Functionality (LF): If the user attempts to interact (e.g., zoom, pan, or tap markers) while offline and the app silently ignores input without feedback, the user may believe the app is broken.
+
+Non-informative Message – Generic Message (GM): Displaying a vague “Error loading map” message instead of an explicit “Offline mode: showing last known data” reduces clarity.
+
+Caching and Retrieving Strategy:
+The app implements a hybrid caching strategy:
+
+Structured Data Cache: The 10 nearest housing results are stored locally using Room, including coordinates, titles, and prices.
+
+Visual Cache (optional): When the user exits the MapSearch view, a snapshot of the visible Google Map can be saved locally (e.g., in app storage as a PNG). This snapshot is not interactive but can be displayed when offline to prevent blank areas.
+
+Synchronization: Upon reconnecting, the system refreshes the local dataset with updated housing data and, optionally, regenerates the map snapshot.
+
+Storage Type:
+
+Local: Room Database (for housing metadata) and local file storage (for optional map snapshot).
+
+Remote: Firebase Firestore (for housing data and geolocation metadata).
+
+Stored Data Type:
+
+Housing information (ID, title, price, latitude, longitude, thumbnail URL).
+
+Cached map snapshot image (optional, static view of the last map section).
 Description
 App Behaviour
 Strategy implementation
