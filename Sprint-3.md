@@ -36,7 +36,7 @@ Remote: Firebase Firestore for dynamic content retrieval and updates.
 
 * Stored Data Type:
 
-Recommended posts metadata (title, description, timestamp, author, post ID).
+Recommended posts metadata (title, rating, , price, post ID).
 
 Recently visited posts metadata.
 
