@@ -157,7 +157,6 @@ When the owner opens the My posts tab, the app resolves the current owner id fro
 - **Offline-first rendering**: observe the owner’s posts from Room and draw immediately, while remote refresh happens opportunistically when online.
 - **Structured local cache**: persist each post in the my_posts table with owner id, title, thumbnail url, price, and updatedAt to support last-write-wins.
 - **Images are loaded with Coil** (Compose `AsyncImage`), which provides memory and disk caching, placeholders and error fallbacks, offline reuse of cached thumbnails, optional prefetching, and transformations; this prevents blank image states and reduces network usage while keeping the UI responsive even without connectivity.
-- **Safe refresh pipeline:** on connectivity, fetch remote list in IO, map to entities, upsert with REPLACE, and let the Flow emission update the UI.
 - **Storage layout:** Room database for posts and metadata, with a DAO that streams by owner and supports batch upsert
 
 
