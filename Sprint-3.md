@@ -17,7 +17,7 @@ When the user accesses the HomeView, the system retrieves and displays a list of
 
 * If offline: The app loads the locally stored posts, maintains usability, and notifies the user of limited connectivity through a visual indicator (e.g., a snackbar or banner message).
 
-### Possible Antipatterns:
+#### Possible Antipatterns:
 
 * Lost Content (LC) – Blank Image (BI): If Coil fails to retrieve images from Firebase and no placeholder or cached image is provided, blank areas could appear where post images should be, misleading the user.
 
