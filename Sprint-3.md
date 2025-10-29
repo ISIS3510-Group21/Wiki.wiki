@@ -19,11 +19,11 @@ When the user accesses the HomeView, the system retrieves and displays a list of
 
 ### Possible Antipatterns:
 
-* Stale Cache: Displaying outdated information if synchronization fails repeatedly and the user is not informed.
+* Lost Content (LC) – Blank Image (BI): If Coil fails to retrieve images from Firebase and no placeholder or cached image is provided, blank areas could appear where post images should be, misleading the user.
 
-* Excessive Remote Fetching: Querying Firebase on every small interaction instead of optimizing with a proper caching policy.
+* Non-informative Message (NIM – Generic Message): If a generic “Error loading data” message is shown instead of a clear offline indicator, users may not understand that the issue is related to connectivity.
 
-* UI Freeze: Fetching from the network or Room on the main thread, causing slow UI rendering.
+* Stuck Progress Notification (SPN): If the app attempts to synchronize data when offline and the loading spinner is not dismissed, users may think the app is frozen or still loading indefinitely.
 
 #### Caching and Retrieving Strategy:
 The caching strategy relies on the Room database as the persistent local cache. Data is always retrieved from Room first, ensuring low-latency display. When connectivity is available, a synchronization process is triggered to fetch new or modified posts from Firebase. Updated records are then stored back in Room for future offline use. Images associated with posts are managed using Coil, which provides automatic caching at the image layer, independent from Room.
