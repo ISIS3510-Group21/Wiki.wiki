@@ -92,6 +92,75 @@ Description
 App Behaviour
 Strategy implementation
 
+<hr/>
+
+### Scenario: EV-Login-003
+
+#### Title: Eventual Connectivity when logging in
+
+#### Event Description
+When the user opens the Welcome/Login flow, the app checks connectivity and session state. If online, it authenticates with the backend, establishes a role, and warms the offline local storage (identity verifier and session metadata). If offline, it attempts an offline-first login by verifying the provided credentials against a locally stored verifier; on success, it rebuilds a minimal session (userId/email/role) and continues. On cold app start, if a valid (non-expired) session exists and the device is offline, the app auto-restores the session directly to the main flow.
+
+#### System Response
+**With connectivity**
+
+- Authenticate against backend, fetch profile/claims/role.
+- Persist secure session locally (ID/role/expiry) and refresh local identity verifier for future offline use.
+- Navigate to the appropriate home (owner/user) and show online-only actions (e.g., password reset, signup).
+
+**Without connectivity**
+
+- Attempt offline credential check against the local verifier (hash/token) with throttling.
+- If the session is valid and the session window is open, reconstruct the session and proceed to the home page. Otherwise, display an explicit offline message and keep the user on the login page.
+- Disable or gray out actions that require a network (reset password, sign up).
+
+
+#### Possible Connectivity Antipatterns
+
+- **Partially blocked application**: Long Firestore requests or map loads could briefly stall UI if not fully wrapped in coroutines, timeouts, and cancellable progress. We should ensure every async call is cancellable and the  UI always stays responsive
+
+- **Generic Message**: We need to handle adequately the messages we are going to say to the user in all possible cases, so they understand what is happening and what actions they can take.
+
+#### Caching and Retrieving Strategy
+- **Offline-first authentication:** there's the use of a locally stored **verifier** (hashed password or short-lived offline token) to validate credentials when offline.
+- **UI safeguards:** we show an offline banner; disable network-only flows; provide clear guidance (“Offline mode: sign-in requires a prior online login”).
+- **Resync on reconnect:** When connectivity returns, we revalidate the session with the backend and rotate the local verifier
+
+#### Storage Type
+- **Local:** Encrypted Shared Preferences / Keystore (session metadata, offline verifier, last-validated timestamp).
+- **Remote:** Firebase Auth / Firestore (authoritative identity, claims, password changes, token rotation).
+
+<hr/>
+
+### Scenario: EV-MyPosts-004
+
+#### Title: Eventual Connectivity in the owner’s posts
+When the owner opens the My posts tab, the app resolves the current owner id from the online auth session or, if offline, from the locally persisted session. It immediately subscribes to the Room stream of the owner’s posts to render cached content first; if connectivity is available, it refreshes from Firebase and updates Room so the UI stays in sync with the latest data. The tab also reloads on resume to keep the list current.
+
+#### System response
+**With connectivity** 
+- The ViewModel fetches the owner’s posts from the remote repository on a background dispatcher
+- upserts the mapped entities into Room
+- stops the loading indicator when the refresh completes
+
+**Without connectivity** 
+
+- The UI renders whatever is in Room for that owner and keeps network-only actions disabled
+- The connectivity banner informs the user of limited functionality
+
+#### Possible antipatterns
+- **Lost content**: risk is low for text but medium for thumbnails if images are not cached. We should try to keep placeholders for images and maintain local metadata to avoid empty lists.
+- **Blocked application:** risk is medium if the remote refresh is not cancellable or lacks timeouts, causing brief UI stalls during long requests.
+- **Non-existent result notification:** risk is medium if a remote refresh fails and no message or retry appears
+
+#### Caching and retrieving strategy
+- **Offline-first rendering**: observe the owner’s posts from Room and draw immediately, while remote refresh happens opportunistically when online.
+- **Structured local cache**: persist each post in the my_posts table with owner id, title, thumbnail url, price, and updatedAt to support last-write-wins.
+- **Images are loaded with Coil** (Compose `AsyncImage`), which provides memory and disk caching, placeholders and error fallbacks, offline reuse of cached thumbnails, optional prefetching, and transformations; this prevents blank image states and reduces network usage while keeping the UI responsive even without connectivity.
+- **Safe refresh pipeline:** on connectivity, fetch remote list in IO, map to entities, upsert with REPLACE, and let the Flow emission update the UI.
+- **Storage layout:** Room database for posts and metadata, with a DAO that streams by owner and supports batch upsert
+
+
 # Business Questions
 
 # Multithreading/Concurrency 
