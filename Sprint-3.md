@@ -159,8 +159,80 @@ When the owner opens the My posts tab, the app resolves the current owner id fro
 - **Images are loaded with Coil** (Compose `AsyncImage`), which provides memory and disk caching, placeholders and error fallbacks, offline reuse of cached thumbnails, optional prefetching, and transformations; this prevents blank image states and reduces network usage while keeping the UI responsive even without connectivity.
 - **Storage layout:** Room database for posts and metadata, with a DAO that streams by owner and supports batch upsert
 
+#### Storage type
+
+- **Local:** Room database for posts and metadata ( id, title, thumbnail url, price, and updatedAt)
+- **Remote:** Firestore (subcollection of owner’s posts)
+
+<hr/>
+
+### Scenario: EV-BookVisit-005
+
+#### Title: Eventual Connectivity in Book a Visit Feature
+
+#### Event Description
+When the user opens the Book Visit screen from a property, the app resolves the housing identifier, displays the date picker, and immediately shows any last-known availability for today. If the device is online, the app refreshes availability from Firebase and updates local cache; if offline, it renders the cached schedule and shows an offline banner clarifying that bookings cannot be confirmed without a connection, while the user can still browse the latest stored dates and time slots.
+
+#### System response
+**With connectivity**
+
+- ViewModel queries Firebase for the property’s schedule
+- ViewModel filters out fully booked slots and groups by day using UTC for date keys and the device time zone for display
+- ViewModel refreshes both the in-memory cache and the local persistence layer
+- The time-slot grid updates, and the confirm button becomes enabled once a date and slot are selected
+
+**Without connectivity**
+
+- The app loads the last cached schedule
+- The app keeps the confirm button disabled
+- The screen displays a clear offline notice
+- The app still allows the user to navigate days and inspect previously stored time slots
+
+#### Possible antipatterns
+- **Non-existent result notification:** if a confirm action is allowed offline and silently fails. We should keep confirming disabled offline and surface a retry path when connectivity returns.
+- **Unexpected result from background process**: if multiple confirm taps are queued during intermittent connectivity. We should debounce confirm, enforce idempotency on the backend, and display queued state.
+- **Unclear behavior**: risk is medium if background refresh races with user data changes, causing flicker. We should serialize updates and derive the visible slot list from a single source of truth.
+
+#### Caching and retrieving strategy
+- **Offline-first read, online-refresh**: render immediately from local cache, then refresh from Firebase when online
+- **Storage choice:** Availability per property is tiny (a few dates with a few slots).. Small, read-heavy availability sets benefit from ArrayMap’s low-overhead, array-backed storage, which uses less memory and fewer allocations than HashMap, supports object keys like LocalDate or strings without extra mapping, and provides cache-friendly iteration at a tiny scale
+- **Refresh policy**: on screen start and on connectivity regain, we fetch availability, reconcile with cache, and emit a single, ordered map per day. If no data exists locally, we show placeholders and the offline banner.
+- **Write policy:** We disallow booking confirmation offline. When the user returns online, we re-validate slot capacity server-side before creating the booking to avoid stale selections, then update the cache and UI
+
+#### Storage type
+- **Local:**  ArrayMap memory cache for property’s availability, keyed by houseId for fast UI reads.
+- **Remote:** Firestore (collection of BookingSchedule)
+
+<hr/>
+
+### Scenario: EV-CreatePost-006
+
+#### Event Description
+The Book Visit feature allows users to schedule property visits by selecting available dates and time slots. This feature provides a seamless experience for students to arrange viewing appointments for housing properties.
+
+#### System response
+
+**With connectivity**
+
+**Without connectivity**
+
+#### Possible antipatterns
+
+#### Caching and retrieving strategy
+
+#### Storage type
+
 
 # Business Questions
+
+## BQ type 1
+### Is the average loading time of the map section less than 5 seconds for 80% of the devices?
+- **Source Layer:**  User opens MapSearch, and the app records a GA4 event `map_search_loading_time` with parameters such as `time_ms` (map load duration in milliseconds), `device_model` (or GA4 device fields as fallback), and optional context like `network_type` and `app_version`.
+- **Ingestion and Integration Layer**: The Android app emits the event through the Firebase/GA4 SDK at “map ready” and includes the parameters described above.  Integration is near real-time; the export to BigQuery uses the GA4 daily sharded tables (`events_YYYYMMDD`).
+- **Storage Layer:**  GA4 stores events and auto-exports to BigQuery
+- **Processing Layer**:  Transform events in BigQuery: extract `time_ms` and `device_model` from `event_params`, coalesce with GA4 device fields, filter to the last 30 days, and group by device model.  Compute per-device averages of `time_ms`, then compute the share of device models with `avg_time_ms < 5000`
+- **Presentation Layer:** Connect Looker Studio to the BigQuery table. In Looker Studio there is a personalized dashboard.
+
 
 # Multithreading/Concurrency 
 
