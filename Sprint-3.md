@@ -268,6 +268,125 @@ User creates a housing post from the “Create Post” screen. If the device is 
     - **Firestore**: HousingPost document, subcollections (amenities, pictures, tag), and HousingPost preview.
     - **Cloud Storage (Cloudinary)**: images uploaded from local file URIs.
 
+### Scenario: EV-FilterView-007
+
+#### Title: Eventual Connectivity when opening the Filter view
+
+#### System Response 
+
+**With Connectivity**
+
+* Load tags from the remote repository on a background dispatcher, map to UI chips, and render.
+* Persist a fresh snapshot of tags and the current selection to SharedPreferences asynchronously.
+* Hide the connectivity banner.
+
+**Without Connectivity**
+
+* Hydrate immediately from SharedPreferences: render cached tag chips and restore the last selection.
+* Search UI stays enabled only if the restored selection is non-empty.
+* Show the connectivity banner.
+
+#### Possible Antipatterns
+
+* Stale filters if cache isn’t refreshed for long periods.
+* Main-thread I/O causing jank when reading/writing preferences.
+* Double fetching after configuration changes if load isn’t idempotent.
+
+#### Caching and Retreiving Strategy
+
+* Cache-first: render from SharedPreferences (cached chips + last selection), then opportunistically refresh from network when online.
+* Write-behind: after a successful remote refresh, snapshot tags and selection back to preferences.
+* Connectivity-aware UI: banner reflects online/offline; cached UI renders regardless.
+
+#### Storage Type
+
+* Local: SharedPreferences (FilterPrefs) for tag snapshots (minimal fields) and last selection (ordered ids).
+* Remote: Firestore/REST via HousingTagRepository (read-only for this screen).
+
+### Scenario: EV-Filter Search Results-008
+
+#### Eventual Connectivity when showing Filter search results
+
+#### Title: Eventual Connectivity when showing Filter search results
+
+#### System Response 
+
+**With Connectivity**
+* On Search tap, disable the Search button and show a spinner (`isSearching = true`).
+* Fetch previews on a background dispatcher; render results on success.
+* In parallel, compute a combination token (ordered tag ids + mode), store it in ResultsPrefs, persist the combination → previews in a Hive JSON file (MRU up to 10), and cache it in an in-memory LRU.
+* Re-enable the Search button (spinner off).
+
+**Without Connectivity**
+
+* Attempt rehydration via the last results token from ResultsPrefs.
+* If the combination exists in Hive/LRU, render those previews.
+* If it does not exist and still offline, render a fallback of 5 previews from Hive (using a default drawable image when `photoUrl` is missing).
+* Show the connectivity banner.
+
+#### Possible Antipatterns
+
+* Repeated requests due to multiple taps while loading (mitigated by disabling the button).
+* Disk I/O on the main thread when saving to Hive (mitigated with Dispatchers.IO).
+* Unbounded RAM if combinations accumulate (mitigated with LRU + Hive cap of 10 combinations).
+
+#### Caching and Retreiving Strategy
+
+* In-memory LRU (1/8 process memory): key = token, value = list of previews; fastest when the process is alive.
+* Hive (file-backed MRU capped to 10 combos): durable across app restarts for cold-start offline.
+* Token pointer: ResultsPrefs stores the last used token for quick rehydration.
+* Fallback: if offline and the requested combo is absent, show 5 previews from persisted Hive; use `android.resource://<pkg>/drawable/sample_house` when `photoUrl` is null.
+
+#### Storage Type
+
+**Local**:
+
+  * ResultsPrefs (SharedPreferences) → last results token.
+  * Hive JSON file (`results_hive.json`) → { token → [PreviewDto] } MRU-capped to 10.
+  * In-memory LRU (`LruCacheProvider<String, List<PreviewCardUi>>`).
+* Remote: Firestore/REST search endpoints via repositories.
+
+
+### Scenario: EV-Housing Detail-009
+
+#### Title: Eventual Connectivity when loading a Housing Post Detail
+
+#### System Response 
+
+**With Connectivity**
+
+* Show/hide the connectivity banner accordingly.
+* Resolve detail via: (1) MRU memory (last 20 visited), (2) Room snapshot, then (3) network fetch on `Dispatchers.IO`.
+* On success, update UI, refresh MRU + LRU caches, and upsert a compact snapshot into Room for offline reuse.
+
+**Without Connectivity**
+
+* Render immediately from MRU; if missing, fall back to the Room snapshot.
+* If neither is available, render a generic placeholder state (no crashes or blank screens).
+* Keep the connectivity banner visible.
+
+#### Possible Antipatterns
+
+* Blank screens offline without cache (mitigated with a generic placeholder).
+* Excessive memory usage (mitigated with MRU cap = 20 and LRU sized to 1/8 of memory).
+* Stale details shown too long (mitigated by opportunistic refresh and optional `updatedAtMs` staleness checks).
+
+#### Caching and Retreiving Strategy
+
+* Cache-first chain: MRU (screen-scoped) → LRU (VM-scoped) → Room → Network.
+* Write-through: after a network hit, refresh MRU + LRU and upsert a minimal UI snapshot to Room (lists serialized to JSON).
+* Images rely on the image loader’s memory/disk cache; when absent offline, keep UI placeholders.
+
+#### Storage Type
+
+*Local*:
+
+  * Room (`DetailSnapshotEntity` + DAO + AppDatabase) for the minimal detail snapshot (title, rating, price label, address, owner, lists as JSON, coords, status, `updatedAtMs`).
+  * MRU cache (`RecentDetailCache`, non-singleton, max 20 entries).
+  * LRU cache (`LruCacheProvider<String, DetailHousingUiState>`, default 1/8 memory).
+* Remote: Firestore/REST via HousingPostRepository and related use cases.
+
+
 # Business Questions
 
 ## BQ type 1
