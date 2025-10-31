@@ -461,4 +461,4 @@ Consider the following functionalities that were implemented in Sprint 2 and Spr
 3. Hive MRU (cap 10): persisted combos for cold-start offline.  
 4. Image loader cache (Coil/Glide): memory+disk; offline fallback `android.resource://.../sample_house`.
 
-
+# Ethics Video
