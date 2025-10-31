@@ -400,6 +400,25 @@ When the user opens a listing’s Detail, the app resolves content using a cache
 
 # Functionalities
 
+Consider the following functionalities that were implemented in Sprint 2 and Sprint 3
+
+1. Recommended For You (In the Home View, Students can see posts that the app recommends according to their history)
+2. Recently Seen (In the Home View, Students can see their recently seen housing posts)
+3. Filter By Tags (Students can filter Housing Posts according to customized tags)
+4. Detial of Housing Posts (Students can see the Detail of Housing Posts)
+5. Map Search (Students can search for Housings that are near their location, or a custom location they decide)
+6. Book Visits (Students may book visits for a certain Housing Post)
+7. Filter Recommendation Notification (Students can receive notifications of top trending filters)
+8. Forum (Students can access to a forum of common topics regarding their situation)
+9. Profile (Students and Owners can see their profile)
+10. Saved Posts (Students can see their saved Housing Posts)
+11. Authentication (Students and Owners need to login with user and password, and create a new account)
+12. Biometric Login (Students and Owners can associate their accounts with their fingerprint so they can access through biometrics)
+13. Forget Password (Students and Owners can change their password if they forget)
+14. Owners Main Feed (Owners can see their post they have created)
+15. Create Post (Owners can create a new Post)
+16. Recommendation of Price and Description (Owners can get automatic recommendation of what price and description set for their Housing Post)
+17. Recommend Housing Post for Nationality (Students can get Notifications with recommendations of Housing Post depending on their nationality)
 
 # Business Questions
 
