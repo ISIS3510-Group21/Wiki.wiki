@@ -430,6 +430,15 @@ Consider the following functionalities that were implemented in Sprint 2 and Spr
 - **Processing Layer**:  Transform events in BigQuery: extract `time_ms` and `device_model` from `event_params`, coalesce with GA4 device fields, filter to the last 30 days, and group by device model.  Compute per-device averages of `time_ms`, then compute the share of device models with `avg_time_ms < 5000`
 - **Presentation Layer:** Connect Looker Studio to the BigQuery table. In Looker Studio there is a personalized dashboard.
 
+## BQ type 2  
+### Which are the most common housing tags of a Housing Posts that users of a given nationality save?
+
+**Source Layer:** App fires GA4 event `post_saved` when a user saves a listing with params: `post_id`, `post_type` (house|room|apartment|cabin), optional `price_tier`, and context (`network_type`, `app_version`). Nationality from GA4 user property `user_nationality`; if missing, joinable user key for later enrichment.
+**Ingestion & Integration Layer:** Android emits `post_saved` via GA4 SDK on state change to “saved.” Events land near-real time in GA4 and auto-export daily to BigQuery `events_YYYYMMDD`. (Optional) nightly export of `profiles.users(user_key, nationality)`.
+**Storage Layer:** GA4 standard export tables in BigQuery; optional `profiles.users` table for nationality backfill; optional `dim.post_types` for taxonomy.
+**Processing Layer:** In BigQuery (last 30 days): extract `post_type` from `event_params`; derive `nationality = COALESCE(user_properties.user_nationality, profiles.users.nationality)` via left join on user key; aggregate `COUNT(*) AS saved_count` by `nationality, post_type`; compute `saved_share = saved_count / SUM(saved_count) OVER (PARTITION BY nationality)`.
+**Presentation Layer:** Looker Studio dashboard over the BQ view/table with filters (date range, nationality, post type) and visuals (stacked bar of shares by nationality, table `nationality | post_type | saved_count | saved_share`, optional trend).
+
 # Eventual Connectiviy 
 
 # Local Storage
