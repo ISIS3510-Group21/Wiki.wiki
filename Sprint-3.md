@@ -439,12 +439,26 @@ Consider the following functionalities that were implemented in Sprint 2 and Spr
 **Processing Layer:** In BigQuery (last 30 days): extract `post_type` from `event_params`; derive `nationality = COALESCE(user_properties.user_nationality, profiles.users.nationality)` via left join on user key; aggregate `COUNT(*) AS saved_count` by `nationality, post_type`; compute `saved_share = saved_count / SUM(saved_count) OVER (PARTITION BY nationality)`.
 **Presentation Layer:** Looker Studio dashboard over the BQ view/table with filters (date range, nationality, post type) and visuals (stacked bar of shares by nationality, table `nationality | post_type | saved_count | saved_share`, optional trend).
 
-# Eventual Connectiviy 
+# Eventual Connectivity
+1) Filter: Cache-first from SharedPreferences; NetworkMonitor banner; opportunistic online refresh.  
+2) Results: Rehydrate via token (ResultsPrefs → Hive/LRU); if offline and combo missing, fallback to 5 previews.  
+3) Detail: Chain MRU → LRU → Room → Network; if offline without cache, show generic placeholder.
 
 # Local Storage
+1) SharedPreferences (FilterPrefs): tag snapshot + last selection.  
+2) SharedPreferences (ResultsPrefs): last combo token.  
+3) Hive (JSON file): up to 10 combos → list of previews.  
+4) Room (DetailSnapshotEntity): minimal Detail snapshot for offline.
 
-# Multithreading/Concurrency 
+# Multithreading / Concurrency
+1) Coroutines with `Dispatchers.IO` for I/O (prefs, Hive, Room, network) and Main for UI.  
+2) Async write-behind after successful network (save selection, combos, snapshots).  
+3) Nested coroutines IO↔Main in ResultsFromTagNames (map tags → fetch → persist).
 
 # Caching Strategy
+1) LRU (1/8 memory): Results combos and Detail states in VM.  
+2) MRU (last 20): recently viewed Detail screens (screen scope).  
+3) Hive MRU (cap 10): persisted combos for cold-start offline.  
+4) Image loader cache (Coil/Glide): memory+disk; offline fallback `android.resource://.../sample_house`.
 
 
