@@ -207,21 +207,66 @@ When the user opens the Book Visit screen from a property, the app resolves the 
 
 ### Scenario: EV-CreatePost-006
 
+#### Title: Eventual Connectivity when creating posts
+
 #### Event Description
-The Book Visit feature allows users to schedule property visits by selecting available dates and time slots. This feature provides a seamless experience for students to arrange viewing appointments for housing properties.
+User creates a housing post from the “Create Post” screen. If the device is offline at submit time, the app saves a draft locally (form and images) and schedules a background upload. While offline, the draft appears in “My Posts” as a non-clickable card with a “Pending upload” badge. When connectivity returns, the upload runs automatically, creates the cloud post and owner preview, updates local caches, removes the draft, and notifies the user.
 
 #### System response
 
 **With connectivity**
+- Create flow runs synchronously via repository: Post document, images, amenities, tag, and post preview associated with the owner is created
+- UI gets a success snackbar and finishes the screen.
+- “My Posts” loads server-backed previews (and still shows any local drafts if they exist).
+- Flow is: validate → upload to Firebase → create OwnerUser preview → success snackbar → clear form.
 
 **Without connectivity**
+- **Draft flow**:
+    - Persist to Room: `draft_posts` + `draft_images`.
+    - Copy images to app-internal storage: `/files/drafts/<draftId>/img_*.jpg`.
+    - Enqueue unique background job per draftId with `NetworkType.CONNECTED`.
+    - Show offline banner + “saved as draft” snackbar.
+    - “My Posts” shows a non-clickable card with overlay + “Pending upload”, loading the thumbnail from `file://…`.
+- **On connectivity restoration**: The Worker creates the cloud post, then:
+    - Writes OwnerUser/<uid>/HousingPost preview.
+    - Upserts local cache (`my_posts`) so the preview appears immediately.
+    - Deletes `draft_*` rows and draft image files.
+    - Fires a system notification “Post uploaded”.
 
 #### Possible antipatterns
+- **Blocked Application (CB/PB):** The Create flow could freeze (spinner never ends) when connectivity drops mid-submit; in worst cases, the screen becomes unresponsive and requires an app restart.
+- **Stuck Progress Notification:** A foreground “uploading…” notification could remain visible indefinitely if the background job is started offline or crashes and no timeout/cleanup path exists.
+- **Lost Content:** Empty amenity lists, blank thumbnails, or hidden “My Posts” entries when offline could make it look like content disappeared, especially if drafts aren’t rendered with a clear state.
+- **Non-existent Result Notification:** Users might never learn that their draft was queued (offline) or later uploaded (online). Similarly, failed retries could remain silent, prompting repeated submissions.
 
 #### Caching and retrieving strategy
 
-#### Storage type
+- **Drafts (form and images):**
+    - **Write**: Room tables `draft_posts`, `draft_images`; images copied to `/files/drafts/<draftId>/…`.
+    - **Read**: “My Posts” ViewModel combines Room streams of published posts (`my_posts`) and drafts (`draft_posts`), rendering draft cards with `file://` thumbnails.
+    - **Eviction**: Worker deletes Room rows and local files after successful upload.
+- **Amenities (reference data):**
+    - **Online**: fetch from Firestore, then `REPLACE` into Room (`amenities`).
+    - **Offline**: read from Room; if cache empty, show a clear offline message.
+    - **Refresh**: `LaunchedEffect(isOnline)` in the amenities screen re-fetches and caches when network returns.
+- **My Posts (previews):**
+    - **Online path**: repository creates OwnerUser preview; UI refresh will pick it up.
+    - **Offline path**: Worker, after upload, adds ****OwnerUser preview and `upsert`s local `my_posts` so the item appears instantly without waiting for a pull.
+- **Jobs**:
+    - Enqueued with `enqueueUniqueWork("uploadDraft:<id>", KEEP, …)` to guarantee idempotency across app restarts and repeated enqueues.
 
+#### Storage type
+- **Local**
+    - **Local persistent DB (Room)**
+        - Tables:
+            - `draft_posts`, `draft_images` → drafts & image paths.
+            - `amenities` → offline amenity catalog.
+            - `my_posts` → cached previews for **My Posts**.
+    - **Local files (internal app storage)**
+        - `/files/drafts/<draftId>/img_*.jpg` (no external permission needed; removed after upload).
+- **Remote**
+    - **Firestore**: HousingPost document, subcollections (amenities, pictures, tag), and HousingPost preview.
+    - **Cloud Storage (Cloudinary)**: images uploaded from local file URIs.
 
 # Business Questions
 
