@@ -1,6 +1,4 @@
-# Improvements From Sprint 2
-
-# Eventual Connectivity
+# Eventual Connectivity Strategies
 
 ## Managed Scenarios
 
@@ -274,6 +272,10 @@ User creates a housing post from the “Create Post” screen. If the device is 
 
 #### Title: Eventual Connectivity when opening the Filter view
 
+#### Scenario Description
+
+When the user opens the Filter view, the app needs to immediately display available tags and their current selection state. If connectivity is present, it refreshes tags in the background, if not, it restores the last known tag snapshot and selection from local storage. The connectivity banner reflects the current network status.
+
 #### System Response 
 
 **With Connectivity**
@@ -309,9 +311,9 @@ User creates a housing post from the “Create Post” screen. If the device is 
 
 ### Scenario: EV-Filter Search Results-008
 
-#### Eventual Connectivity when showing Filter search results
-
 #### Title: Eventual Connectivity when showing Filter search results
+
+#### Scenario Description: When the user taps Search, the app disables the button, shows a spinner, and queries previews that match the selected tags. After rendering results, it computes a token for the combination, persists the token and preview list for offline reuse, and re-enables the button. If the user later returns offline, the screen can rehydrate the last results instantly from local cache.
 
 #### System Response 
 
@@ -356,6 +358,10 @@ User creates a housing post from the “Create Post” screen. If the device is 
 
 #### Title: Eventual Connectivity when loading a Housing Post Detail
 
+#### Scenario Description:
+
+When the user opens a listing’s Detail, the app resolves content using a cache-first chain: it first tries recent in-memory entries, then a Room snapshot, and finally the network if available. The view updates as soon as any source returns data, persists a fresh snapshot on success, and shows a generic placeholder if offline with no cached data, while the connectivity banner communicates network status.
+
 #### System Response 
 
 **With Connectivity**
@@ -392,6 +398,9 @@ User creates a housing post from the “Create Post” screen. If the device is 
 * Remote: Firestore/REST via HousingPostRepository and related use cases.
 
 
+# Functionalities
+
+
 # Business Questions
 
 ## BQ type 1
@@ -402,11 +411,12 @@ User creates a housing post from the “Create Post” screen. If the device is 
 - **Processing Layer**:  Transform events in BigQuery: extract `time_ms` and `device_model` from `event_params`, coalesce with GA4 device fields, filter to the last 30 days, and group by device model.  Compute per-device averages of `time_ms`, then compute the share of device models with `avg_time_ms < 5000`
 - **Presentation Layer:** Connect Looker Studio to the BigQuery table. In Looker Studio there is a personalized dashboard.
 
-
-# Multithreading/Concurrency 
+# Eventual Connectiviy 
 
 # Local Storage
 
+# Multithreading/Concurrency 
+
 # Caching Strategy
 
-# Functionalities
+
