@@ -268,6 +268,8 @@ User creates a housing post from the “Create Post” screen. If the device is 
     - **Firestore**: HousingPost document, subcollections (amenities, pictures, tag), and HousingPost preview.
     - **Cloud Storage (Cloudinary)**: images uploaded from local file URIs.
 
+<hr/>
+
 ### Scenario: EV-FilterView-007
 
 #### Title: Eventual Connectivity when opening the Filter view
@@ -302,6 +304,8 @@ User creates a housing post from the “Create Post” screen. If the device is 
 
 * Local: SharedPreferences (FilterPrefs) for tag snapshots (minimal fields) and last selection (ordered ids).
 * Remote: Firestore/REST via HousingTagRepository (read-only for this screen).
+
+<hr/>
 
 ### Scenario: EV-Filter Search Results-008
 
@@ -346,6 +350,7 @@ User creates a housing post from the “Create Post” screen. If the device is 
   * In-memory LRU (`LruCacheProvider<String, List<PreviewCardUi>>`).
 * Remote: Firestore/REST search endpoints via repositories.
 
+<hr/>
 
 ### Scenario: EV-Housing Detail-009
 
