@@ -44,7 +44,7 @@ Image URLs (with local caching handled by Coil).
 
 <hr/>
 
-#### Scenario: EV-MAP-002
+### Scenario: EV-MAP-002
 #### Title: Eventual Connectivity in MapSearch View
 
 #### Event Description:
