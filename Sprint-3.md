@@ -586,7 +586,7 @@ Consider the following functionalities that were implemented in Sprint 2 and Spr
   * A table or bar chart showing clicks per `thread_title`, highlighting the most popular threads.
     Filters allow selection by date range and thread title for performance evaluation of the forum feature.
 
-## BQ *
+## BQ type *
 ### Which neighborhood is the best rated?
 
 - **Source Layer:**  
@@ -640,9 +640,7 @@ Consider the following functionalities that were implemented in Sprint 2 and Spr
 ## Kotlin
 
 1. Coroutines with `Dispatchers.IO` for I/O (prefs, Hive, Room, network) and Main for UI.
-
 2. Async write-behind after successful network (save selection, combos, snapshots).
-
 3. Nested coroutines IO↔Main in ResultsFromTagNames (map tags → fetch → persist).
 
 ## Flutter
