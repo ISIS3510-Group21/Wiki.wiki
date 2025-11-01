@@ -639,8 +639,10 @@ Consider the following functionalities that were implemented in Sprint 2 and Spr
 # Multithreading / Concurrency
 ## Kotlin
 
-1. Coroutines with `Dispatchers.IO` for I/O (prefs, Hive, Room, network) and Main for UI.  
-2. Async write-behind after successful network (save selection, combos, snapshots).  
+1. Coroutines with `Dispatchers.IO` for I/O (prefs, Hive, Room, network) and Main for UI.
+
+2. Async write-behind after successful network (save selection, combos, snapshots).
+
 3. Nested coroutines IO↔Main in ResultsFromTagNames (map tags → fetch → persist).
 
 ## Flutter
