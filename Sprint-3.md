@@ -598,5 +598,7 @@ Consider the following functionalities that were implemented in Sprint 2 and Spr
 
 # Ethics Video
 Due its size it was uploaded outside github:
+
 [Youtube](https://youtu.be/PWzytFnqVgQ)
+
 [Onedrive](https://uniandes-my.sharepoint.com/:v:/g/personal/js_sanchezs12_uniandes_edu_co/ETIF5miBELtEidH16YiDEKgBHuZIggn4_TKbmTjtaZECxg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=QL35KG)
