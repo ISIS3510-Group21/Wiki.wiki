@@ -586,6 +586,29 @@ Consider the following functionalities that were implemented in Sprint 2 and Spr
   * A table or bar chart showing clicks per `thread_title`, highlighting the most popular threads.
     Filters allow selection by date range and thread title for performance evaluation of the forum feature.
 
+## BQ *
+### Which neighborhood is the best rated?
+
+- **Source Layer:**  
+  Each Housing Post in the app has a `rating` field (numeric user rating) and an `address` field that includes the neighborhood name.
+
+- **Ingestion & Integration Layer:**  
+  When posts are created or updated, they are stored in Firestore.  
+  Firestore is continuously synced into BigQuery using the Firebase → BigQuery automatic export connector (no manual ETL).
+
+- **Storage Layer:**  
+  The raw housing posts are stored in a BigQuery table (e.g., `firestore.HousingPost`) with fields such as `rating` and `address`.
+
+- **Processing Layer:**  
+  In BigQuery, a simple aggregation groups housing posts by neighborhood and calculates the **average rating** per neighborhood.  
+  Records with missing rating or neighborhood values are excluded automatically in the transformation.
+
+- **Presentation Layer:**  
+  Looker Studio connects directly to the aggregated BigQuery view.  
+  Visualization: **Bar Chart**  
+  - *Dimension:* Neighborhood  
+  - *Metric:* Average Rating  
+  - Optional filters: city, price range, property type.
 
 # Eventual Connectivity
 1. Filter: Cache-first from SharedPreferences; NetworkMonitor banner; opportunistic online refresh.  
