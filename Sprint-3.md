@@ -1,21 +1,23 @@
 # Eventual Connectivity Strategies
 
-## Managed Scenarios
+## Kotlin
 
-### Scenario EV-HOME-001
+### Managed Scenarios
 
-#### Title: Eventual Connectivity in HomeView
+#### Scenario EV-HOME-001
 
-#### Event Description:
+##### Title: Eventual Connectivity in HomeView
+
+##### Event Description:
 When the user accesses the HomeView, the system retrieves and displays a list of recommended posts along with the user’s recently visited posts. This data is always first queried from the local Room database to ensure immediate availability, regardless of network status. Once the initial data is displayed, the system attempts to connect to the remote Firebase database to verify if newer or updated posts are available. If an internet connection exists, the remote data is fetched and the local database is updated accordingly. If no connection is detected, the user remains with the locally stored information and is shown an indication that the app is operating in offline mode.
 
-#### System Response:
+##### System Response:
 
 * If connected: The app synchronizes local and remote data, updating the Room database and refreshing the HomeView with the most recent posts from Firebase.
 
 * If offline: The app loads the locally stored posts, maintains usability, and notifies the user of limited connectivity through a visual indicator (e.g., a snackbar or banner message).
 
-#### Possible Antipatterns:
+##### Possible Antipatterns:
 
 * Lost Content (LC) – Blank Image (BI): If Coil fails to retrieve images from Firebase and no placeholder or cached image is provided, blank areas could appear where post images should be, misleading the user.
 
@@ -23,7 +25,7 @@ When the user accesses the HomeView, the system retrieves and displays a list of
 
 * Stuck Progress Notification (SPN): If the app attempts to synchronize data when offline and the loading spinner is not dismissed, users may think the app is frozen or still loading indefinitely.
 
-#### Caching and Retrieving Strategy:
+##### Caching and Retrieving Strategy:
 The caching strategy relies on the Room database as the persistent local cache. Data is always retrieved from Room first, ensuring low-latency display. When connectivity is available, a synchronization process is triggered to fetch new or modified posts from Firebase. Updated records are then stored back in Room for future offline use. Images associated with posts are managed using Coil, which provides automatic caching at the image layer, independent from Room.
 
 * Storage Type:
@@ -42,15 +44,15 @@ Image URLs (with local caching handled by Coil).
 
 <hr/>
 
-### Scenario: EV-MAP-002
-#### Title: Eventual Connectivity in MapSearch View
+#### Scenario: EV-MAP-002
+##### Title: Eventual Connectivity in MapSearch View
 
-#### Event Description:
+##### Event Description:
 When the user opens the MapSearch view, the system displays a Google Maps interface showing nearby housing options as location markers. Each marker represents a housing listing retrieved from Firebase. Upon accessing this view, the app checks for connectivity. If an Internet connection is available, the system fetches the user’s location, requests housing data from Firebase, and renders the corresponding markers on the map. Simultaneously, the app stores in the local Room database the 10 nearest housing options, so that this minimal dataset is always available for offline usage.
 
 If no Internet connection is detected, the app loads the previously stored housing locations from the local Room database. Instead of the interactive Google Map, a cached static image snapshot (previously saved when online) may be displayed as a visual reference. The app also shows an offline indicator, informing the user that map interactivity and real-time data are temporarily unavailable.
 
-#### System Response:
+##### System Response:
 
 **With connectivity:**
 
@@ -66,7 +68,7 @@ Display interactive Google Maps view with updated markers.
 - Display a static cached image of the map if available (e.g., a snapshot of the previous session).
 - Show an offline notification banner to inform the user of limited functionality.
 
-#### Possible Connectivity Antipatterns:
+##### Possible Connectivity Antipatterns:
 
 * Lost Content – Blank Map (BM): If no fallback image or cached map is available, the map area may appear blank, leaving the user unaware of whether the app is malfunctioning or simply offline.
 * Lost Content – Lost Functionality (LF): If the user attempts to interact (e.g., zoom, pan, or tap markers) while offline and the app silently ignores input without feedback, the user may believe the app is broken.
@@ -77,7 +79,7 @@ The app implements a hybrid caching strategy:
 * Visual Cache (optional): When the user exits the MapSearch view, a snapshot of the visible Google Map can be saved locally (e.g., in app storage as a PNG). This snapshot is not interactive but can be displayed when offline to prevent blank areas.
 * Synchronization: Upon reconnecting, the system refreshes the local dataset with updated housing data and, optionally, regenerates the map snapshot.
 
-#### Storage Type:
+##### Storage Type:
 
 * Local: Room Database (for housing metadata) and local file storage (for optional map snapshot).
 * Remote: Firebase Firestore (for housing data and geolocation metadata).
@@ -92,14 +94,14 @@ Strategy implementation
 
 <hr/>
 
-### Scenario: EV-Login-003
+#### Scenario: EV-Login-003
 
-#### Title: Eventual Connectivity when logging in
+##### Title: Eventual Connectivity when logging in
 
-#### Event Description
+##### Event Description
 When the user opens the Welcome/Login flow, the app checks connectivity and session state. If online, it authenticates with the backend, establishes a role, and warms the offline local storage (identity verifier and session metadata). If offline, it attempts an offline-first login by verifying the provided credentials against a locally stored verifier; on success, it rebuilds a minimal session (userId/email/role) and continues. On cold app start, if a valid (non-expired) session exists and the device is offline, the app auto-restores the session directly to the main flow.
 
-#### System Response
+##### System Response
 **With connectivity**
 
 - Authenticate against backend, fetch profile/claims/role.
@@ -113,29 +115,29 @@ When the user opens the Welcome/Login flow, the app checks connectivity and sess
 - Disable or gray out actions that require a network (reset password, sign up).
 
 
-#### Possible Connectivity Antipatterns
+##### Possible Connectivity Antipatterns
 
 - **Partially blocked application**: Long Firestore requests or map loads could briefly stall UI if not fully wrapped in coroutines, timeouts, and cancellable progress. We should ensure every async call is cancellable and the  UI always stays responsive
 
 - **Generic Message**: We need to handle adequately the messages we are going to say to the user in all possible cases, so they understand what is happening and what actions they can take.
 
-#### Caching and Retrieving Strategy
+##### Caching and Retrieving Strategy
 - **Offline-first authentication:** there's the use of a locally stored **verifier** (hashed password or short-lived offline token) to validate credentials when offline.
 - **UI safeguards:** we show an offline banner; disable network-only flows; provide clear guidance (“Offline mode: sign-in requires a prior online login”).
 - **Resync on reconnect:** When connectivity returns, we revalidate the session with the backend and rotate the local verifier
 
-#### Storage Type
+##### Storage Type
 - **Local:** Encrypted Shared Preferences / Keystore (session metadata, offline verifier, last-validated timestamp).
 - **Remote:** Firebase Auth / Firestore (authoritative identity, claims, password changes, token rotation).
 
 <hr/>
 
-### Scenario: EV-MyPosts-004
+#### Scenario: EV-MyPosts-004
 
-#### Title: Eventual Connectivity in the owner’s posts
+##### Title: Eventual Connectivity in the owner’s posts
 When the owner opens the My posts tab, the app resolves the current owner id from the online auth session or, if offline, from the locally persisted session. It immediately subscribes to the Room stream of the owner’s posts to render cached content first; if connectivity is available, it refreshes from Firebase and updates Room so the UI stays in sync with the latest data. The tab also reloads on resume to keep the list current.
 
-#### System response
+##### System response
 **With connectivity** 
 - The ViewModel fetches the owner’s posts from the remote repository on a background dispatcher
 - upserts the mapped entities into Room
@@ -146,32 +148,32 @@ When the owner opens the My posts tab, the app resolves the current owner id fro
 - The UI renders whatever is in Room for that owner and keeps network-only actions disabled
 - The connectivity banner informs the user of limited functionality
 
-#### Possible antipatterns
+##### Possible antipatterns
 - **Lost content**: risk is low for text but medium for thumbnails if images are not cached. We should try to keep placeholders for images and maintain local metadata to avoid empty lists.
 - **Blocked application:** risk is medium if the remote refresh is not cancellable or lacks timeouts, causing brief UI stalls during long requests.
 - **Non-existent result notification:** risk is medium if a remote refresh fails and no message or retry appears
 
-#### Caching and retrieving strategy
+##### Caching and retrieving strategy
 - **Offline-first rendering**: observe the owner’s posts from Room and draw immediately, while remote refresh happens opportunistically when online.
 - **Structured local cache**: persist each post in the my_posts table with owner id, title, thumbnail url, price, and updatedAt to support last-write-wins.
 - **Images are loaded with Coil** (Compose `AsyncImage`), which provides memory and disk caching, placeholders and error fallbacks, offline reuse of cached thumbnails, optional prefetching, and transformations; this prevents blank image states and reduces network usage while keeping the UI responsive even without connectivity.
 - **Storage layout:** Room database for posts and metadata, with a DAO that streams by owner and supports batch upsert
 
-#### Storage type
+##### Storage type
 
 - **Local:** Room database for posts and metadata ( id, title, thumbnail url, price, and updatedAt)
 - **Remote:** Firestore (subcollection of owner’s posts)
 
 <hr/>
 
-### Scenario: EV-BookVisit-005
+#### Scenario: EV-BookVisit-005
 
-#### Title: Eventual Connectivity in Book a Visit Feature
+##### Title: Eventual Connectivity in Book a Visit Feature
 
-#### Event Description
+##### Event Description
 When the user opens the Book Visit screen from a property, the app resolves the housing identifier, displays the date picker, and immediately shows any last-known availability for today. If the device is online, the app refreshes availability from Firebase and updates local cache; if offline, it renders the cached schedule and shows an offline banner clarifying that bookings cannot be confirmed without a connection, while the user can still browse the latest stored dates and time slots.
 
-#### System response
+##### System response
 **With connectivity**
 
 - ViewModel queries Firebase for the property’s schedule
@@ -186,31 +188,31 @@ When the user opens the Book Visit screen from a property, the app resolves the 
 - The screen displays a clear offline notice
 - The app still allows the user to navigate days and inspect previously stored time slots
 
-#### Possible antipatterns
+##### Possible antipatterns
 - **Non-existent result notification:** if a confirm action is allowed offline and silently fails. We should keep confirming disabled offline and surface a retry path when connectivity returns.
 - **Unexpected result from background process**: if multiple confirm taps are queued during intermittent connectivity. We should debounce confirm, enforce idempotency on the backend, and display queued state.
 - **Unclear behavior**: risk is medium if background refresh races with user data changes, causing flicker. We should serialize updates and derive the visible slot list from a single source of truth.
 
-#### Caching and retrieving strategy
+##### Caching and retrieving strategy
 - **Offline-first read, online-refresh**: render immediately from local cache, then refresh from Firebase when online
 - **Storage choice:** Availability per property is tiny (a few dates with a few slots).. Small, read-heavy availability sets benefit from ArrayMap’s low-overhead, array-backed storage, which uses less memory and fewer allocations than HashMap, supports object keys like LocalDate or strings without extra mapping, and provides cache-friendly iteration at a tiny scale
 - **Refresh policy**: on screen start and on connectivity regain, we fetch availability, reconcile with cache, and emit a single, ordered map per day. If no data exists locally, we show placeholders and the offline banner.
 - **Write policy:** We disallow booking confirmation offline. When the user returns online, we re-validate slot capacity server-side before creating the booking to avoid stale selections, then update the cache and UI
 
-#### Storage type
+##### Storage type
 - **Local:**  ArrayMap memory cache for property’s availability, keyed by houseId for fast UI reads.
 - **Remote:** Firestore (collection of BookingSchedule)
 
 <hr/>
 
-### Scenario: EV-CreatePost-006
+#### Scenario: EV-CreatePost-006
 
-#### Title: Eventual Connectivity when creating posts
+##### Title: Eventual Connectivity when creating posts
 
-#### Event Description
+##### Event Description
 User creates a housing post from the “Create Post” screen. If the device is offline at submit time, the app saves a draft locally (form and images) and schedules a background upload. While offline, the draft appears in “My Posts” as a non-clickable card with a “Pending upload” badge. When connectivity returns, the upload runs automatically, creates the cloud post and owner preview, updates local caches, removes the draft, and notifies the user.
 
-#### System response
+##### System response
 
 **With connectivity**
 - Create flow runs synchronously via repository: Post document, images, amenities, tag, and post preview associated with the owner is created
@@ -231,13 +233,13 @@ User creates a housing post from the “Create Post” screen. If the device is 
     - Deletes `draft_*` rows and draft image files.
     - Fires a system notification “Post uploaded”.
 
-#### Possible antipatterns
+##### Possible antipatterns
 - **Blocked Application (CB/PB):** The Create flow could freeze (spinner never ends) when connectivity drops mid-submit; in worst cases, the screen becomes unresponsive and requires an app restart.
 - **Stuck Progress Notification:** A foreground “uploading…” notification could remain visible indefinitely if the background job is started offline or crashes and no timeout/cleanup path exists.
 - **Lost Content:** Empty amenity lists, blank thumbnails, or hidden “My Posts” entries when offline could make it look like content disappeared, especially if drafts aren’t rendered with a clear state.
 - **Non-existent Result Notification:** Users might never learn that their draft was queued (offline) or later uploaded (online). Similarly, failed retries could remain silent, prompting repeated submissions.
 
-#### Caching and retrieving strategy
+##### Caching and retrieving strategy
 
 - **Drafts (form and images):**
     - **Write**: Room tables `draft_posts`, `draft_images`; images copied to `/files/drafts/<draftId>/…`.
@@ -253,7 +255,7 @@ User creates a housing post from the “Create Post” screen. If the device is 
 - **Jobs**:
     - Enqueued with `enqueueUniqueWork("uploadDraft:<id>", KEEP, …)` to guarantee idempotency across app restarts and repeated enqueues.
 
-#### Storage type
+##### Storage type
 - **Local**
     - **Local persistent DB (Room)**
         - Tables:
@@ -268,15 +270,15 @@ User creates a housing post from the “Create Post” screen. If the device is 
 
 <hr/>
 
-### Scenario: EV-FilterView-007
+#### Scenario: EV-FilterView-007
 
-#### Title: Eventual Connectivity when opening the Filter view
+##### Title: Eventual Connectivity when opening the Filter view
 
-#### Scenario Description
+##### Scenario Description
 
 When the user opens the Filter view, the app needs to immediately display available tags and their current selection state. If connectivity is present, it refreshes tags in the background, if not, it restores the last known tag snapshot and selection from local storage. The connectivity banner reflects the current network status.
 
-#### System Response 
+##### System Response 
 
 **With Connectivity**
 
@@ -290,32 +292,32 @@ When the user opens the Filter view, the app needs to immediately display availa
 * Search UI stays enabled only if the restored selection is non-empty.
 * Show the connectivity banner.
 
-#### Possible Antipatterns
+##### Possible Antipatterns
 
 * Stale filters if cache isn’t refreshed for long periods.
 * Main-thread I/O causing jank when reading/writing preferences.
 * Double fetching after configuration changes if load isn’t idempotent.
 
-#### Caching and Retreiving Strategy
+##### Caching and Retreiving Strategy
 
 * Cache-first: render from SharedPreferences (cached chips + last selection), then opportunistically refresh from network when online.
 * Write-behind: after a successful remote refresh, snapshot tags and selection back to preferences.
 * Connectivity-aware UI: banner reflects online/offline; cached UI renders regardless.
 
-#### Storage Type
+##### Storage Type
 
 * Local: SharedPreferences (FilterPrefs) for tag snapshots (minimal fields) and last selection (ordered ids).
 * Remote: Firestore/REST via HousingTagRepository (read-only for this screen).
 
 <hr/>
 
-### Scenario: EV-Filter Search Results-008
+#### Scenario: EV-Filter Search Results-008
 
-#### Title: Eventual Connectivity when showing Filter search results
+##### Title: Eventual Connectivity when showing Filter search results
 
-#### Scenario Description: When the user taps Search, the app disables the button, shows a spinner, and queries previews that match the selected tags. After rendering results, it computes a token for the combination, persists the token and preview list for offline reuse, and re-enables the button. If the user later returns offline, the screen can rehydrate the last results instantly from local cache.
+##### Scenario Description: When the user taps Search, the app disables the button, shows a spinner, and queries previews that match the selected tags. After rendering results, it computes a token for the combination, persists the token and preview list for offline reuse, and re-enables the button. If the user later returns offline, the screen can rehydrate the last results instantly from local cache.
 
-#### System Response 
+##### System Response 
 
 **With Connectivity**
 * On Search tap, disable the Search button and show a spinner (`isSearching = true`).
@@ -330,20 +332,20 @@ When the user opens the Filter view, the app needs to immediately display availa
 * If it does not exist and still offline, render a fallback of 5 previews from Hive (using a default drawable image when `photoUrl` is missing).
 * Show the connectivity banner.
 
-#### Possible Antipatterns
+##### Possible Antipatterns
 
 * Repeated requests due to multiple taps while loading (mitigated by disabling the button).
 * Disk I/O on the main thread when saving to Hive (mitigated with Dispatchers.IO).
 * Unbounded RAM if combinations accumulate (mitigated with LRU + Hive cap of 10 combinations).
 
-#### Caching and Retreiving Strategy
+##### Caching and Retreiving Strategy
 
 * In-memory LRU (1/8 process memory): key = token, value = list of previews; fastest when the process is alive.
 * Hive (file-backed MRU capped to 10 combos): durable across app restarts for cold-start offline.
 * Token pointer: ResultsPrefs stores the last used token for quick rehydration.
 * Fallback: if offline and the requested combo is absent, show 5 previews from persisted Hive; use `android.resource://<pkg>/drawable/sample_house` when `photoUrl` is null.
 
-#### Storage Type
+##### Storage Type
 
 **Local**:
 
@@ -354,15 +356,15 @@ When the user opens the Filter view, the app needs to immediately display availa
 
 <hr/>
 
-### Scenario: EV-Housing Detail-009
+#### Scenario: EV-Housing Detail-009
 
-#### Title: Eventual Connectivity when loading a Housing Post Detail
+##### Title: Eventual Connectivity when loading a Housing Post Detail
 
-#### Scenario Description:
+##### Scenario Description:
 
 When the user opens a listing’s Detail, the app resolves content using a cache-first chain: it first tries recent in-memory entries, then a Room snapshot, and finally the network if available. The view updates as soon as any source returns data, persists a fresh snapshot on success, and shows a generic placeholder if offline with no cached data, while the connectivity banner communicates network status.
 
-#### System Response 
+##### System Response 
 
 **With Connectivity**
 
@@ -376,19 +378,19 @@ When the user opens a listing’s Detail, the app resolves content using a cache
 * If neither is available, render a generic placeholder state (no crashes or blank screens).
 * Keep the connectivity banner visible.
 
-#### Possible Antipatterns
+##### Possible Antipatterns
 
 * Blank screens offline without cache (mitigated with a generic placeholder).
 * Excessive memory usage (mitigated with MRU cap = 20 and LRU sized to 1/8 of memory).
 * Stale details shown too long (mitigated by opportunistic refresh and optional `updatedAtMs` staleness checks).
 
-#### Caching and Retreiving Strategy
+##### Caching and Retreiving Strategy
 
 * Cache-first chain: MRU (screen-scoped) → LRU (VM-scoped) → Room → Network.
 * Write-through: after a network hit, refresh MRU + LRU and upsert a minimal UI snapshot to Room (lists serialized to JSON).
 * Images rely on the image loader’s memory/disk cache; when absent offline, keep UI placeholders.
 
-#### Storage Type
+##### Storage Type
 
 *Local*:
 
@@ -398,10 +400,10 @@ When the user opens a listing’s Detail, the app resolves content using a cache
 * Remote: Firestore/REST via HousingPostRepository and related use cases.
 
 
-### Scenario ID: EV-FORUM-010
-#### Title: Eventual Connectivity in ForumListing View
+#### Scenario ID: EV-FORUM-010
+##### Title: Eventual Connectivity in ForumListing View
 
-#### Event Description:
+##### Event Description:
 When the user opens the ForumListingView, the app displays a list of discussion topics called ThreadForum, each represented as an expandable card. These topics are stored persistently in the local Room database, ensuring that the list of forums remains available even in offline conditions.
 
 Upon tapping a topic, the app dynamically loads the posts associated with that thread. In normal connectivity scenarios, these posts are fetched from the remote Firebase database and temporarily stored in an in-memory LRUCache, allowing fast access to recently viewed posts without overloading local storage.
@@ -451,15 +453,15 @@ The ForumListingView implements a two-layer caching system:
 * ThreadForum: ID, title, description, last update timestamp.
 * Posts (cached): Post ID, content, author, timestamp, ThreadForum ID (only cached temporarily).
 
-### Scenario ID: EV-VISITS-012
-#### Title: Eventual Connectivity in VisitsView
+#### Scenario ID: EV-VISITS-012
+##### Title: Eventual Connectivity in VisitsView
 
-#### Event Description:
+##### Event Description:
 When the user navigates to the VisitsView, the app displays the list of scheduled property visits, which can have one of three states: pending, completed, or missed. These records are primarily fetched from the remote Firebase database, but the view implements eventual connectivity support — meaning that while the system relies on an active connection for updates, it temporarily retains recent data to maintain usability if connectivity is lost.
 
 During the session, the app stores the retrieved visits in an in-memory cache implemented using an ArrayMap, indexed by visit ID. If the user loses connection after the data has been loaded, the VisitsView continues to display the cached visits. However, no new synchronization or remote updates occur until connectivity is restored.
 
-#### System Response:
+##### System Response:
 
 **With connectivity:**
 
