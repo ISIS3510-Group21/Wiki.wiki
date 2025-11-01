@@ -586,6 +586,40 @@ Consider the following functionalities that were implemented in Sprint 2 and Spr
   * A table or bar chart showing clicks per `thread_title`, highlighting the most popular threads.
     Filters allow selection by date range and thread title for performance evaluation of the forum feature.
 
+
+### How many users click on the search by map section per day?
+
+* **Source Layer:**  
+  When a user taps the *“Search by Map”* section within the app, the application logs a Firebase Analytics event named `search_by_map_click`.  
+  This event doesn’t require additional parameters, since each event directly represents a user interaction with the map-based search feature.
+
+* **Ingestion and Integration Layer:**  
+  The Flutter app triggers the event through the Firebase/GA4 SDK as soon as the user clicks the *Search by Map* button.  
+  These events are sent in real time to Firebase Analytics and automatically exported to BigQuery via the native GA4–BigQuery integration.  
+  Each record in the GA4 sharded tables (`events_YYYYMMDD`) represents one interaction and contains metadata such as `event_timestamp`, `user_pseudo_id`, and the event name `search_by_map_click`.
+
+* **Storage Layer:**  
+  GA4 stores all raw interaction events and performs daily exports to BigQuery in the linked Firebase project dataset.  
+  The exported tables preserve event-level detail, allowing the identification of each unique click and user across days.
+
+* **Processing Layer:**  
+  In BigQuery, the `search_by_map_click` events are queried by extracting relevant fields from the `events_*` tables.  
+  The data is grouped by `event_date` and `user_pseudo_id` to count **how many unique users** interact with the map search each day:  
+
+  * Daily unique users → `COUNT(DISTINCT user_pseudo_id)` per `event_date`  
+  * Optional: Total number of clicks → `COUNT(*)` per `event_date`  
+
+  This produces a clear view of daily engagement with the “Search by Map” functionality.
+
+* **Presentation Layer:**  
+  Looker Studio connects directly to the processed BigQuery view.  
+  The dashboard displays:
+
+  * A time series chart showing the number of unique users who clicked *Search by Map* per day.  
+  * Optionally, a comparison chart between total clicks and unique users to visualize repeated usage patterns.  
+  * Date filters to analyze trends over specific periods.
+
+
 ## BQ type *
 ### Which neighborhood is the best rated?
 
