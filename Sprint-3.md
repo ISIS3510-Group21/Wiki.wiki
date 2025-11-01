@@ -617,6 +617,11 @@ Consider the following functionalities that were implemented in Sprint 2 and Spr
 2. Results: Rehydrate via token (ResultsPrefs → Hive/LRU); if offline and combo missing, fallback to 5 previews.  
 3. Detail: Chain MRU → LRU → Room → Network; if offline without cache, show generic placeholder.
 
+## Flutter
+1. Filter: Cache-first (SharedPreferences) + NetworkMonitor banner + opportunistic refresh
+2. Recommended: Cache-first (SharedPreferences) + NetworkMonitor banner + opportunistic refresh
+3. Detail: MRU (in-memory) → LRU (Hive) → Local DB (sqflite) → Network ; if offline without cache, show generic placeholder.
+
 # Local Storage
 ## Kotlin
 
@@ -625,12 +630,22 @@ Consider the following functionalities that were implemented in Sprint 2 and Spr
 3. Hive (JSON file): up to 10 combos → list of previews.  
 4. Room (DetailSnapshotEntity): minimal Detail snapshot for offline.
 
+## Flutter
+1.SharedPreferences (FilterPrefs): stores the tag snapshot + the user's last selected filters.
+2.SharedPreferences (UserPrefs): stores the ids of the last recommended posts.
+3.Hive (JSON Cache): list of previews for offline mode.
+4.sqflite (DetailSnapshot): stores a minimal detail snapshot to display when offline.
+
 # Multithreading / Concurrency
 ## Kotlin
 
 1. Coroutines with `Dispatchers.IO` for I/O (prefs, Hive, Room, network) and Main for UI.  
 2. Async write-behind after successful network (save selection, combos, snapshots).  
 3. Nested coroutines IO↔Main in ResultsFromTagNames (map tags → fetch → persist).
+
+## Flutter
+1. Dart async/await + compute/isolates: Use compute or background isolates for I/O (prefs, Hive, sqflite, network) and keep UI work on the main isolate.
+2. Async write-behind after network success: After a successful fetch, update SharedPreferences / Hive / sqflite in the background without blocking the UI.
 
 # Caching Strategy
 ## Kotlin
@@ -640,6 +655,11 @@ Consider the following functionalities that were implemented in Sprint 2 and Spr
 3. ArrayMap (Auto-update): screen of visits historically scheduled by a user.
 4. Hive MRU (cap 10): persisted combos for cold-start offline.  
 5. Image loader cache (Coil/Glide): memory+disk; offline fallback `android.resource://.../sample_house`.
+
+## Flutter
+
+1. MRU (last 20): recently viewed Detail screens (screen scope).
+2. Image loader cache (Coil/Glide): memory+disk; offline fallback `android.resource://.../sample_house`.
 
 # Ethics Video
 Due its size it was uploaded outside github:
