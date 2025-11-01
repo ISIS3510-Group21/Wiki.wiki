@@ -608,7 +608,7 @@ Consider the following functionalities that were implemented in Sprint 2 and Spr
   Visualization: **Bar Chart**  
   - *Dimension:* Neighborhood  
   - *Metric:* Average Rating  
-  - Optional filters: city, price range, property type.
+  - Optional filters: price range, property type.
 
 # Eventual Connectivity
 1. Filter: Cache-first from SharedPreferences; NetworkMonitor banner; opportunistic online refresh.  
