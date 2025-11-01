@@ -539,6 +539,40 @@ Consider the following functionalities that were implemented in Sprint 2 and Spr
 - **Processing Layer:** In BigQuery (last 30 days): extract `post_type` from `event_params`; derive `nationality = COALESCE(user_properties.user_nationality, profiles.users.nationality)` via left join on user key; aggregate `COUNT(*) AS saved_count` by `nationality, post_type`; compute `saved_share = saved_count / SUM(saved_count) OVER (PARTITION BY nationality)`.
 - **Presentation Layer:** Looker Studio dashboard over the BQ view/table with filters (date range, nationality, post type) and visuals (stacked bar of shares by nationality, table `nationality | post_type | saved_count | saved_share`, optional trend).
 
+## BQ type 3
+
+### How many clicks does the user make in the forum section of the application?
+
+* **Source Layer:**
+  When a user clicks on any thread within the forum section of the app, the application logs a Firebase Analytics event named `forum_thread_click`.
+  This event includes the parameter `thread_title`, which identifies the thread that was clicked.
+
+* **Ingestion and Integration Layer:**
+  The Android app emits the event through the Firebase/GA4 SDK at the moment the user interacts with a forum thread.
+  These events are collected in real time and automatically exported to BigQuery via the native GA4–BigQuery integration.
+  Each record in the GA4 sharded tables (`events_YYYYMMDD`) represents one click interaction and includes metadata such as `event_timestamp`, `user_pseudo_id`, and the event parameter `thread_title`.
+
+* **Storage Layer:**
+  GA4 stores all raw analytics events and performs daily automatic exports to BigQuery under the Firebase project’s linked dataset.
+  The exported tables retain event-level granularity, allowing aggregation by date and thread.
+
+* **Processing Layer:**
+  In BigQuery, the events are queried and transformed by extracting the parameter `thread_title` from the `event_params` array.
+  Data is grouped by `event_date` and `thread_title` to calculate:
+
+  * Total clicks per thread per day (`COUNT(*)`)
+  * Overall clicks across all threads for a given period (`SUM(clicks_per_thread)`)
+    This enables both daily and cumulative views of forum engagement.
+
+* **Presentation Layer:**
+  Looker Studio connects directly to the processed BigQuery view.
+  The dashboard displays:
+
+  * A daily trend chart showing total forum clicks over time.
+  * A table or bar chart showing clicks per `thread_title`, highlighting the most popular threads.
+    Filters allow selection by date range and thread title for performance evaluation of the forum feature.
+
+
 # Eventual Connectivity
 1. Filter: Cache-first from SharedPreferences; NetworkMonitor banner; opportunistic online refresh.  
 2. Results: Rehydrate via token (ResultsPrefs → Hive/LRU); if offline and combo missing, fallback to 5 previews.  
