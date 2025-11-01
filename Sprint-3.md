@@ -611,22 +611,30 @@ Consider the following functionalities that were implemented in Sprint 2 and Spr
   - Optional filters: price range, property type.
 
 # Eventual Connectivity
+## Kotlin
+
 1. Filter: Cache-first from SharedPreferences; NetworkMonitor banner; opportunistic online refresh.  
 2. Results: Rehydrate via token (ResultsPrefs → Hive/LRU); if offline and combo missing, fallback to 5 previews.  
 3. Detail: Chain MRU → LRU → Room → Network; if offline without cache, show generic placeholder.
 
 # Local Storage
+## Kotlin
+
 1. SharedPreferences (FilterPrefs): tag snapshot + last selection.  
 2. SharedPreferences (ResultsPrefs): last combo token.  
 3. Hive (JSON file): up to 10 combos → list of previews.  
 4. Room (DetailSnapshotEntity): minimal Detail snapshot for offline.
 
 # Multithreading / Concurrency
+## Kotlin
+
 1. Coroutines with `Dispatchers.IO` for I/O (prefs, Hive, Room, network) and Main for UI.  
 2. Async write-behind after successful network (save selection, combos, snapshots).  
 3. Nested coroutines IO↔Main in ResultsFromTagNames (map tags → fetch → persist).
 
 # Caching Strategy
+## Kotlin
+
 1. LRU (1/8 memory): Results combos and Detail states in VM.  
 2. MRU (last 20): recently viewed Detail screens (screen scope).  
 3. ArrayMap (Auto-update): screen of visits historically scheduled by a user.
