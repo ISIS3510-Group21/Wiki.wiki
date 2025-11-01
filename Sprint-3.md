@@ -631,10 +631,10 @@ Consider the following functionalities that were implemented in Sprint 2 and Spr
 4. Room (DetailSnapshotEntity): minimal Detail snapshot for offline.
 
 ## Flutter
-1.SharedPreferences (FilterPrefs): stores the tag snapshot + the user's last selected filters.
-2.SharedPreferences (UserPrefs): stores the ids of the last recommended posts.
-3.Hive (JSON Cache): list of previews for offline mode.
-4.sqflite (DetailSnapshot): stores a minimal detail snapshot to display when offline.
+1. SharedPreferences (FilterPrefs): stores the tag snapshot + the user's last selected filters.
+2. SharedPreferences (UserPrefs): stores the ids of the last recommended posts.
+3. Hive (JSON Cache): list of previews for offline mode.
+4. sqflite (DetailSnapshot): stores a minimal detail snapshot to display when offline.
 
 # Multithreading / Concurrency
 ## Kotlin
