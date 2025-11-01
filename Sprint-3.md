@@ -592,7 +592,8 @@ Consider the following functionalities that were implemented in Sprint 2 and Spr
 # Caching Strategy
 1. LRU (1/8 memory): Results combos and Detail states in VM.  
 2. MRU (last 20): recently viewed Detail screens (screen scope).  
-3. Hive MRU (cap 10): persisted combos for cold-start offline.  
-4. Image loader cache (Coil/Glide): memory+disk; offline fallback `android.resource://.../sample_house`.
+3. ArrayMap (Auto-update): screen of visits historically scheduled by a user.
+4. Hive MRU (cap 10): persisted combos for cold-start offline.  
+5. Image loader cache (Coil/Glide): memory+disk; offline fallback `android.resource://.../sample_house`.
 
 # Ethics Video
