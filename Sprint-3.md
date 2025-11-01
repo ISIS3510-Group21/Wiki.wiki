@@ -398,6 +398,59 @@ When the user opens a listing’s Detail, the app resolves content using a cache
 * Remote: Firestore/REST via HousingPostRepository and related use cases.
 
 
+### Scenario ID: EV-FORUM-010
+#### Title: Eventual Connectivity in ForumListing View
+
+#### Event Description:
+When the user opens the ForumListingView, the app displays a list of discussion topics called ThreadForum, each represented as an expandable card. These topics are stored persistently in the local Room database, ensuring that the list of forums remains available even in offline conditions.
+
+Upon tapping a topic, the app dynamically loads the posts associated with that thread. In normal connectivity scenarios, these posts are fetched from the remote Firebase database and temporarily stored in an in-memory LRUCache, allowing fast access to recently viewed posts without overloading local storage.
+
+If the user is offline, the app retrieves and displays only the locally stored ThreadForum topics. Attempts to expand a topic will first query the LRUCache to check if its posts were recently viewed during a previous session. If present, those posts are displayed immediately; if not, the app shows a message indicating that posts cannot be loaded while offline.
+
+System Response:
+
+**With connectivity:**
+
+* Fetch ThreadForum topics from Firebase and update the local Room database.
+* Display updated list of topics.
+* When a topic is expanded, load associated posts from Firebase.
+* Store recently viewed posts in the in-memory LRUCache for quick retrieval.
+
+**Without connectivity:**
+
+* Load ThreadForum topics from the local Room database.
+* Disable remote synchronization or post fetching.
+* If a topic’s posts exist in the LRUCache (from the current session), display them.
+* Otherwise, show an offline notice (“Posts unavailable offline”).
+* Display an offline indicator to inform the user of limited functionality.
+
+**Possible Connectivity Antipatterns:**
+
+* Lost Content – Lost Functionality (LF): If the app allows tapping a topic while offline but doesn’t handle missing posts gracefully (e.g., shows an empty space), the user may think the view is broken.
+* Lost Content – Blank Data (BD): Failing to load cached topics from Room could result in a blank screen instead of displaying stored data.
+* Non-informative Message – Generic Message (GM): Using a vague “Error loading posts” instead of a clear “Offline mode: posts unavailable” reduces usability.
+
+**Caching and Retrieval Strategy:**
+The ForumListingView implements a two-layer caching system:
+1. Persistent Cache (Room): Stores ThreadForum topics locally for offline access.
+2. Volatile Cache (LRUCache): Temporarily stores posts loaded for recently expanded topics during the current session.
+
+**Synchronization Workflow:**
+* On startup or when the view is revisited, the app checks for connectivity.
+* If online, it refreshes the list of ThreadForums from Firebase and updates the local Room database.
+* The LRUCache is repopulated as the user interacts with threads.
+* On reconnection, any changes or new posts are synchronized automatically.
+
+**Storage Type:**
+* Local Persistent: Room Database (ThreadForum metadata).
+* Local Volatile: Kotlin LRUCache (recently viewed posts).
+* Remote: Firebase Firestore (ThreadForum and post data).
+
+**Stored Data Type:**
+* ThreadForum: ID, title, description, last update timestamp.
+* Posts (cached): Post ID, content, author, timestamp, ThreadForum ID (only cached temporarily).
+
 # Functionalities
 
 Consider the following functionalities that were implemented in Sprint 2 and Sprint 3
