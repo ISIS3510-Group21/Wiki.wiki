@@ -451,6 +451,53 @@ The ForumListingView implements a two-layer caching system:
 * ThreadForum: ID, title, description, last update timestamp.
 * Posts (cached): Post ID, content, author, timestamp, ThreadForum ID (only cached temporarily).
 
+### Scenario ID: EV-VISITS-012
+#### Title: Eventual Connectivity in VisitsView
+
+#### Event Description:
+When the user navigates to the VisitsView, the app displays the list of scheduled property visits, which can have one of three states: pending, completed, or missed. These records are primarily fetched from the remote Firebase database, but the view implements eventual connectivity support — meaning that while the system relies on an active connection for updates, it temporarily retains recent data to maintain usability if connectivity is lost.
+
+During the session, the app stores the retrieved visits in an in-memory cache implemented using an ArrayMap, indexed by visit ID. If the user loses connection after the data has been loaded, the VisitsView continues to display the cached visits. However, no new synchronization or remote updates occur until connectivity is restored.
+
+#### System Response:
+
+**With connectivity:**
+
+* The app retrieves the user’s visit records (pending, completed, and missed) from Firebase.
+* Data is stored temporarily in the ArrayMap cache.
+* The UI displays all visit categories and updates them automatically when changes are detected in the backend.
+
+**Without connectivity (eventual mode):**
+
+* The system uses the data stored in the ArrayMap from the last successful fetch.
+* No new queries are made to Firebase until reconnection.
+* The user can still browse previously loaded visits, but actions requiring synchronization (e.g., cancel, reschedule) are disabled or queued.
+* A visual indicator informs the user that the app is in offline or limited connectivity mode.
+
+**Possible Connectivity Antipatterns:**
+
+* Lost Content – Blank Data (BD): If the cache is empty and the app doesn’t show a fallback message, the screen may appear blank.
+* Lost Updates – Stale Data (SD): Cached visits may become outdated if the user remains offline for long periods and no refresh occurs upon reconnection.
+* Non-informative Message – Generic Message (GM): Displaying a vague “Error loading visits” instead of a clear “Offline: showing cached data” can confuse users.
+
+**Caching and Retrieval Strategy:**
+The VisitsView uses an in-memory caching strategy with an ArrayMap structure for fast access and minimal overhead.
+
+* When connected, Firebase data is fetched and the cache is repopulated.
+* When offline, the ArrayMap serves as the temporary data source.
+* On reconnection, the cache is refreshed from Firebase automatically.
+
+Unlike other views, this caching mechanism does not persist data across app restarts, as the ArrayMap resides in volatile memory. This approach is sufficient for short-term disconnections but not for prolonged offline usage.
+
+**Storage Type:**
+
+* Local Volatile: ArrayMap cache (temporary storage).
+* Remote: Firebase Firestore (authoritative data source).
+
+**Stored Data Type:**
+
+* Visit ID, property ID, user ID, scheduled date/time, visit status (pending, completed, missed), and optional property metadata (address, image URL).
+
 # Functionalities
 
 Consider the following functionalities that were implemented in Sprint 2 and Sprint 3
