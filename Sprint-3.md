@@ -1,6 +1,6 @@
-# Eventual Connectivity Strategies
+# Kotlin
 
-## Kotlin
+## Eventual Connectivity Strategies
 
 ### Managed Scenarios
 
