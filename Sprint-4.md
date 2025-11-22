@@ -1,0 +1,259 @@
+#  Value proposition
+
+#  Micro-optimization
+
+## Kotlin
+
+### Optimization for the owner’s feed
+
+#### General Context
+
+The main screen for the “Owner” user type displays a feed of property listings. Initially, this view had performance issues during fast scrolling, specifically:
+
+- Many large bars in the GPU Profiler (indicating excessive GPU workload)
+- Severe overdrawing (pixels drawn multiple times)
+- High memory consumption in the Graphics category
+- Irregular CPU spikes
+
+The following video demonstrates navigation through this screen, highlighting GPU rendering (bars), overdraw, memory consumption, and CPU utilization. 
+
+
+https://github.com/user-attachments/assets/fcc81e91-6af5-46e7-abd3-9d9b5bb46f5b
+
+Alternatively, you can also see the video here [Profiling - Owners Feed](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%204/Profiling/Profiling%20-%20Owners%20Feed.mp4)
+
+The optimizations implemented and their impact on performance are documented below.
+
+#### Image Loading and Caching Optimization with Coil
+
+Coil (the image loading library) was configured to limit the size of decoded images and use a multi-level cache system. This can be evidenced in the files `HouseInfoCardOp.kt` (an optimized version of the `HousingInfoCard` component) and `CoilConfiguration.kt`
+
+**Specific code**
+
+```kotlin
+AsyncImage(
+    model = coil.request.ImageRequest.Builder(context)
+        .data(imageUrl)
+        .crossfade(150)
+        .memoryCacheKey(imageUrl)
+        .diskCacheKey(imageUrl)
+        .size(800, 600) // Limit the size
+        .build()
+)
+```
+
+**Global cache settings**
+
+```kotlin
+.memoryCache {
+    MemoryCache.Builder(context)
+        .maxSizePercent(0.25) // 25% of RAM
+        .build()
+}
+.diskCache {
+    DiskCache.Builder()
+        .maxSizeBytes(50 * 1024 * 1024) // 50 MB
+        .build()
+}
+```
+
+When an image is downloaded from Firebase, it can have very large dimensions (for example, 4000×3000 pixels). However, the cards on the screen only need to display it at a much smaller size (approximately 800×600 pixels to look good on HD screens).
+By specifying the maximum size, Coil decodes the image directly to that smaller size instead of loading the entire image into memory. This is crucial because:
+
+- A large image takes up a lot of RAM (each pixel uses 4 bytes for ARGB).
+- Decoding a large image is a CPU-intensive process.
+- The GPU has to process more pixels when rendering the image on screen.
+
+Once Coil decodes an image, it saves it in the device's RAM. This means that when the user scrolls and sees the same card again, the image is already ready in memory and does not need to be:
+
+- Read it from the disc
+- Decode it again
+- Process the pixels
+
+This is especially important during fast scrolling, where cards can repeatedly enter and exit the screen.
+
+In addition to the RAM cache, Coil saves downloaded images to the device's internal storage. This is beneficial when:
+
+- The user closes and reopens the app.
+- The image is removed from the RAM cache due to lack of space
+
+Reading from disk is much faster than downloading from the internet (it does not require a network connection or consume mobile data).
+
+#### Removal of Redundant Layers (Overdrawing Reduction)
+
+Redundant color backgrounds were removed from the component hierarchy:
+
+```kotlin
+// HouseInfoCardOp.kt
+// Card with transparent background
+colors = CardDefaults.cardColors(
+    containerColor = androidx.compose.ui.graphics.Color.Transparent
+)
+```
+
+This was the most that could be done to reduce overdrawing, as the Scaffold that causes all elements of the feed to be drawn one layer later was not removed due to technical issues (it is actually a necessary element in this view, and it would not be appropriate to remove it). 
+
+In addition, the elevation level of the cards was also changed, because the higher they are, the more difficult they are to draw. When there are 4-5 visible cards and the user scrolls quickly, each card needs to re-render its shadow in every frame. Reducing the complexity of the shadow means less load on the GPU per card, multiplied by the number of visible cards. This micro-optimization can be seen in the file `HouseInfoCardOp.kt`
+
+```kotlin
+elevation = CardDefaults.cardElevation(2.dp) // Before it was 4.dp
+```
+
+#### Optimization of Item Recycling in LazyColumn
+
+In the file `OwnerMainView.kt` the following was done
+
+```kotlin
+items(
+    items = items,
+    key = { it.id },
+    contentType = { "housing_card" } //  added
+)
+```
+
+`LazyColumn` (similar to `RecyclerView`) does not create a view for each item in the list. Instead:
+
+- Create only enough views to fill the visible screen (typically 5-7 cards).
+- When the user scrolls and a card leaves the screen, that view is “recycled.”
+- The recycled view is reused to display the new card entering from the other side.
+
+With `contentType` Compose knows that all items with `contentType = “housing_card”` have the same structure, so it can keep the existing view, just update the data (text, image, price), and reuse the existing measurements and layouts.
+
+When the user scrolls quickly, many cards enter and exit the screen rapidly. Without efficient recycling, each card that enters requires the entire UI structure to be created, and all this work happens on the main thread (UI thread).
+
+#### Avoiding Unnecessary Recalculations with `derivedStateOf`
+
+In Compose, every time a state changes, all composables that read that state are recomposed (run again). If there are calculations directly within the composable, those calculations are repeated with each recomposition.
+
+On the other hand, `remember` with specific keys (`state.isOnline`, `state.recentlySeen`, `state.defaultTop`) creates a “checkpoint.”. `derivedStateOf` only recalculates when those specific keys change, and if any other part of the `state` changes, the calculation is not executed.
+
+The above was implemented in the file `OwnerMainView.kt`
+
+```kotlin
+val listToShow = remember(state.isOnline, state.recentlySeen, state.defaultTop) {
+    derivedStateOf {
+        if (state.isOnline) {
+            state.defaultTop
+        } else {
+            val recent = state.recentlySeen
+            val recentIds = recent.map { it.id }.toSet()
+            val filler = state.defaultTop.filter { it.id !in recentIds }
+            (recent + filler).take(20)
+        }
+    }
+}.value
+```
+
+#### Final result
+
+By implementing the above strategies, the result shown in the following video was achieved.
+
+
+
+https://github.com/user-attachments/assets/8ab7bebd-c0b6-4da1-85c2-3d8be057be22
+
+
+Alternatively, you can also see the video here [Profiling New - Owners Feed](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%204/Profiling/Profiling%20New%20-%20Owners%20Feed.mp4)
+
+GPU rendering improves considerably, as there are no longer so many bars that reach a height above the set threshold. There is also a slightly higher memory consumption, but as this is the first scroll, this makes sense, as the images are being loaded and processed for the first time. In fact, when scrolling up, you can see that the GPU load decreases considerably, as some memory and processing power is sacrificed at the beginning so that the cards can be reused and rendered more efficiently and quickly later on. 
+
+### Optimization for creating a post
+
+#### General Context
+
+The create posts screen (available to owner-type users) allows you to create a property to post on the platform. Initially, this feature had certain performance issues, specifically: 
+
+- The loading time was considerably long
+- GPU rendering was not optimal, because when a post was created, the bars showed a large amount of command output
+- CPU consumption is considerably high when creating the post.
+
+The following video shows the application's performance before applying micro-optimizations.
+
+
+https://github.com/user-attachments/assets/f6b62515-3afc-4c52-af9f-62f0b5306714
+
+
+Alternatively, you can also see the video here [Profiling - Create Post](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%204/Profiling/Profiling%20-%20Create%20Post.mp4)
+
+Optimizations were implemented to improve post loading performance, especially in online flow. The improvements focus on three main areas: efficient image handling, parallel processing, and reduction of redundant calls.
+
+#### Automatic Thumbnail System
+
+A dual imaging system was implemented where each uploaded photo generates two versions:
+
+- **High-resolution version**: For the complete gallery of images in the post
+- **Thumbnail version (400x300px)**: For the post `thumbnail` field used in listings and previews.
+
+When an image is uploaded, Cloudinary (the image provider right now) automatically generates a transformed URL that delivers a compressed and resized version. This is achieved by modifying the URL with transformation parameters:
+
+```kotlin
+Original: /upload/image.jpg
+Thumbnail: /upload/c_thumb,w_400,h_300,q_auto:eco/image.jpg
+```
+
+The benefits of this strategy are:
+
+- Faster loading of listings: Thumbnails weigh much less than full images, allowing post listings to load faster.
+- Lower data consumption: Users consume less mobile data when browsing post listings.
+- Better experience on slow connections: Small images can be downloaded quickly even with slow internet.
+- Separation of responsibilities: The thumbnail is for previews, the full images are for detailed viewing.
+
+#### Pre-compression of Images
+
+`ImageCompressor` was created, a utility that processes images before uploading them to the cloud. This compression occurs locally on the user's device.
+
+The compressor performs several steps:
+
+1. Calculate the optimal scale factor: Determine how much to reduce the image without losing visible quality (maximum 1920x1440px).
+2. Smart resizing: Reduce resolution only when necessary
+3. Compress with JPEG: Applies JPEG compression at 85% quality, balancing size and visual quality.
+
+The benefits of this strategy are:
+
+- Reduced upload time: Smaller files upload much faster, which is especially important on mobile networks.
+- Less cloud storage usage: Each image takes up less space in Cloudinary
+- Preserves visual quality: 85% JPEG quality is imperceptible to the human eye but significantly reduces file size.
+
+#### Parallel Image Processing
+
+Image uploading was changed from sequential (one after another) to parallel (all simultaneously using coroutines).
+
+Using `async`and `awaitAll()` , all images start uploading at the same time and the system waits for them all to finish.
+
+The benefits of this strategy are:
+
+- Improved user experience: Users wait much less time when creating a post.
+- Better use of bandwidth: Use all available upload capacity
+- Robust error handling: If one image fails, the others continue and only the failed one is excluded.
+
+#### Tag Name “Cache”
+
+A memory “cache” (`tagNameCache`, which is actually a variable more than a real cache) was implemented to store the names of housing types (House, Apartment, etc.) to avoid repeated queries to Firebase. The first time a tag is selected, its name is queried in Firebase and stored in the cache. The next time that same tag is selected (if the user changes their mind), it is taken directly from the cache without making a new query.
+
+The benefits of this strategy are:
+
+- Fewer calls to Firebase: Reduce the number of billable reads in Firestore
+- Better selection experience: Users can switch tags without delays.
+
+#### Dispatcher Optimization
+
+Unnecessary context switches (`withContext(Dispatchers.Main)`) were removed at the end of `createPost` method, as `StateFlow` automatically handles thread switching. `StateFlow` is thread-safe and automatically updates the UI on the main thread when its value is modified, without the need to change it manually.
+
+The benefits of this strategy are:
+
+- Less overhead: Eliminates the cost of switching between threads
+- Cleaner code: Less complexity in handling coroutines
+- More direct execution: One less operation in the processing chain
+
+#### Final result
+
+By implementing the above elements, the result shown in the following video was achieved.
+
+<Video>
+
+Alternatively, you can also see the video here [Profiling New - Create Post](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%204/Profiling/Profiling%20New%20-%20Create%20Post.mp4)
+
+## Flutter
+
+
+# Functionalities implemented
