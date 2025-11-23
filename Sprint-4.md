@@ -255,6 +255,50 @@ https://github.com/user-attachments/assets/b466aeb3-6870-4e9f-a916-eba5b817cdbe
 
 Alternatively, you can also see the video here [Profiling New - Create Post](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%204/Profiling/Profiling%20New%20-%20Create%20Post.mp4)
 
+### Optimization for the user’s feed
+
+#### General Context
+The MainScreen was exhibiting high levels of overdraw due to several factors: a double Scaffold, the drawing of transparent backgrounds (Color.Transparent), Card elevation shadows, and redundant surrounding padding from Rows and item wrappers. This resulted in the painting of multiple large rectangles (the inner Scaffold background, the outer background, and each Card's background), additional GPU-intensive shadows, and recompositions across a deeper hierarchy. The visible symptoms included the GPU Overdraw indicator showing purple and red areas in the "recently viewed" and "recommended" card sections, and the SearchBar sticking to the status bar after the inner Scaffold was removed.
+
+
+https://github.com/user-attachments/assets/1f1b7050-379f-4e52-b3fd-d30da7cce860
+
+Alternatively, you can also see the video here [Profiling Before - Home View](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%204/Profiling/Profiling%20-%20HomeView%20-%20Before.mp4)
+
+#### Solution
+
+The following optimizations were implemented to resolve high overdraw levels on the MainScreen.
+
+1. Background Unification
+- Action: The nested Scaffold was removed, leaving a single outer Scaffold with its containerColor set to MaterialTheme.colorScheme.background.
+- Reason: This eliminates a major source of overdraw where two backgrounds were being painted on top of each other. By establishing a single source for the background, we ensure it's painted only once, reducing redundant rendering operations.
+2. Hierarchy Flattening
+- Action: The view hierarchy was simplified by removing the inner Scaffold and unnecessary Rows. The layout was refactored to use a direct Column and LazyColumn structure.
+- Reason: A deep view hierarchy increases layout complexity and the potential for cascading recompositions. A flatter structure simplifies the layout pass and reduces the work required by the composition engine, leading to better performance.
+3. Redundant Background Reduction
+- Action: The containerColor for all Card components was changed to Color.Unspecified.
+- Reason: By default, Cards draw their own background. Setting the color to Unspecified prevents the GPU from wastefully painting an invisible background layer for each card. This eliminates the overdraw and allows the main Scaffold background to show through.
+4. Shadow Removal
+- Action: The elevation property on HousingBasicInfoCard and HousingInfoCard was set to 0.dp.
+- Reason: Elevation shadows are computationally expensive, as they require a separate drawing pass by the GPU. By setting the elevation to zero, we completely eliminate this shadow-rendering pass, which significantly reduces the GPU workload and improves performance, especially during scrolling.
+5. Padding Consolidation
+- Action: Padding was removed from individual list items and wrappers. Instead, the contentPadding parameter of the LazyColumn is now used to manage spacing.
+- Reason: Applying padding to each item in a list is inefficient. Using LazyColumn's contentPadding defines the overall padding for the scrollable content area once, allowing the layout system to manage this spacing more efficiently for the entire list.
+6. Consistent Top Spacing
+- Action: The statusBarsPadding() modifier was applied to the root container, and conditional spacing was added after the screen's banner.
+- Reason: This ensures that the UI correctly respects the system's status bar insets on all devices. The additional conditional spacing guarantees that content is positioned predictably below the banner, creating a consistent and robust layout.
+7. SearchBar Adjustment
+- Action: The SearchBar was repositioned to correctly account for the status bar and banner areas.
+- Reason: The removal of the inner Scaffold (which previously handled insets) required a manual adjustment of the SearchBar's position. It is now correctly placed below system UI elements, preventing it from being obscured.
+
+#### Results
+As a result of these optimizations, the MainScreen experienced a significant improvement in rendering performance. The elimination of overdraw—achieved by unifying backgrounds, flattening the view hierarchy, and removing unnecessary shadows and background colors—drastically reduced the GPU workload. This translates into a smoother, more responsive user experience, especially when scrolling through lists, along with lower battery consumption. Furthermore, consolidating the padding and simplifying the code structure not only fixed visual bugs like the positioning of the SearchBar but also improved the code's maintainability and readability, facilitating future updates.
+
+https://github.com/user-attachments/assets/b8ac88ba-b697-43e8-b67a-a994f48802f9
+
+Alternatively, you can also see the video here [Profiling After - Home View](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%204/Profiling/Profiling%20-%20Home%20View%20-%20After.mp4)
+
+
 ## Flutter
 
 
