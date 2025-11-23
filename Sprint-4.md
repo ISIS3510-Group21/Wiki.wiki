@@ -249,7 +249,9 @@ The benefits of this strategy are:
 
 By implementing the above elements, the result shown in the following video was achieved.
 
-<Video>
+
+https://github.com/user-attachments/assets/b466aeb3-6870-4e9f-a916-eba5b817cdbe
+
 
 Alternatively, you can also see the video here [Profiling New - Create Post](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%204/Profiling/Profiling%20New%20-%20Create%20Post.mp4)
 
