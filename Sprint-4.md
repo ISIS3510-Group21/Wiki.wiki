@@ -311,8 +311,78 @@ Alternatively, you can also see the video here [Profiling After - Home View](htt
 # Business Questions
 
 ## Sprint 2
+### BQ type *
+### How long does it take for the owner to rent out their property after posting it?
+
+**Implemented by:** Jhoan Sanchez
+
+- **Source Layer:**  
+  Each Housing Post in the app has a `creationDate` field (Datetime), a `closureDate` field (DateTime), and `status` (Which is 'rented' when the post is rent out).
+
+- **Ingestion & Integration Layer:**  
+  When posts are created or updated, they are stored in Firestore.  
+  Firestore is continuously synced into BigQuery using CloudEvents once a day at 1:05 a.m. by Cloud Scheduler.
+
+- **Storage Layer:**  
+  The raw housing posts are stored in a BigQuery table (e.g., `firestore_sync.HousingPost`) with fields such as `creationDate`, `closureDate` and `status`.
+
+- **Processing Layer:**  
+  In BigQuery, a new table called is `firestore_sync.HousingPost_delta`created which only contains the post that are rented, and calculates `delta_hours`, `delta_days` and `rental_period_category`.
+
+- **Presentation Layer:**  
+  Looker Studio connects directly to the aggregated BigQuery view.  
+  Visualization: **Bar Chart**  
+  - *Dimension:* Rental Period Category 
+  - *Metric:* Count Housing Post
+
 ## Sprint 3
+### BQ type *
+### Which neighborhood is the best rated?
+
+**Implemented by:** Jhoan Sanchez
+
+- **Source Layer:**  
+  Each Housing Post in the app has a `rating` field (numeric user rating) and an `address` field that includes the neighborhood name.
+
+- **Ingestion & Integration Layer:**  
+  When posts are created or updated, they are stored in Firestore.  
+  Firestore is continuously synced into BigQuery using CloudEvents once a day at 1:00 a.m. by Cloud Scheduler.
+
+- **Storage Layer:**  
+  The raw housing posts are stored in a BigQuery table (e.g., `firestore_sync.HousingPost`) with fields such as `rating` and `address`.
+
+- **Processing Layer:**  
+  In BigQuery, a simple aggregation groups housing posts by neighborhood and calculates the **average rating** per neighborhood.  
+  Records with missing rating or neighborhood values are excluded automatically in the transformation.
+
+- **Presentation Layer:**  
+  Looker Studio connects directly to the aggregated BigQuery view.  
+  Visualization: **Bar Chart**  
+  - *Dimension:* Neighborhood  
+  - *Metric:* Average Rating
+
 ## Sprint 4
+### BQ type *
+### How much rating have the most expensive posts?
+
+**Implemented by:** Jhoan Sanchez
+
+- **Source Layer:**  
+  Each Housing Post in the app has a `rating` field (numeric user rating) and an `price` field.
+
+- **Ingestion & Integration Layer:**  
+  When posts are created or updated, they are stored in Firestore.  
+  Firestore is continuously synced into BigQuery using CloudEvents once a day at 1:00 a.m. by Cloud Scheduler.
+
+- **Storage Layer:**  
+  The raw housing posts are stored in a BigQuery table (e.g., `firestore_sync.HousingPost`) with fields such as `rating` and `price`.
+
+
+- **Presentation Layer:**  
+  Looker Studio connects directly to the BigQuery view.  
+  Visualization: **Scatter Plot**  
+  - *Dimension:* Price  
+  - *Metric:* Rating
 
 # Eventual Connectivity Strategies
 # Multi-threading Strategies
