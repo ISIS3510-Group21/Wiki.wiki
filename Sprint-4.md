@@ -307,21 +307,21 @@ Alternatively, you can also see the video here [Profiling After - Home View](htt
 ## Sprint 2 
 
 
-| # | Feature | View | Description | Characteristics |
-|---|----------|------|--------------|-----------------|
-| 1 | Create Post | Create Post Page | Form to create a new housing post | Uses the camera sensor |
-| 2 | Search Filters | Search View | Window that allows searching posts using tag filters | Solves type-2 questions through notifications of the most used filters |
-| 3 | Map Search | Map Search Page | Map that uses your location and marks nearby housing posts | Context-aware feature that uses user location and available offers, showing only those that are active |
-| 4 | Detail Post | Detail Post Page | Displays detailed information about the post, such as images, roommates, amenities, neighborhood, etc. | Uses an external service since it retrieves data from Firestore |
-| 5 | User Authentication (Login & Register) | Login Page / Register Page | Login and registration forms for user authentication within the app | Enables authentication inside the app |
-| 6 | Recommended For You / Recently Viewed Posts | Home Page | Shows a recommendation section based on user preferences and a section for recently viewed posts | Smart feature that uses tags for recommendations and user requests to track viewed posts |
+| # | Feature | View | Description |
+|---|----------|------|--------------|
+| 1 | Create Post | Create Post Page | Form to create a new housing post | 
+| 2 | Search Filters | Search View | Window that allows searching posts using tag filters |
+| 3 | Map Search | Map Search Page | Map that uses your location and marks nearby housing posts | 
+| 4 | Detail Post | Detail Post Page | Displays detailed information about the post, such as images, roommates, amenities, neighborhood, etc. |
+| 5 | User Authentication (Login & Register) | Login Page / Register Page | Login and registration forms for user authentication within the app | 
+| 6 | Recommended For You / Recently Viewed Posts | Home Page | Shows a recommendation section based on user preferences and a section for recently viewed posts | 
 
 
 ## Sprint 3
 
 | # | Feature | View | Description | Characteristics |
 |---|----------|------|--------------|-----------------|
-| 1 | Book Visits | Visits View | Displays schedule were student users can book visits for a particular housing|
+| 1 | Book Visits | Visits View | Displays schedule were student users can book visits for a particular housing| 
 | 2 | Filter Recommendation Notification | Notification | Notification that suggets a filter according to the user preferences|
 | 3 | Forum | Forum View | Displays forum threads about topics that are of interest to the student users |
 | 4 | View Profile | Profile View |Displays the information of the profile of  a user |
