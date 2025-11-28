@@ -319,8 +319,8 @@ Alternatively, you can also see the video here [Profiling After - Home View](htt
 
 ## Sprint 3
 
-| # | Feature | View | Description | Characteristics |
-|---|----------|------|--------------|-----------------|
+| # | Feature | View | Description | 
+|---|----------|------|--------------|
 | 1 | Book Visits | Visits View | Displays schedule were student users can book visits for a particular housing| 
 | 2 | Filter Recommendation Notification | Notification | Notification that suggets a filter according to the user preferences|
 | 3 | Forum | Forum View | Displays forum threads about topics that are of interest to the student users |
