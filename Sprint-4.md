@@ -626,8 +626,155 @@ Looker Studio dashboard over the BQ view/table with filters (date range, nationa
   - *Metric:* Rating
 
 # Eventual Connectivity Strategies
+
+These strategies ensure that the app behaves smoothly under unstable or absent connectivity, prioritizing user experience while keeping data reasonably fresh.
+
+## Core Principles
+
+- **Cache-first for critical interactions**:  
+  Local data is used to render screens immediately, avoiding UI blocking when the network is slow or unavailable.
+
+- **Cache, fallback to network**:  
+  When full data isn't available, the UI falls back to partial or minimal representations so the app remains functional instead of breaking.
+
+- **Opportunistic reconnection**:  
+  When connectivity returns, background refreshes sync the data without requiring user actions.
+
+- **Progressive retrieval chain**:  
+  Data is resolved through a fast-to-slow hierarchy (memory → lightweight storage → persistent storage → network).  
+  This ensures the fastest possible response while still allowing freshness when the network is present.
+
+## Kotlin Implementation
+
+- **Filter / list views**:  
+  Start from local caches to show data instantly. When the network becomes available, refresh silently in the background.
+
+- **Results or stored selections**:  
+  Rehydrate lists or selections from small local tokens. If offline and no valid local combination exists, fall back to reduced previews to preserve continuity.
+
+- **Detail views**:  
+  Attempt retrieval through a multi-layer cache chain before hitting the network.  
+  If the device is offline and no layer contains the required data, use a safe placeholder to maintain context.
+
+## Flutter Implementation
+
+- **Filters / Recommendations**:  
+  A consistent cache-first approach with a lightweight connectivity indicator.  
+  Background refresh keeps results reasonably up-to-date whenever the network is available.
+
+- **Detail views**:  
+  Resolve data through a progressive chain (in-memory → lightweight storage → local DB → network).  
+  If all layers miss, use a simplified placeholder instead of showing an empty or error state.
+
+## Why This Strategy Works
+
+- Ensures **responsiveness** regardless of connectivity state.  
+- Prevents **broken screens** during sudden network drops.  
+- Preserves **perceived consistency**, as data updates smoothly once online.  
+- Scales well thanks to the layered retrieval model.  
+- Intuitive for both users and teams: start with what’s available locally, enhance when possible.
+
 # Multi-threading Strategies
+
+These strategies ensure smooth user experience by keeping the UI thread light, delegating heavy work to background execution, and maintaining data consistency without blocking interactions.
+
+## Core Principles
+
+- **Keep the UI thread clean**:  
+  All expensive operations (disk, database, parsing, network) should be moved off the main thread to avoid jank or frame drops.
+
+- **Background persistence after success**:  
+  After fetching fresh data, background "write-behind" ensures the local cache stays updated without interrupting the user.
+
+- **Structured concurrency**:  
+  Use predictable execution models (coroutines / isolates) to avoid race conditions, maintain readability, and enforce clear cancellation boundaries.
+
+- **Parallelizable where helpful, sequential where necessary**:  
+  Some tasks (mapping, preloading, caching) benefit from parallel execution, while data integrity tasks are kept sequential to avoid inconsistencies.
+
+## Kotlin Implementation
+
+- **Coroutines with clear dispatcher separation**:  
+  I/O work runs on `Dispatchers.IO` while UI updates run on `Dispatchers.Main`.  
+  This keeps rendering smooth while still allowing concurrent data operations.
+
+- **Write-behind caching**:  
+  After a successful network call, updates to local storage (preferences, caches, DB) are performed asynchronously, preventing UI stalls.
+
+- **Chained background tasks**:  
+  In flows like resolving tags → fetching results → persisting data, nested coroutines allow each step to run in the right context while remaining structured and cancelable.
+
+## Flutter Implementation
+
+- **Async/await with isolates for heavy work**:  
+  Dart’s async model handles lightweight concurrency, while `compute` or custom isolates offload expensive operations (disk I/O, DB queries, parsing) away from the main isolate.
+
+- **Non-blocking write-behind**:  
+  After successful network fetches, updates to SharedPreferences, Hive, or sqflite occur in the background to maintain responsiveness.
+
+## Why This Strategy Works
+
+- Ensures **zero jank** by isolating heavy work from the UI thread.  
+- Improves **responsiveness** as data operations happen concurrently.  
+- Maintains **consistency** without blocking user interactions.  
+- Scales cleanly: background layers can grow (caches, DBs, complex parsing) without breaking UI performance.  
+- Reduces errors by using structured, predictable concurrency instead of
+
 # Caching Strategies
+
+These strategies ensure fast loading, smooth navigation, and resilience during offline or slow-network conditions by combining multiple cache layers with different scopes and lifecycles.
+
+## Core Principles
+
+- **Use fast, in-memory caches for immediate responsiveness**:  
+  Frequently accessed data (recent details, screens, or results) should be stored in memory so screens open instantly without recomputation or re-fetching.
+
+- **Store essential data for cold-starts**:  
+  Persist small but meaningful data subsets that allow the app to launch with usable content even when offline.
+
+- **Match cache type to data volatility**:  
+  Highly dynamic data uses short-lived caches (MRU), while more stable data benefits from LRU or persistent layers.
+
+- **Layered fallback model**:  
+  If high-speed caches miss, fall back through progressively deeper caches (memory → lightweight storage → disk → network).  
+  This guarantees both speed and correctness.
+
+- **Graceful behavior during offline states**:  
+  When no cache entry exists, the UI provides a safe fallback (e.g., placeholder image or minimal data card) instead of breaking.
+
+## Kotlin Implementation
+
+- **Memory LRU for larger objects**:  
+  A capped memory budget stores results and detail states, ensuring fast revisits while preventing uncontrolled memory growth.
+
+- **MRU for recency-based navigation**:  
+  The last viewed detail screens (e.g., the most recent 20) are kept for instant back-and-forth navigation.
+
+- **Lightweight maps for auto-updating views**:  
+  Fast, mutable in-memory structures store frequently changing view-level data without needing disk reads.
+
+- **Persistent MRU for cold starts**:  
+  A small set of frequently used combinations is stored on disk so that offline startup still shows meaningful content.
+
+- **Image caching with automatic offline fallback**:  
+  Memory and disk layers speed up rendering, and when offline the app uses a guaranteed local resource placeholder.
+
+## Flutter Implementation
+
+- **MRU for fast screen revisits**:  
+  Recently viewed detail screens are kept in memory to avoid reloading or recomputing state.
+
+- **Layered image caching**:  
+  Memory+disk caches ensure smooth scrolling and view transitions; local fallback images prevent blank UI when offline.
+
+## Why This Strategy Works
+
+- Keeps the app **fast and responsive**, even on slow networks.  
+- Ensures **offline resilience** by having meaningful data ready at startup.  
+- Provides **consistent behavior** through predictable fallback layers.  
+- Optimizes memory usage through controlled cache sizes and eviction policies.  
+- Scales well: new cache layers can be added without breaking the model.
+
 # Ethics Video
 
 
