@@ -350,6 +350,59 @@ scheduled visits of users
 
 ## Sprint 2
 
+### Is the average loading time of the main catalog for 80% of devices < 2s? (BQ type 1)
+
+** Implemented by:** Juan Pablo Baldion
+
+### Which filters are used most often by users? (BQ type 2)
+
+** Implemented by:** Eric Alarcon Dolynko
+
+- **Source Layer:**  
+  Each Filter in the app has a `label` field indicating the name of the filter associated with it and it is unique.
+
+- **Ingestion & Integration Layer:**  
+  When filters are selected or toggled, they are stored in Firestore, through events that are triggered by each one of this interactions.
+
+- **Storage Layer:**  
+  The filters id and names are stored in a BigQuery table  with fields such as `id` and `filter name`.
+
+- **Processing Layer:**  
+  In BigQuery, a simple count of the events triggered in a period of time of 2 months will get us the information we desire.
+
+- **Presentation Layer:**  
+  Looker Studio connects directly to the aggregated BigQuery view.  
+  Visualization: **Bar Chart**  
+  - *Dimension:* Tag Name  
+  - *Metric:* Count of users that searched the Tag
+
+### How many users click on the search-by-map section per day? (BQ type 3)
+
+**Implemented by:** Camilo Inoue
+
+### Which category of housing do users of a specific nationality prefer? (BQ type *)
+
+**Implemented by:** Maria Jose Amorocho
+
+- **Source Layer:**  
+  Each Housing Post in the app has a `tag` field which shows the type of housing it is.
+
+- **Ingestion & Integration Layer:**  
+  When a user enters to the detail of a post it displays an event that is stored in firestore which registers the tag of the housing post.
+  Firestore is continuously synced into BigQuery 
+
+- **Storage Layer:**  
+  The raw housing posts are stored in a BigQuery table  with fields such as `tagAssociated`, 'nationality' of the user.
+
+- **Processing Layer:**  
+  In BigQuery, a count of the amount of events grouped by tagAssociated is performed, with prior select from nationality.
+
+- **Presentation Layer:**  
+  Looker Studio connects directly to the aggregated BigQuery view.  
+  Visualization: **Bar Chart**  
+  - *Dimension:* Type of Housing with users of the Nationality specified
+  - *Metric:* Count Tags Associated.
+
 ### How long does it take for the owner to rent out their property after posting it? (BQ type *)
 
 **Implemented by:** Jhoan Sanchez
