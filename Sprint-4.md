@@ -342,14 +342,15 @@ Alternatively, you can also see the video here [Profiling After - Home View](htt
 | 4 | Visit Detail | Visit Detail View | Displays the detail of a visit with the feedback of users|
 | 5 | Comment Section | Comment  View | Displays the comments and ratings of a housing post|
 | 6 | Report a user | Report  View | Displays the forms to report a user due to innapropiate behaviour|
+| 7 | Chat with owner | Chat View | Chat with the owner and user|
 
 
 scheduled visits of users
 # Business Questions
 
 ## Sprint 2
-### BQ type *
-### How long does it take for the owner to rent out their property after posting it?
+
+### How long does it take for the owner to rent out their property after posting it? (BQ type *)
 
 **Implemented by:** Jhoan Sanchez
 
