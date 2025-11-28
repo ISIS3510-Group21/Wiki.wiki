@@ -336,8 +336,15 @@ Alternatively, you can also see the video here [Profiling After - Home View](htt
 
 | # | Feature | View | Description | Characteristics |
 |---|----------|------|--------------|-----------------|
-| 1 | Book Visits | Visits View | Displays schedule were student users can book visits for a particular housing|
+| 1 | See Scheduled Visits | See Visits View | Displays scheduled visits of users|
+| 2 | See group visits | See Visits View Owner | Displays scheduled visits of users for a housing a owner has from the owner perspective|
+| 3 | Housing Detail Owner | Detail Owner View | Displays the detail of a housing from owner perspective|
+| 4 | Visit Detail | Visit Detail View | Displays the detail of a visit with the feedback of users|
+| 5 | Comment Section | Comment  View | Displays the comments and ratings of a housing post|
+| 6 | Report a user | Report  View | Displays the forms to report a user due to innapropiate behaviour|
 
+
+scheduled visits of users
 # Business Questions
 
 ## Sprint 2
