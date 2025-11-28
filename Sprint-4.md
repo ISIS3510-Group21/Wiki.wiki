@@ -1,4 +1,53 @@
-#  Value proposition
+# Value Proposition
+
+Our app delivers a personalized, reliable, and student-focused housing platform for Bogota, designed specifically to address the pain points faced by national and international university students seeking accommodation. Students commonly struggle with scattered information, unreliable listings, limited pre-arrival support, and high-risk roommate mismatches. Our solution centralizes verified housing options, provides compatibility tools, and ensures transparent decision-making through reviews, scheduling, and community features.
+
+Unlike broad housing portals or expensive short-term platforms, our app offers:
+
+* Affordable, flexible alternatives to services like Airbnb that require full upfront payment for long-term stays.  
+* Student-centric tools such as roommate lifestyle matching, pre-arrival visit scheduling, and tailored recommendations unavailable on competitors like MetroCuadrado.  
+* International-student support, enabling planning before arrival through remote booking, detailed previews, and community reviews that reduce uncertainty.  
+* Localized expertise, focusing exclusively on Bogota and serving a population not fully covered by global platforms like Amber Student.
+
+This positions our app as the most relevant, affordable, and supportive solution for students relocating to Bogota.
+
+# How Our Features Deliver This Value
+
+Our implemented features directly support the value proposition:
+
+* Detailed listings, reviews, and compatibility attributes reduce the risk of bad housing decisions and prevent roommate conflicts.  
+* Map search, filters, and personalized recommendations reduce noise and make the search process efficient and aligned with individual preferences.  
+* Visit scheduling and reminder systems streamline the transition for students, especially exchange students preparing logistics before arriving in the country.  
+* Forums and community spaces provide localized advice, safety tips, and neighborhood insights from other students.
+
+Together, these features solve the core problem: students can finally find safe, compatible, and realistically priced housing with less uncertainty and less manual searching.
+
+# How Our Data and Business Questions Strengthen the Proposition
+
+The business questions we implemented ensure that the platform remains fast, relevant, and student-driven, reinforcing its value over time:
+
+* Performance analytics for catalog and map loading times ensure smooth experience even for low-end devices, improving accessibility.  
+* Filter usage, map interactions, and forum engagement data reveal what students care about most, enabling better recommendations and improved usability.  
+* Housing preferences by nationality and tag popularity help personalize the experience for international students and different demographic groups.  
+* Rental duration analytics and neighborhood ratings provide transparency and trust, giving students insights about safety, demand, and quality.  
+* Visit booking patterns help optimize slot availability and improve convenience for both students and property owners.
+
+This data-driven approach ensures continuous improvement of personalization, reliability, and transparency, which are the core pillars of our value proposition.
+
+# Revenue Model Justification
+
+Our ad-based revenue model aligns well with our audience and mission:
+
+* Students prefer free platforms rather than subscription-based or pay-to-access housing apps.  
+* Ads provide sustainable monetization without adding financial burden to users who already face relocation costs.  
+* The collected dataset allows for contextual and non-intrusive ads that remain relevant while keeping the experience positive.
+
+This model keeps the app accessible to all students, especially exchange students who usually have limited budgets.
+
+# Final Justification
+
+By combining student-specific features, localized housing insights, data-driven personalization, and a free ad-supported model, our app provides an accessible, supportive, and trustworthy housing discovery experience for students in Bogota. It reduces uncertainty, prevents mismatches, accelerates decision-making, and supports users before, during, and after their move, delivering superior value compared to competing platforms.
+
 
 #  Micro-optimization
 
