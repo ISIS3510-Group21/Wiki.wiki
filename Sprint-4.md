@@ -303,3 +303,20 @@ Alternatively, you can also see the video here [Profiling After - Home View](htt
 
 
 # Functionalities implemented
+
+## Sprint 2 
+## Sprint 3
+## Sprint 4
+
+# Business Questions
+
+## Sprint 2
+## Sprint 3
+## Sprint 4
+
+# Eventual Connectivity Strategies
+# Multi-threading Strategies
+# Caching Strategies
+
+
+
