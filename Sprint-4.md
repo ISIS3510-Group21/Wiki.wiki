@@ -427,8 +427,114 @@ scheduled visits of users
   - *Metric:* Count Housing Post
 
 ## Sprint 3
-### BQ type *
-### Which neighborhood is the best rated?
+
+### Is the average loading time of the map section less than 5 seconds for 80% of the devices? (BQ type 1)
+
+** Implemented by:** Maria Jose Amorocho
+
+- **Source Layer:**  
+  User opens MapSearch, and the app records a GA4 event `map_search_loading_time` with parameters such as `time_ms` (map load duration in milliseconds), `device_model` (or GA4 device fields as fallback), and optional context like `network_type` and `app_version`.
+
+- **Ingestion and Integration Layer**: 
+The Android app emits the event through the Firebase/GA4 SDK at “map ready” and includes the parameters described above.  Integration is near real-time; the export to BigQuery uses the GA4 daily sharded tables (`events_YYYYMMDD`).
+
+- **Storage Layer:**  
+GA4 stores events and auto-exports to BigQuery
+
+- **Processing Layer**:  
+Transform events in BigQuery: extract `time_ms` and `device_model` from `event_params`, coalesce with GA4 device fields, filter to the last 30 days, and group by device model.  Compute per-device averages of `time_ms`, then compute the share of device models with `avg_time_ms < 5000`
+
+- **Presentation Layer:** 
+Connect Looker Studio to the BigQuery table. In Looker Studio there is a personalized dashboard.
+
+### Which are the most common housing tags of a Housing Posts that users of a given nationality save? (BQ Type 2)
+
+**Implemented by:** Eric Alarcon Dolynko
+
+- **Source Layer:** 
+App fires GA4 event `post_saved` when a user saves a listing with params: `post_id`, `post_type` (house|room|apartment|cabin), optional `price_tier`, and context (`network_type`, `app_version`). Nationality from GA4 user property `user_nationality`; if missing, joinable user key for later enrichment.
+
+- **Ingestion & Integration Layer:** 
+Android emits `post_saved` via GA4 SDK on state change to “saved.” Events land near-real time in GA4 and auto-export daily to BigQuery `events_YYYYMMDD`. (Optional) nightly export of `profiles.users(user_key, nationality)`.
+
+- **Storage Layer:** 
+GA4 standard export tables in BigQuery; optional `profiles.users` table for nationality backfill; optional `dim.post_types` for taxonomy.
+
+- **Processing Layer:** 
+In BigQuery (last 30 days): extract `post_type` from `event_params`; derive `nationality = COALESCE(user_properties.user_nationality, profiles.users.nationality)` via left join on user key; aggregate `COUNT(*) AS saved_count` by `nationality, post_type`; compute `saved_share = saved_count / SUM(saved_count) OVER (PARTITION BY nationality)`.
+
+- **Presentation Layer:** 
+Looker Studio dashboard over the BQ view/table with filters (date range, nationality, post type) and visuals (stacked bar of shares by nationality, table `nationality | post_type | saved_count | saved_share`, optional trend).
+
+### How many clicks does the user make in the forum section of the application? (BQ type 3)
+
+**Implemented by:** Juan Pablo Baldion
+
+* **Source Layer:**
+  When a user clicks on any thread within the forum section of the app, the application logs a Firebase Analytics event named `forum_thread_click`.
+  This event includes the parameter `thread_title`, which identifies the thread that was clicked.
+
+* **Ingestion and Integration Layer:**
+  The Android app emits the event through the Firebase/GA4 SDK at the moment the user interacts with a forum thread.
+  These events are collected in real time and automatically exported to BigQuery via the native GA4–BigQuery integration.
+  Each record in the GA4 sharded tables (`events_YYYYMMDD`) represents one click interaction and includes metadata such as `event_timestamp`, `user_pseudo_id`, and the event parameter `thread_title`.
+
+* **Storage Layer:**
+  GA4 stores all raw analytics events and performs daily automatic exports to BigQuery under the Firebase project’s linked dataset.
+  The exported tables retain event-level granularity, allowing aggregation by date and thread.
+
+* **Processing Layer:**
+  In BigQuery, the events are queried and transformed by extracting the parameter `thread_title` from the `event_params` array.
+  Data is grouped by `event_date` and `thread_title` to calculate:
+
+  * Total clicks per thread per day (`COUNT(*)`)
+  * Overall clicks across all threads for a given period (`SUM(clicks_per_thread)`)
+    This enables both daily and cumulative views of forum engagement.
+
+* **Presentation Layer:**
+  Looker Studio connects directly to the processed BigQuery view.
+  The dashboard displays:
+
+  * A daily trend chart showing total forum clicks over time.
+  * A table or bar chart showing clicks per `thread_title`, highlighting the most popular threads.
+    Filters allow selection by date range and thread title for performance evaluation of the forum feature.
+
+### How many users click on the search by map section per day? (BQ type 3)
+
+** Implemented by:** Camilo Inoue
+
+* **Source Layer:**  
+  When a user taps the *“Search by Map”* section within the app, the application logs a Firebase Analytics event named `search_by_map_click`.  
+  This event doesn’t require additional parameters, since each event directly represents a user interaction with the map-based search feature.
+
+* **Ingestion and Integration Layer:**  
+  The Flutter app triggers the event through the Firebase/GA4 SDK as soon as the user clicks the *Search by Map* button.  
+  These events are sent in real time to Firebase Analytics and automatically exported to BigQuery via the native GA4–BigQuery integration.  
+  Each record in the GA4 sharded tables (`events_YYYYMMDD`) represents one interaction and contains metadata such as `event_timestamp`, `user_pseudo_id`, and the event name `search_by_map_click`.
+
+* **Storage Layer:**  
+  GA4 stores all raw interaction events and performs daily exports to BigQuery in the linked Firebase project dataset.  
+  The exported tables preserve event-level detail, allowing the identification of each unique click and user across days.
+
+* **Processing Layer:**  
+  In BigQuery, the `search_by_map_click` events are queried by extracting relevant fields from the `events_*` tables.  
+  The data is grouped by `event_date` and `user_pseudo_id` to count **how many unique users** interact with the map search each day:  
+
+  * Daily unique users → `COUNT(DISTINCT user_pseudo_id)` per `event_date`  
+  * Optional: Total number of clicks → `COUNT(*)` per `event_date`  
+
+  This produces a clear view of daily engagement with the “Search by Map” functionality.
+
+* **Presentation Layer:**  
+  Looker Studio connects directly to the processed BigQuery view.  
+  The dashboard displays:
+
+  * A time series chart showing the number of unique users who clicked *Search by Map* per day.  
+  * Optionally, a comparison chart between total clicks and unique users to visualize repeated usage patterns.  
+  * Date filters to analyze trends over specific periods.
+
+
+### Which neighborhood is the best rated? (BQ type *)
 
 **Implemented by:** Jhoan Sanchez
 
@@ -453,8 +559,53 @@ scheduled visits of users
   - *Metric:* Average Rating
 
 ## Sprint 4
-### BQ type *
-### How much rating have the most expensive posts?
+
+### In which time slot do students book visits more often? (BQ Type 2)
+
+**Implemented by:** Maria Jose Amorocho
+
+- **Source Layer:**  
+  In the Schedule Visit, each visit has a booking slot associated, with their id and the visit they are associated with.
+
+- **Ingestion & Integration Layer:**  
+  When a booking slot is selected an event is triggered with the information of the id and the time of the slot.
+  Firestore is continuously synced into BigQuery.
+
+- **Storage Layer:**  
+  The raw booking slots are saved in Big Query in a table that stores the id and the time of the slot selected.
+
+- **Processing Layer:**  
+  In Big Query a simple count grouped by the diferent time of slot is performed 
+
+- **Presentation Layer:**  
+  Looker Studio connects directly to the BigQuery view.  
+  Visualization: **Bar Graph**  
+  - *Dimension:* Time Slot
+  - *Metric:* Count
+
+### Which are the best rated areas of bogotá according to their housing post? (BQ Type 2)
+
+**Implemented by:** Eric Alarcon Dolynko
+
+- **Source Layer:**  
+  In the Detail of a Housing Post there are fields of Location and rating associated.
+
+- **Ingestion & Integration Layer:**  
+  The information of a Detail of a Housing Post is updated real time according to different ratings that are being associated and it is stored in Firestore.Firestore is continuously synced into BigQuery.
+
+- **Storage Layer:**  
+  The raw Housing post relevant informatino such as the location and rating are stored in a table in big query.
+
+- **Processing Layer:**  
+  In Big Query a groupby by range of location of the different houses and then an average of the rating of each house that fulfill the criteria of location is performed.
+
+- **Presentation Layer:**  
+  Looker Studio connects directly to the BigQuery view.  
+  Visualization: **Bar Graph**  
+  - *Dimension:* Area
+  - *Metric:* Average Rating
+
+### How much rating have the most expensive posts? (BQ Type *)
 
 **Implemented by:** Jhoan Sanchez
 
@@ -467,7 +618,6 @@ scheduled visits of users
 
 - **Storage Layer:**  
   The raw housing posts are stored in a BigQuery table (e.g., `firestore_sync.HousingPost`) with fields such as `rating` and `price`.
-
 
 - **Presentation Layer:**  
   Looker Studio connects directly to the BigQuery view.  
