@@ -387,6 +387,7 @@ Alternatively, you can also see the video here [Profiling After - Home View](htt
 # Eventual Connectivity Strategies
 # Multi-threading Strategies
 # Caching Strategies
+# Ethics Video
 
 
 
