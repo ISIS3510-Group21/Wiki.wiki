@@ -344,8 +344,6 @@ Alternatively, you can also see the video here [Profiling After - Home View](htt
 | 6 | Report a user | Report  View | Displays the forms to report a user due to innapropiate behaviour|
 | 7 | Chat with owner | Chat View | Chat with the owner and user|
 
-
-scheduled visits of users
 # Business Questions
 
 ## Sprint 2
