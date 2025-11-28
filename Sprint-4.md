@@ -334,8 +334,8 @@ Alternatively, you can also see the video here [Profiling After - Home View](htt
 
 ## Sprint 4
 
-| # | Feature | View | Description | Characteristics |
-|---|----------|------|--------------|-----------------|
+| # | Feature | View | Description |
+|---|----------|------|--------------|
 | 1 | See Scheduled Visits | See Visits View | Displays scheduled visits of users|
 | 2 | See group visits | See Visits View Owner | Displays scheduled visits of users for a housing a owner has from the owner perspective|
 | 3 | Housing Detail Owner | Detail Owner View | Displays the detail of a housing from owner perspective|
