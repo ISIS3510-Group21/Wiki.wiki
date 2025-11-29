@@ -672,6 +672,29 @@ Looker Studio dashboard over the BQ view/table with filters (date range, nationa
   - *Dimension:* Price  
   - *Metric:* Rating
 
+### Which category has the highest number of posts published in the forum? (BQ Type 3)
+
+**Implemented by:** Juan Pablo Baldion
+
+**Justification:** 
+This Business Question seeks to identify the forum category in which users post the most, in order to understand which topics generate the most participation and how activity is distributed within the platform. With this information, it is possible to evaluate the relevance of current categories, detect areas that require reorganization or strengthening, orient content strategies toward the real interests of the community, and allocate moderation resources in proportion to demand. In addition, it allows us to monitor the impact of new categories or recent adjustments, providing an objective basis for decisions regarding this feature and optimization of the user experience.
+
+* **Source Layer:**
+  When a user publishes a new post in the forum, the application triggers a Firebase Analytics event (e.g., `forum_post_created`) that includes parameters such as `category_name` (indicating the forum category where the post was created) and `thread_title`. Each event represents a single post creation.
+
+* **Ingestion and Integration Layer:**
+  The Android app emits the event through the Firebase Events API at the moment the post is successfully created. These events are ingested in near real time into and automatically exported to BigQuery via the native Firebase export pipeline. The exported rows appear in the sharded tables (`events_YYYYMMDD`) with associated metadata such as `event_timestamp`, `event_name`, and event parameters.
+
+* **Storage Layer:**
+  Firebase Events stores all event data and performs automatic daily exports to BigQuery. The BigQuery dataset maintains event-level granularity, preserving parameters such as `category_name` for later aggregation and analysis.
+
+* **Processing Layer:**
+  In BigQuery, the pipeline extracts the `category_name` parameter from the `event_params` array and groups events by category and date. Aggregations compute the total number of posts created per category (`COUNT(*)`) and identify the category with the highest volume within a selected period. Additional metrics, such as trends over time or relative percentage of contributions per category, can be derived to support insights into user engagement.
+
+* **Presentation Layer:**
+  Looker Studio connects to the processed BigQuery view, displaying visualizations such as bar charts showing the number of posts per category and a trend line of post creation over time. Filters like date range and category selection allow stakeholders to analyze category performance and identify which areas of the forum attract the most user participation.
+
+
 # Eventual Connectivity Strategies
 
 These strategies ensure that the app behaves smoothly under unstable or absent connectivity, prioritizing user experience while keeping data reasonably fresh.
