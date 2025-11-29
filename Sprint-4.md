@@ -392,6 +392,9 @@ Alternatively, you can also see the video here [Profiling After - Home View](htt
 | 5 | Comment Section | Comment  View | Displays the comments and ratings of a housing post|
 | 6 | Report a user | Report  View | Displays the forms to report a user due to innapropiate behaviour|
 | 7 | Chat with owner | Chat View | Chat with the owner and user|
+| 8 | Create forum posts | Create Forum Post View | Create new forum posts in an existing thread or a new one |
+| 9 | Rate a visit | Rate Visit View | Rate a visit made to a property by the user |
+| 10 | Update profile | Update Profile View | Update basic user data |
 
 # Business Questions
 
