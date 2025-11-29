@@ -481,8 +481,8 @@ Before optimization, the application required profiling to understand how the ta
 
 During interaction with the target screen, small stutters were noticeable, especially when triggering widget rebuilds or performing scroll actions within the view.
 
-![Memory - Login](Sprint 4/Profiling/Flutter - LoginPage Memory - Before.png)
-![GUI - Login](Sprint 4/Profiling/Flutter - LoginPage Performance - Before.png)
+![Memory - Login](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%204/Profiling/Flutter%20-%20LoginPage%20Memory%20-%20Before.png)
+![GUI - Login](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%204/Profiling/Flutter%20-%20LoginPage%20Performance%20-%20Before.png)
 ### Inefficient UI Rendering During Interaction
 
 The recorded session showed moments where the UI was performing unnecessary rebuilds, causing additional layout and paint operations. This occurred mainly because the view triggered expensive updates when interacting with dynamic components, lists, or animations.
