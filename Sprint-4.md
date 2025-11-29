@@ -504,7 +504,7 @@ Widget build(BuildContext context) {
     ],
   );
 }
-
+```
 
 This caused extra work on the main thread, increasing the rendering time per frame and contributing to frame drops in the profiler.
 
@@ -519,7 +519,7 @@ onChanged: (value) {
     _controller.text = value;
   });
 }
-
+```
 
 When combined with lists, interactive widgets, or animations, this became a bottleneck during the profiling session.
 
@@ -537,7 +537,7 @@ ValueListenableBuilder(
     return Text(value);
   },
 );
-
+```
 
 This reduced layout and paint costs and improved frame stability.
 
@@ -557,7 +557,7 @@ ListView.builder(
     );
   },
 );
-
+```
 This made scrolling smoother and more predictable during the profiling session.
 
 ### Results Obtained
