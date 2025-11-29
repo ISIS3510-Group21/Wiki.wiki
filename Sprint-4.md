@@ -426,9 +426,6 @@ Alternatively, you can also see the video here [Profiling After - Home View](htt
   - *Dimension:* Tag Name  
   - *Metric:* Count of users that searched the Tag
 
-### How many users click on the search-by-map section per day? (BQ type 3)
-
-**Implemented by:** Camilo Inoue
 
 ### Which category of housing do users of a specific nationality prefer? (BQ type *)
 
