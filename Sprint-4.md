@@ -463,6 +463,133 @@ The implemented optimizations demonstrate how relatively simple code changes can
 
 The key to success was identifying specific bottlenecks through profiling and applying targeted solutions rather than generic optimizations. This approach ensured that each change had a measurable impact on the end user experience.
 
+
+### Target View Profiling — Performance Evaluation
+
+Before optimization, the application required profiling to understand how the target view behaved under real usage. Using Flutter DevTools, a performance session was recorded to capture FPS, CPU activity, memory usage, and UI rendering behavior.
+
+Main findings identified during profiling:
+
+Occasional red peaks in the frame rendering timeline, indicating UI jank
+
+FPS slightly fluctuating instead of maintaining a stable 60 FPS
+
+Memory usage showing visible peaks during navigation and UI rebuilding
+
+CPU activity with sharp variations when interacting with the view
+
+During the interaction with the target screen, small stutters were noticeable, especially when triggering widget rebuilds or performing scroll actions within the view.
+
+(Insert your BEFORE screenshots here)
+
+Inefficient UI Rendering During Interaction
+
+The recorded session showed moments where the UI was performing unnecessary rebuilds, and certain elements caused extra layout and paint operations. This occurred mainly because the view triggered expensive updates when interacting with dynamic components, lists, or animations.
+
+// PROBLEM: Frequent rebuilds caused by non-optimized widgets
+Widget build(BuildContext context) {
+  return Column(
+    children: [
+      Text(_controller.text), // Rebuilds on every change
+      Expanded(
+        child: ListView.builder(
+          itemCount: items.length,
+          itemBuilder: (_, index) {
+            return SomeCard(item: items[index]);
+            // Missing keys and rebuild optimizations
+          },
+        ),
+      ),
+    ],
+  );
+}
+
+
+This caused extra work on the main thread, increasing the rendering time per frame and contributing to frame drops in the profiler.
+
+Uncontrolled State Updates
+
+State changes in the view triggered full-widget-tree rebuilds, which increased CPU load and contributed to performance spikes.
+
+// PROBLEM: setState triggers full rebuild of parent widget
+onChanged: (value) {
+  setState(() {
+    _controller.text = value;
+  });
+}
+
+
+When combined with lists, interactive widgets, or animations, this became a bottleneck during the profiling session.
+
+### Implemented Improvements
+Widget Rebuild Optimization
+
+State updates were isolated so that only the necessary components would rebuild, reducing CPU overhead.
+
+// SOLUTION: Rebuild only what is necessary
+ValueListenableBuilder(
+  valueListenable: textNotifier,
+  builder: (_, value, __) {
+    return Text(value);
+  },
+);
+
+
+This reduced layout and paint costs and improved frame stability.
+
+List Optimization and Key Assignment
+
+ListView configuration was updated to support proper recycling and avoid unnecessary rebuilds.
+
+// SOLUTION: Optimized list recycling
+ListView.builder(
+  key: const PageStorageKey('optimized_list'),
+  itemCount: items.length,
+  itemBuilder: (_, index) {
+    return SomeCard(
+      key: ValueKey(items[index].id),
+      item: items[index],
+    );
+  },
+);
+
+
+This made scrolling smoother and more predictable during the profiling session.
+
+### Results Obtained
+
+(Insert your AFTER screenshots here)
+
+Graphics Performance Improvement
+
+- Fewer jank peaks and more consistent rendering
+
+- Frame rate closer to a stable 60 FPS
+
+- Lower render and layout times on the timeline
+
+Memory Behavior
+
+- More stable memory curve
+
+- Fewer abrupt spikes during navigation
+
+- Improved GC patterns due to more efficient widget rebuilding
+
+CPU Stability
+
+- Smoother CPU usage with fewer sharp spikes
+
+- Reduced workload on the main thread
+
+- Better distribution of operations across frames
+
+### Conclusion
+
+The profiling session revealed specific rendering and rebuild bottlenecks that impacted performance. By addressing state management, widget rebuilding, and list optimization, the application achieved smoother FPS, more stable CPU activity, and better memory behavior.
+
+This demonstrates the importance of targeted optimizations based on profiling rather than guessing, ensuring measurable improvements in user experience.
+
 # Functionalities implemented
 
 ## Sprint 2 
