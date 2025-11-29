@@ -563,7 +563,8 @@ This made scrolling smoother and more predictable during the profiling session.
 
 ### Results Obtained
 
-(Insert your AFTER screenshots here)
+![Memory - Login](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%204/Profiling/Flutter%20-%20LoginPage%20Performance%20-%20After.png)
+![GUI - Login](https://github.com/ISIS3510-Group21/Wiki/blob/main/Sprint%204/Profiling/Flutter%20-%20LoginPage%20Memory%20-%20After.png)
 
 ### Graphics Performance Improvement
 - Fewer jank peaks and more consistent rendering  
