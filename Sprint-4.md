@@ -466,26 +466,27 @@ The key to success was identifying specific bottlenecks through profiling and ap
 
 ### Target View Profiling — Performance Evaluation
 
-Before optimization, the application required profiling to understand how the target view behaved under real usage. Using Flutter DevTools, a performance session was recorded to capture FPS, CPU activity, memory usage, and UI rendering behavior.
+Before optimization, the application required profiling to understand how the target view behaved under real usage. Using Flutter DevTools, a performance session was recorded to capture:
 
-Main findings identified during profiling:
+- FPS behavior  
+- CPU activity  
+- Memory usage  
+- UI rendering performance  
 
-Occasional red peaks in the frame rendering timeline, indicating UI jank
+**Main findings identified during profiling:**
+- Occasional red peaks in the frame rendering timeline, indicating UI jank  
+- FPS slightly fluctuating instead of maintaining a stable 60 FPS  
+- Memory usage showing visible peaks during navigation and UI rebuilding  
+- CPU activity with sharp variations when interacting with the view  
 
-FPS slightly fluctuating instead of maintaining a stable 60 FPS
-
-Memory usage showing visible peaks during navigation and UI rebuilding
-
-CPU activity with sharp variations when interacting with the view
-
-During the interaction with the target screen, small stutters were noticeable, especially when triggering widget rebuilds or performing scroll actions within the view.
+During interaction with the target screen, small stutters were noticeable, especially when triggering widget rebuilds or performing scroll actions within the view.
 
 (Insert your BEFORE screenshots here)
+### Inefficient UI Rendering During Interaction
 
-Inefficient UI Rendering During Interaction
+The recorded session showed moments where the UI was performing unnecessary rebuilds, causing additional layout and paint operations. This occurred mainly because the view triggered expensive updates when interacting with dynamic components, lists, or animations.
 
-The recorded session showed moments where the UI was performing unnecessary rebuilds, and certain elements caused extra layout and paint operations. This occurred mainly because the view triggered expensive updates when interacting with dynamic components, lists, or animations.
-
+```dart
 // PROBLEM: Frequent rebuilds caused by non-optimized widgets
 Widget build(BuildContext context) {
   return Column(
@@ -507,10 +508,11 @@ Widget build(BuildContext context) {
 
 This caused extra work on the main thread, increasing the rendering time per frame and contributing to frame drops in the profiler.
 
-Uncontrolled State Updates
+### Uncontrolled State Updates
 
 State changes in the view triggered full-widget-tree rebuilds, which increased CPU load and contributed to performance spikes.
 
+```dart
 // PROBLEM: setState triggers full rebuild of parent widget
 onChanged: (value) {
   setState(() {
@@ -522,10 +524,12 @@ onChanged: (value) {
 When combined with lists, interactive widgets, or animations, this became a bottleneck during the profiling session.
 
 ### Implemented Improvements
-Widget Rebuild Optimization
+
+### Widget Rebuild Optimization
 
 State updates were isolated so that only the necessary components would rebuild, reducing CPU overhead.
 
+```dart
 // SOLUTION: Rebuild only what is necessary
 ValueListenableBuilder(
   valueListenable: textNotifier,
@@ -537,10 +541,11 @@ ValueListenableBuilder(
 
 This reduced layout and paint costs and improved frame stability.
 
-List Optimization and Key Assignment
+### List Optimization and Key Assignment
 
 ListView configuration was updated to support proper recycling and avoid unnecessary rebuilds.
 
+```dart
 // SOLUTION: Optimized list recycling
 ListView.builder(
   key: const PageStorageKey('optimized_list'),
@@ -553,36 +558,26 @@ ListView.builder(
   },
 );
 
-
 This made scrolling smoother and more predictable during the profiling session.
 
 ### Results Obtained
 
 (Insert your AFTER screenshots here)
 
-Graphics Performance Improvement
+### Graphics Performance Improvement
+- Fewer jank peaks and more consistent rendering  
+- Frame rate closer to a stable 60 FPS  
+- Lower render and layout times on the timeline  
 
-- Fewer jank peaks and more consistent rendering
+### Memory Behavior
+- More stable memory curve  
+- Fewer abrupt spikes during navigation  
+- Improved GC patterns due to more efficient widget rebuilding  
 
-- Frame rate closer to a stable 60 FPS
-
-- Lower render and layout times on the timeline
-
-Memory Behavior
-
-- More stable memory curve
-
-- Fewer abrupt spikes during navigation
-
-- Improved GC patterns due to more efficient widget rebuilding
-
-CPU Stability
-
-- Smoother CPU usage with fewer sharp spikes
-
-- Reduced workload on the main thread
-
-- Better distribution of operations across frames
+### CPU Stability
+- Smoother CPU usage with fewer sharp spikes  
+- Reduced workload on the main thread  
+- Better distribution of operations across frames  
 
 ### Conclusion
 
