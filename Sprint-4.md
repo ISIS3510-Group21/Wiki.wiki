@@ -350,6 +350,113 @@ Alternatively, you can also see the video here [Profiling After - Home View](htt
 
 ## Flutter
 
+### Optimization for user's interface
+
+### Homepage and detail
+
+Before optimization, the application had significant performance issues affecting user experience. Profiling analysis revealed several critical points:
+
+**Main problems identified:**
+- Three red peaks in GPU frames indicating visible jank
+- Average of 59 FPS, below the ideal 60 FPS
+- Memory peaks reaching 1.1 GB, excessive for a mobile application
+- Irregular CPU behavior with sharp fluctuations
+
+Scrolling felt choppy, especially when navigating through property lists, and resource consumption was inefficient.
+
+![GUI bars - Pre](https://github.com/ISIS3510-Group21/Wiki/blob/9426b281fbf7fad54b795ae3cab08c9011e461ba/Sprint%204/Profiling/GUI%20bars%20-%20preoptimizacion%20flutter%20home%20view.png)
+
+![CPU and Memory - Pre](https://github.com/ISIS3510-Group21/Wiki/blob/9426b281fbf7fad54b795ae3cab08c9011e461ba/Sprint%204/Profiling/CPU%20and%20Memory%20-%20preoptimizacion%20flutter%20home%20view.png)
+
+**Inefficient Image Loading**
+
+```dart
+// PROBLEM: Images loaded without optimization
+Image.network(
+  post.pictures.first.photoPath,
+  height: 180,
+  width: double.infinity,  // No dimension control
+  fit: BoxFit.cover,
+)
+```
+This caused 4000x3000 pixel images to be processed for display in 280x180 pixels, a significant waste of memory and processing power.
+
+**Inefficient List Recycling**
+
+Horizontal and vertical lists were not optimized for efficient widget recycling, causing constant rebuilds during scrolling.
+
+```dart
+// PROBLEM: Lack of unique keys
+ListView.separated(
+  itemBuilder: (context, index) {
+    return HousingPostCard(
+      post: posts[index], 
+      // No unique key - inefficient recycling
+    );
+  },
+)
+```
+
+### Implemented Solution
+
+**Image Loading Optimization**
+
+The implemented solution was to specify cache dimensions and control exactly how images are loaded and processed.
+
+```dart
+// SOLUTION: Optimized images
+Image.network(
+  post.pictures.first.photoPath,
+  height: 180,
+  width: 280,  // Specific dimension
+  fit: BoxFit.cover,
+  cacheWidth: 560,   // 2x for retina displays
+  cacheHeight: 360,  // Only what's necessary
+)
+```
+This simple modification reduces memory used by images by approximately 75%, as Flutter now decodes the image directly to the required size instead of loading the full version and then scaling it.
+
+**ListView Recycling Improvement**
+
+Unique keys were added and list configuration was improved for efficient recycling.
+
+```dart
+// SOLUTION: Optimized recycling
+ListView.separated(
+  key: PageStorageKey('recommended_rail'),
+  itemBuilder: (context, index) {
+    return HousingPostCard(
+      key: ValueKey(posts[index].id),  // Unique key
+      post: posts[index],
+    );
+  },
+)
+```
+
+### Results Obtained
+
+![GUI bars - Post](https://github.com/ISIS3510-Group21/Wiki/blob/9426b281fbf7fad54b795ae3cab08c9011e461ba/Sprint%204/Profiling/GUI%20bars%20-%20postoptimizacion%20flutter%20home%20view.png)
+
+![CPU and Memory - Post](https://github.com/ISIS3510-Group21/Wiki/blob/9426b281fbf7fad54b795ae3cab08c9011e461ba/Sprint%204/Profiling/CPU%20and%20Memory%20-%20postoptimizacion%20flutter%20home%20view.png)
+
+**Graphics Performance Improvement**
+
+- **Stable frames:** Reduction from 3 red peaks to just 1
+- **Consistent 60 FPS:** Improved performance average
+- **Reduced frame times:** Blue bars are lower and more consistent
+
+**Memory Optimization**
+
+- **42% reduction** in maximum memory usage (from 1.1GB to 640MB)
+- **More stable behavior** without extreme peaks
+- **Better management** of garbage collection
+
+**CPU Stability**
+
+- **Smooth pattern:** Stable "hills" replace abrupt peaks
+- **Consistent utilization:** Better distribution of processing load
+- **Less main thread work:** More efficient operations
+
 
 # Functionalities implemented
 
