@@ -823,6 +823,10 @@ These strategies ensure fast loading, smooth navigation, and resilience during o
 - Scales well: new cache layers can be added without breaking the model.
 
 # Ethics Video
+Due its size it was uploaded outside github:
 
+[Youtube](https://youtu.be/phU0kZRoAtU)
+
+[Onedrive](https://uniandes-my.sharepoint.com/:v:/g/personal/js_sanchezs12_uniandes_edu_co/IQCKgr-0F3yMQaKcSezyWwUUATIhQf_QSq8aG73PmiAGHLc?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=95hFXD)
 
 
